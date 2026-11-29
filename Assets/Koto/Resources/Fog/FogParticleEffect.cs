@@ -32,6 +32,10 @@ public sealed class FogParticleEffect : MonoBehaviour
     [Tooltip("玩家圓形空間外側的霧氣淡入距離。")]
     [SerializeField, Min(0.01f)] private float playerClearFeather = 1.1f;
 
+    [InspectorName("視野空間位置偏移（世界座標）")]
+    [Tooltip("手動移動玩家周圍無霧區的中心；不會改變範圍大小。")]
+    [SerializeField] private Vector3 playerClearOffset = Vector3.zero;
+
     [InspectorName("自動尋找玩家")]
     [SerializeField] private bool autoFindPlayers = true;
 
@@ -126,6 +130,10 @@ public sealed class FogParticleEffect : MonoBehaviour
         noise.scrollSpeed = 0.08f;
         noise.damping = true;
         noise.octaveCount = 2;
+        noise.separateAxes = true;
+        noise.strengthX = driftSpeed * 0.55f;
+        noise.strengthY = 0f;
+        noise.strengthZ = driftSpeed * 0.55f;
 
         var collision = fog.collision;
         collision.enabled = false;
@@ -154,8 +162,10 @@ public sealed class FogParticleEffect : MonoBehaviour
             new[]
             {
                 new GradientAlphaKey(0f, 0f),
-                new GradientAlphaKey(0.68f, 0.18f),
-                new GradientAlphaKey(0.68f, 0.82f),
+                // Spread the density ramp across more of the particle lifetime so the fog
+                // builds up gently instead of appearing at nearly full strength at once.
+                new GradientAlphaKey(0.68f, 0.38f),
+                new GradientAlphaKey(0.68f, 0.78f),
                 new GradientAlphaKey(0f, 1f)
             });
         colorOverLifetime.color = new ParticleSystem.MinMaxGradient(fade);
@@ -189,11 +199,15 @@ public sealed class FogParticleEffect : MonoBehaviour
 
         var velocity = fog.velocityOverLifetime;
         velocity.x = new ParticleSystem.MinMaxCurve(-driftSpeed, driftSpeed);
-        velocity.y = new ParticleSystem.MinMaxCurve(-driftSpeed * 0.08f, driftSpeed * 0.08f);
+        // Keep the same TwoConstants curve mode as X/Z while disabling vertical movement.
+        velocity.y = new ParticleSystem.MinMaxCurve(0f, 0f);
         velocity.z = new ParticleSystem.MinMaxCurve(-driftSpeed * 0.35f, driftSpeed * 0.35f);
 
         var noise = fog.noise;
-        noise.strength = driftSpeed * 0.55f;
+        noise.separateAxes = true;
+        noise.strengthX = driftSpeed * 0.55f;
+        noise.strengthY = 0f;
+        noise.strengthZ = driftSpeed * 0.55f;
 
         // Update particles already alive so changing opacity applies immediately.
         int capacity = Mathf.Max(1, main.maxParticles);
@@ -233,7 +247,7 @@ public sealed class FogParticleEffect : MonoBehaviour
             {
                 if (target == null || !target.gameObject.activeInHierarchy || count >= playerPositions.Length)
                     continue;
-                playerPositions[count++] = target.position;
+                playerPositions[count++] = target.position + playerClearOffset;
             }
         }
 
@@ -244,7 +258,7 @@ public sealed class FogParticleEffect : MonoBehaviour
                 if (player == null || !player.isActiveAndEnabled || count >= playerPositions.Length)
                     continue;
                 Transform target = player.transform;
-                playerPositions[count++] = target.position;
+                playerPositions[count++] = target.position + playerClearOffset;
             }
         }
 

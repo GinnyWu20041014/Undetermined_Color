@@ -81,7 +81,10 @@ Shader "Universal Render Pipeline/Particles/Soft Fog"
             {
                 float2 centeredUV = (input.uv - 0.5) * 2.0;
                 float radiusSquared = dot(centeredUV, centeredUV);
-                half softEdge = exp(-radiusSquared * 2.8);
+                // Fade to fully transparent before the square texture boundary so its
+                // corners cannot form visible boxes when several particles overlap.
+                half radialFade = 1.0 - smoothstep(0.3, 0.85, sqrt(radiusSquared));
+                half softEdge = exp(-radiusSquared * 1.8) * radialFade;
 
                 // Keep a soft circular pocket around each player, in the world ground plane.
                 float playerDistance = 1e6;

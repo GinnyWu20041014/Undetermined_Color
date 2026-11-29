@@ -2125,11 +2125,12 @@ MonoBehaviour:
   driftSpeed: 0.35
   playerClearRadius: 3
   playerClearFeather: 1.1
+  playerClearOffset: {x: 0, y: 0, z: 0}
   autoFindPlayers: 1
   playerTargets:
   - {fileID: 402957188}
   particleDensity: 100
-  particleSizeRange: {x: 2.2, y: 5}
+  particleSizeRange: {x: 1.4, y: 3.2}
 --- !u!199 &855741140
 ParticleSystemRenderer:
   serializedVersion: 6
