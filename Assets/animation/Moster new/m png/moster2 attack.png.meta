@@ -1,0 +1,521 @@
+fileFormatVersion: 2
+guid: 1679b7a5c600fe443bbbc4dd13d05ea3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moster2 attack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2515
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c1cb649bdff8b4db6f7b4e129c02ca
+      internalID: 600524068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_1
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 2515
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 078b09e99cdec7943a0c458745e6bc3c
+      internalID: 1652465178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_2
+      rect:
+        serializedVersion: 2
+        x: 2234
+        y: 2515
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa4e66cb71665804aad54a7b8eb842a6
+      internalID: -243612130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_3
+      rect:
+        serializedVersion: 2
+        x: 3351
+        y: 2515
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37e0f1617704ff44e906abebea5a9ce1
+      internalID: -1355693944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_4
+      rect:
+        serializedVersion: 2
+        x: 4468
+        y: 2515
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a24e2ebdb30b5d9448ea5ec0fb7adcc4
+      internalID: -375153038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1677
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5c8791ac6037d045ac726be3650785d
+      internalID: 1190234756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_6
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 1677
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3563ffa96c20525488f966179003976a
+      internalID: -338895688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_7
+      rect:
+        serializedVersion: 2
+        x: 2234
+        y: 1677
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb70fc43f23fd8643b75b6e0dc0b241e
+      internalID: 1230362819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_8
+      rect:
+        serializedVersion: 2
+        x: 3351
+        y: 1677
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 941c8fa5633f0d64a838d2173065236c
+      internalID: 82447818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_9
+      rect:
+        serializedVersion: 2
+        x: 4468
+        y: 1677
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3febb2d84d6213c4790a3a002cb17de1
+      internalID: 1517063602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 839
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01e824d44d529b944ae456cae827fa37
+      internalID: -1411076898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_11
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 839
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a21b0345a10bbde49acd9bfcebce0c33
+      internalID: 129880963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_12
+      rect:
+        serializedVersion: 2
+        x: 2234
+        y: 839
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5df6053988fb0cb429d9536046d7a48f
+      internalID: 1116447695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_13
+      rect:
+        serializedVersion: 2
+        x: 3351
+        y: 839
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5a337c07a6856341b40557c47e2d759
+      internalID: -1086624814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_14
+      rect:
+        serializedVersion: 2
+        x: 4468
+        y: 839
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56f95749214be34449e5c76badbe90a6
+      internalID: -1957573251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9882664021392594ab4f9b53b0fd40b7
+      internalID: 1401356422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moster2 attack_16
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 1
+        width: 1117
+        height: 838
+      alignment: 9
+      pivot: {x: 0.65, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b01179bdc3cb674989179115d8bf4c6
+      internalID: 1974001983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 82e1add0951f6104da7f907b300afa75
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moster2 attack_0: 600524068
+      moster2 attack_1: 1652465178
+      moster2 attack_10: -1411076898
+      moster2 attack_11: 129880963
+      moster2 attack_12: 1116447695
+      moster2 attack_13: -1086624814
+      moster2 attack_14: -1957573251
+      moster2 attack_15: 1401356422
+      moster2 attack_16: 1974001983
+      moster2 attack_2: -243612130
+      moster2 attack_3: -1355693944
+      moster2 attack_4: -375153038
+      moster2 attack_5: 1190234756
+      moster2 attack_6: -338895688
+      moster2 attack_7: 1230362819
+      moster2 attack_8: 82447818
+      moster2 attack_9: 1517063602
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

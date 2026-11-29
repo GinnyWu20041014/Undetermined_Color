@@ -1,0 +1,452 @@
+fileFormatVersion: 2
+guid: a16df3836149f464cbb7571c4a704dbc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC3 awake_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1683
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cbf35faeb143c54ea8fb6d5034f16e1
+      internalID: -2006487351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_1
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1683
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 181435b9eb9df6b4a9eee1e322c46e2d
+      internalID: -931042549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_2
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 1683
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 477df40cb281bbc4a83dd7a16968f11e
+      internalID: -1426913565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_3
+      rect:
+        serializedVersion: 2
+        x: 3363
+        y: 1683
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb8a44b9fe724e34db6680d4ef2ac6e6
+      internalID: -518319113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_4
+      rect:
+        serializedVersion: 2
+        x: 4484
+        y: 1683
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2816ecfe727eca4eb3e6f112277813f
+      internalID: -1902643512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 842
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 363bcea51f696d549a662db210c6f00f
+      internalID: 188058858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_6
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 842
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8ee24d64bd2ef540928433afed18cbd
+      internalID: 2064738352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_7
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 842
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 368ee37337827864faf0a0a7db7b0f4c
+      internalID: 1760750962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_8
+      rect:
+        serializedVersion: 2
+        x: 3363
+        y: 842
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4d671c39e0ab0a44b887c3e3ae7e20b
+      internalID: -466211496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_9
+      rect:
+        serializedVersion: 2
+        x: 4484
+        y: 842
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d85b836da82ad914a88c8d07358c9565
+      internalID: -1898632006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dfaf9c101e6c94409f08b6c90c8c14b
+      internalID: -347954964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_11
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d2c583aa75dcd54cad00c365ba13a4b
+      internalID: -1322197715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_12
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 1
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 018f7266287e7f84dbfef0263247b1cc
+      internalID: -787456248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC3 awake_13
+      rect:
+        serializedVersion: 2
+        x: 3363
+        y: 1
+        width: 1121
+        height: 841
+      alignment: 9
+      pivot: {x: 0.485, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b93a269d3fd7b740870726466595dbb
+      internalID: -229108195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a42318ddcc7df6f468771557a30b3a5f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NPC3 awake_0: -2006487351
+      NPC3 awake_1: -931042549
+      NPC3 awake_10: -347954964
+      NPC3 awake_11: -1322197715
+      NPC3 awake_12: -787456248
+      NPC3 awake_13: -229108195
+      NPC3 awake_2: -1426913565
+      NPC3 awake_3: -518319113
+      NPC3 awake_4: -1902643512
+      NPC3 awake_5: 188058858
+      NPC3 awake_6: 2064738352
+      NPC3 awake_7: 1760750962
+      NPC3 awake_8: -466211496
+      NPC3 awake_9: -1898632006
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
