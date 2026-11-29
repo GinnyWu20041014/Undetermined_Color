@@ -36,6 +36,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     [SerializeField, Min(0f)] private float attackComboInputWindow = 5f;
     private PlayerAttack subscribedAttack;
     private bool isPlayingAttack;
+    private int queuedAttackCount;
     private int attackStartedFrame;
     private int nextAttackIndex;
     private float comboInputDeadline;
@@ -45,16 +46,17 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     private void BindAttack()
     {
         ResolveReferences();
-        if (subscribedAttack != null) subscribedAttack.AttackStarted -= PlayAttackAnimation;
+        if (subscribedAttack != null) subscribedAttack.AttackAnimationRequested -= PlayAttackAnimation;
         subscribedAttack = playerAttack;
-        if (subscribedAttack != null) subscribedAttack.AttackStarted += PlayAttackAnimation;
+        if (subscribedAttack != null) subscribedAttack.AttackAnimationRequested += PlayAttackAnimation;
     }
 
     private void OnDisable()
     {
-        if (subscribedAttack != null) subscribedAttack.AttackStarted -= PlayAttackAnimation;
+        if (subscribedAttack != null) subscribedAttack.AttackAnimationRequested -= PlayAttackAnimation;
         subscribedAttack = null;
         isPlayingAttack = false;
+        queuedAttackCount = 0;
         hasMovementState = false;
     }
 
@@ -63,8 +65,12 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
         if (yuanAnimator == null || !yuanAnimator.isActiveAndEnabled ||
             (playerHealth != null && playerHealth.IsDead)) return;
 
-        // 連段只在上一段完整播完後開放輸入；逾時則從第一段重新開始。
-        if (isPlayingAttack) return;
+        // Buffer up to the remaining two strikes in the three-part combo.
+        if (isPlayingAttack)
+        {
+            queuedAttackCount = Mathf.Min(2, queuedAttackCount + 1);
+            return;
+        }
         if (nextAttackIndex > 0 && Time.time > comboInputDeadline) nextAttackIndex = 0;
 
         string stateName = GetAttackStateName(nextAttackIndex);
@@ -175,6 +181,12 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
                     return;
                 isPlayingAttack = false;
                 comboInputDeadline = Time.time + attackComboInputWindow;
+                if (queuedAttackCount > 0)
+                {
+                    queuedAttackCount--;
+                    PlayAttackAnimation();
+                    return;
+                }
                 bool moving = playerMovement != null && playerMovement.IsMoving;
                 PlayState(moving ? walkStateName : idleStateName, moving ? "移動" : "待機");
                 hasMovementState = false;
@@ -240,6 +252,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     private void PlayDeathAnimation()
     {
         isPlayingAttack = false;
+        queuedAttackCount = 0;
         nextAttackIndex = 0;
         TrySetBool(movingParameterName, false);
         hasMovementState = false;

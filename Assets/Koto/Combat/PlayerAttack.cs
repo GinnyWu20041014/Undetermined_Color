@@ -24,6 +24,7 @@ public class PlayerAttack : MonoBehaviour
 
     private float nextAttackTime;
     public event System.Action AttackStarted;
+    public event System.Action AttackAnimationRequested;
 
     /// <summary>提供其他玩家系統使用與攻擊相同的圓形範圍半徑。</summary>
     public float AttackRange => attackRange;
@@ -71,6 +72,10 @@ public class PlayerAttack : MonoBehaviour
             Debug.LogWarning("【攻擊系統】請先在 Inspector 指定「攻擊方向」物件。", this);
             return;
         }
+
+        // Animation input is accepted independently of the damage cooldown so rapid
+        // presses can be buffered by the animation controller without speeding up hits.
+        AttackAnimationRequested?.Invoke();
 
         nextAttackTime = Time.time + attackCooldown;
         AttackStarted?.Invoke();
