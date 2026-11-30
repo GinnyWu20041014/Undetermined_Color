@@ -8554,14 +8554,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1386157687996412730, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1833830035628157802, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2659075615115139875, guid: 96fead3931faff141a88d169353730b0, type: 3}
       propertyPath: body
       value: 
@@ -8578,58 +8570,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 402957188}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.67
-      objectReference: {fileID: 0}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3708947235792241453, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4439074731365921581, guid: 96fead3931faff141a88d169353730b0, type: 3}
       propertyPath: bodyAttackAnimator
       value: 
       objectReference: {fileID: 831762978}
-    - target: {fileID: 4439074731365921581, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: thornAttackAnimationClip
-      value: 
-      objectReference: {fileID: 7400000, guid: 1adc9db728516e14fb30112c09530d45, type: 2}
-    - target: {fileID: 4439074731365921581, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: entityDeathAnimationStateName
-      value: Base Layer.die enemy3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4439074731365921581, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: entitySummonAnimationStateName
-      value: Base Layer.call enemy3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4439074731365921581, guid: 96fead3931faff141a88d169353730b0, type: 3}
-      propertyPath: visualFacesRightWhenScaleXPositive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5100735997285962035, guid: 96fead3931faff141a88d169353730b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.63
