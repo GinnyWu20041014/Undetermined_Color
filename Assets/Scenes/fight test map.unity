@@ -8626,6 +8626,10 @@ PrefabInstance:
       propertyPath: entitySummonAnimationStateName
       value: Base Layer.call enemy3
       objectReference: {fileID: 0}
+    - target: {fileID: 4439074731365921581, guid: 96fead3931faff141a88d169353730b0, type: 3}
+      propertyPath: visualFacesRightWhenScaleXPositive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5100735997285962035, guid: 96fead3931faff141a88d169353730b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.63
