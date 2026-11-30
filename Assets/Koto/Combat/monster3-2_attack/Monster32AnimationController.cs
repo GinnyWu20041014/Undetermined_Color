@@ -63,7 +63,19 @@ public sealed class Monster32AnimationController : MonoBehaviour
     [Tooltip("實體實際移動時要播放的完整 Animator 狀態名稱。")]
     [SerializeField] private string entityWalkAnimationStateName = "Base Layer.walk enemy3";
 
+    [InspectorName("實體攻擊動畫狀態名稱")]
+    [SerializeField] private string entityAttackAnimationStateName = "Base Layer.attack enemy3";
 
+    [InspectorName("實體攻擊動畫片段")]
+    [Tooltip("選填；未指定時會依攻擊狀態名稱從 Animator 自動尋找。")]
+    [SerializeField] private AnimationClip entityAttackAnimationClip = null;
+
+    [InspectorName("實體受擊動畫狀態名稱")]
+    [SerializeField] private string entityHitAnimationStateName = "Base Layer.hit enemy3";
+
+    [InspectorName("實體受擊動畫片段")]
+    [Tooltip("選填；未指定時會依受擊狀態名稱從 Animator 自動尋找。")]
+    [SerializeField] private AnimationClip entityHitAnimationClip = null;
 
     [Header("實體死亡動畫")]
     [InspectorName("實體死亡動畫狀態名稱")]
@@ -128,6 +140,11 @@ public sealed class Monster32AnimationController : MonoBehaviour
     private bool hasBodyAnimationState;
 
     private float bodyAttackAnimationUntil;
+    private float entityAttackAnimationUntil;
+    private float entityHitAnimationUntil;
+    private bool entityOneShotAnimationActive;
+    private bool hasPlayedEntityDeathAnimation;
+    private GameObject entityHitVisual;
 
     private int entityAnimationStateHash;
 
@@ -187,6 +204,32 @@ public sealed class Monster32AnimationController : MonoBehaviour
 
     private void Update() => UpdateBodyVisibility();
 
+    private void LateUpdate()
+    {
+        if (entityHitVisual == null) ResolveEntityHitVisual();
+        if (entityHitVisual == null) return;
+
+        // Several legacy clips animate this overlay's active state. Own its visibility
+        // after Animator evaluation so it is visible only for an actual hit reaction.
+        bool showHitVisual = Time.time < entityHitAnimationUntil && state != null &&
+            !state.IsEntityDefeated && !state.IsFriendly;
+        SetActive(entityHitVisual, showHitVisual);
+    }
+
+    private void ResolveEntityHitVisual()
+    {
+        if (entityAttackAnimator == null) return;
+        foreach (Transform child in entityAttackAnimator.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.name == "Enemy3 hit_0")
+            {
+                entityHitVisual = child.gameObject;
+                entityHitVisual.SetActive(false);
+                return;
+            }
+        }
+    }
+
     private void OnMoved(Vector3 displacement)
     {
         if (state != null && state.IsKnockedBack)
@@ -206,6 +249,9 @@ public sealed class Monster32AnimationController : MonoBehaviour
 
     private void OnCombatInterrupted()
     {
+        entityAttackAnimationUntil = 0f;
+        entityHitAnimationUntil = 0f;
+        entityOneShotAnimationActive = false;
         CancelAllSummons(false);
         SetActive(body, false);
         SetEntityHasBodyParameter(false);
@@ -220,8 +266,13 @@ public sealed class Monster32AnimationController : MonoBehaviour
 
     private void OnRevived()
     {
+        hasPlayedEntityDeathAnimation = false;
+        entityAttackAnimationUntil = 0f;
+        entityHitAnimationUntil = 0f;
+        entityOneShotAnimationActive = false;
+        TrySetBoolParameter(entityAttackAnimator, entityMovingBoolParameterName, false);
+        PlayEntityAnimatorState(GetEntityIdleAnimationStateName(), "復活待機", true, false);
         UpdateBodyVisibility();
-        SetEntityLocomotionAnimation(false);
     }
 
     private void OnBecameFriendly()
@@ -249,6 +300,7 @@ public sealed class Monster32AnimationController : MonoBehaviour
     /// <summary>實體血量歸零時播放死亡動畫，直到狀態血量元件完成復活。</summary>
     public bool PlayEntityDeathAnimation()
     {
+        if (hasPlayedEntityDeathAnimation) return true;
         if (entityAttackAnimator == null || !entityAttackAnimator.isActiveAndEnabled)
         {
             Debug.LogWarning("【敵人】無法播放實體死亡動畫：尚未指定或啟用實體動畫控制器。", this);
@@ -260,12 +312,14 @@ public sealed class Monster32AnimationController : MonoBehaviour
         // 優先直接播放指定狀態，避免死亡動畫受到其他轉場條件或 Exit Time 延遲。
         if (PlayEntityAnimatorState(entityDeathAnimationStateName, "實體死亡", true, false))
         {
+            hasPlayedEntityDeathAnimation = true;
             Debug.Log("【敵人】實體血量歸零，已播放實體死亡動畫。", this);
             return true;
         }
 
         if (TrySetTriggerParameter(entityAttackAnimator, entityDeathTriggerParameterName))
         {
+            hasPlayedEntityDeathAnimation = true;
             hasEntityAnimationState = false;
             Debug.Log("【敵人】實體血量歸零，已觸發實體死亡動畫。", this);
             return true;
@@ -465,6 +519,18 @@ public sealed class Monster32AnimationController : MonoBehaviour
         {
             thornAttackAnimationClip = FindAnimatorClip(bodyAttackAnimator, thornAttackAnimationStateName);
         }
+
+        if (entityAttackAnimationClip == null)
+        {
+            entityAttackAnimationClip = FindAnimatorClip(entityAttackAnimator, entityAttackAnimationStateName);
+        }
+
+        if (entityHitAnimationClip == null)
+        {
+            entityHitAnimationClip = FindAnimatorClip(entityAttackAnimator, entityHitAnimationStateName);
+        }
+
+        ResolveEntityHitVisual();
     }
 
     // 場景可能覆寫了 Prefab 的舊名稱；僅在控制器確實包含 M3 狀態時修正。
@@ -591,6 +657,34 @@ public sealed class Monster32AnimationController : MonoBehaviour
 
     public void SetEntityLocomotionAnimation(bool isMoving)
     {
+        bool activelyChasing = state != null && state.ChasePosition.HasValue &&
+            !state.IsKnockedBack && !state.IsEntityDefeated && !state.IsFriendly;
+        if (activelyChasing && !isEntitySummoning &&
+            Time.time >= entityAttackAnimationUntil && Time.time >= entityHitAnimationUntil &&
+            entityAttackAnimator != null &&
+            entityAttackAnimator.isActiveAndEnabled)
+        {
+            // Keep the Animator moving flag stable throughout pursuit. A single zero-motion
+            // frame must not transition to idle and restart the skeletal walk cycle.
+            int walkHash = Animator.StringToHash(entityWalkAnimationStateName);
+            bool hasWalkState = entityAttackAnimator.HasState(0, walkHash);
+            TrySetBoolParameter(entityAttackAnimator, entityMovingBoolParameterName, true);
+            if (hasWalkState && !entityAttackAnimator.IsInTransition(0) &&
+                entityAttackAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash != walkHash)
+            {
+                entityAttackAnimator.Play(walkHash, 0, 0f);
+                entityAnimationStateHash = walkHash;
+                hasEntityAnimationState = true;
+            }
+            entityAttackAnimationUntil = 0f;
+            entityHitAnimationUntil = 0f;
+            entityOneShotAnimationActive = false;
+            return;
+        }
+
+        if (Time.time < entityAttackAnimationUntil || Time.time < entityHitAnimationUntil) return;
+        bool restoreAfterOneShot = entityOneShotAnimationActive;
+        entityOneShotAnimationActive = false;
         if (state != null && state.IsFriendly)
         {
             SetNpcLocomotionAnimation(isMoving);
@@ -603,6 +697,15 @@ public sealed class Monster32AnimationController : MonoBehaviour
         }
 
         SetEntityHasBodyParameter(body != null && body.activeInHierarchy);
+        if (restoreAfterOneShot)
+        {
+            string restoredState = isMoving
+                ? entityWalkAnimationStateName
+                : GetEntityIdleAnimationStateName();
+            PlayEntityAnimatorState(restoredState, isMoving ? "實體移動" : "實體待機", true, false);
+            return;
+        }
+
         bool usesMovingParameter = TrySetBoolParameter(entityAttackAnimator, entityMovingBoolParameterName, isMoving);
         if (usesMovingParameter && isMoving)
         {
@@ -660,6 +763,52 @@ public sealed class Monster32AnimationController : MonoBehaviour
         }
 
         PlayBodyAnimatorState(bodyIdleAnimationStateName, "影紋待機", false, false);
+    }
+
+    /// <summary>從頭播放 enemy3 實體攻擊動畫，並回傳其播放時間。 </summary>
+    public bool TryPlayEntityAttackAnimation(out float duration)
+    {
+        duration = 0f;
+        if (!isActiveAndEnabled || state == null || state.IsFriendly || state.IsEntityDefeated ||
+            state.IsKnockedBack || IsSummoning || Time.time < entityHitAnimationUntil || entityAttackAnimator == null ||
+            !entityAttackAnimator.isActiveAndEnabled)
+        {
+            return false;
+        }
+
+        if (entityAttackAnimationClip == null)
+            entityAttackAnimationClip = FindAnimatorClip(entityAttackAnimator, entityAttackAnimationStateName);
+        if (!PlayEntityAnimatorState(entityAttackAnimationStateName, "實體攻擊", true, true))
+            return false;
+
+        duration = GetAnimationDuration(entityAttackAnimationClip);
+        entityAttackAnimationUntil = Time.time + duration;
+        entityOneShotAnimationActive = true;
+        TrySetBoolParameter(entityAttackAnimator, entityMovingBoolParameterName, false);
+        return true;
+    }
+
+    /// <summary>玩家攻擊造成實體傷害時，從頭播放 enemy3 受擊動畫。</summary>
+    public bool PlayEntityHitAnimation()
+    {
+        if (!isActiveAndEnabled || state == null || state.IsFriendly || state.IsEntityDefeated ||
+            entityAttackAnimator == null || !entityAttackAnimator.isActiveAndEnabled)
+        {
+            return false;
+        }
+
+        if (entityHitAnimationClip == null)
+            entityHitAnimationClip = FindAnimatorClip(entityAttackAnimator, entityHitAnimationStateName);
+        if (!PlayEntityAnimatorState(entityHitAnimationStateName, "實體受擊", true, true))
+            return false;
+
+        entityAttackAnimationUntil = 0f;
+        entityHitAnimationUntil = Time.time + GetAnimationDuration(entityHitAnimationClip);
+        entityOneShotAnimationActive = true;
+        if (entityHitVisual == null) ResolveEntityHitVisual();
+        SetActive(entityHitVisual, true);
+        TrySetBoolParameter(entityAttackAnimator, entityMovingBoolParameterName, false);
+        return true;
     }
 
     /// <summary>每次成功釋放荊棘時，從頭播放一次本體攻擊動畫。</summary>

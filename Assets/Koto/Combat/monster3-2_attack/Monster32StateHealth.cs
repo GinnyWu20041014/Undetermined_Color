@@ -15,20 +15,13 @@ public sealed class Monster32StateHealth : MonoBehaviour
     [SerializeField] private Transform player = null;
     [InspectorName("玩家偵測半徑")]
     [SerializeField, Min(0.01f)] private float playerDetectionRange = 8f;
-    [InspectorName("與玩家最小距離")]
-    [SerializeField, Min(0.1f)] private float minimumPlayerDistance = 1.5f;
-    [InspectorName("無光源時保持距離")]
-    [SerializeField, Min(0.1f)] private float fallbackDistance = 3.5f;
-    [InspectorName("光照邊緣內縮距離")]
-    [Tooltip("停在玩家光源可照射範圍內，預留此距離避免在邊界反覆顯隱。")]
-    [SerializeField, Min(0.01f)] private float lightRangeMargin = 0.35f;
-    [InspectorName("距離容許誤差")]
-    [SerializeField, Min(0.01f)] private float distanceTolerance = 0.15f;
-    [Header("預留近身攻擊點（荊棘不使用）")]
+    [Header("近身攻擊")]
     [InspectorName("實體攻擊點")]
     [SerializeField] private Transform entityAttackPoint = null;
-    [InspectorName("本體攻擊點")]
-    [SerializeField] private Transform bodyAttackPoint = null;
+    [InspectorName("攻擊點半徑")]
+    [SerializeField, Min(0.01f)] private float entityAttackPointRadius = 0.5f;
+    [InspectorName("近身攻擊間隔（秒）")]
+    [SerializeField, Min(0.1f)] private float entityAttackInterval = 1.5f;
 
 
     [Header("移動設定")]
@@ -46,6 +39,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
     public void ApplyKnockback(Vector3 attackerPosition)
     {
+        CancelEntityAttack();
         knockbackDirection = Vector3.ProjectOnPlane(transform.position - attackerPosition, Vector3.up).normalized;
         if (knockbackDirection.sqrMagnitude < 0.0001f) knockbackDirection = Vector3.back;
         knockbackElapsed = 0f;
@@ -92,10 +86,12 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
     private Monster32AnimationController animations;
     private Monster3ThornAttack thornAttack;
+    private Coroutine entityAttackRoutine;
+    private bool isEntityAttacking;
+    private float nextEntityAttackAt;
     public Transform FacingTarget { get; private set; }
     public Vector3? ChasePosition { get; private set; }
     public Transform EntityAttackPoint => entityAttackPoint;
-    public Transform BodyAttackPoint => bodyAttackPoint;
     public Vector3 FrameDisplacement { get; private set; }
     public event Action<Vector3> Moved;
 
@@ -214,7 +210,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
     private void LateUpdate()
     {
         // 等動畫元件完成本幀的召喚狀態更新，再判斷是否可以施放。
-        if (!BodyCanBeHit || FacingTarget == null || IsKnockedBack ||
+        if (!BodyCanBeHit || FacingTarget == null || IsKnockedBack || isEntityAttacking ||
             (animations != null && animations.IsSummoning)) return;
         if (thornAttack == null || !thornAttack.Ready) return;
         PlayerHealth target = FacingTarget.GetComponentInParent<PlayerHealth>();
@@ -224,6 +220,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelEntityAttack();
         ResetBodyIllumination();
         SetActive(body, false);
         FacingTarget = null;
@@ -312,6 +309,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
         if (entityHealth != 0) return;
 
         entityDefeated = true;
+        CancelEntityAttack();
         revivePosition = transform.position;
         entityReviveAt = Time.time + Mathf.Max(0f, reviveDelay);
         ResetBodyIllumination();
@@ -335,7 +333,10 @@ public sealed class Monster32StateHealth : MonoBehaviour
             AttackFeedbackController.NotifyPlayerHit(entity, gameObject, Mathf.Min(damage, entityHealth));
             TakeDamage(damage);
             if (!entityDefeated)
+            {
+                animations?.PlayEntityHitAnimation();
                 ApplyKnockback(attackerPosition ?? attackPosition);
+            }
             return true;
         }
         return false;
@@ -351,6 +352,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
     private void BecomeFriendly()
     {
+        CancelEntityAttack();
         isKnockedBack = false;
         ResetWanderTarget();
         status = EnemyStatus.友好狀態;
@@ -478,41 +480,53 @@ public sealed class Monster32StateHealth : MonoBehaviour
         if (offset.sqrMagnitude > playerDetectionRange * playerDetectionRange) return;
         FacingTarget = player;
         animations?.FaceTarget(player);
-        if (animations != null && animations.IsSummoning) return;
+        if ((animations != null && animations.IsSummoning) || isEntityAttacking) return;
 
-        Vector3 center = player.position;
-        float desiredDistance = fallbackDistance;
-        float bestRange = 0f;
-        foreach (Light source in PlayerLights)
+        Transform attackPoint = entityAttackPoint != null ? entityAttackPoint : Entity.transform;
+        Vector3 toPlayer = Vector3.ProjectOnPlane(player.position - attackPoint.position, Vector3.up);
+        float hitReach = entityAttackPointRadius + (playerHealth != null ? playerHealth.HitRadius : 0f);
+        float gap = toPlayer.magnitude - hitReach;
+        if (gap > 0.01f)
         {
-            if (source == null || !source.isActiveAndEnabled || source.intensity <= 0f ||
-                (source.cullingMask & (1 << Entity.layer)) == 0 ||
-                (source.type != LightType.Point && source.type != LightType.Spot)) continue;
-            float height = source.transform.position.y - Entity.transform.position.y;
-            float horizontalRangeSquared = source.range * source.range - height * height;
-            if (horizontalRangeSquared <= 0f) continue;
-            float range = Mathf.Max(0.1f, Mathf.Sqrt(horizontalRangeSquared) - lightRangeMargin);
-            if (range <= bestRange) continue;
-            bestRange = range;
-            desiredDistance = range;
-            center = source.transform.position;
+            Vector3 approach = toPlayer.normalized * gap;
+            ChasePosition = transform.position + approach;
+            return;
         }
-        // 光源可能比偵測半徑更大，停靠點仍須留在偵測範圍，避免進出邊界反覆追蹤。
-        float maximumDistance = Mathf.Max(0.1f, playerDetectionRange - distanceTolerance - lightRangeMargin);
-        float minimumDistance = Mathf.Min(minimumPlayerDistance, maximumDistance);
-        desiredDistance = Mathf.Clamp(desiredDistance, minimumDistance, maximumDistance);
-        offset = Vector3.ProjectOnPlane(transform.position - center, Vector3.up);
-        Vector3 direction = offset.sqrMagnitude > 0.0001f ? offset.normalized : Vector3.back;
-        Vector3 destination = center + direction * desiredDistance;
-        destination.y = transform.position.y;
-        // 光源不一定就在玩家中心，另行限制與玩家的距離。
-        Vector3 fromPlayer = Vector3.ProjectOnPlane(destination - player.position, Vector3.up);
-        float distanceFromPlayer = Mathf.Clamp(fromPlayer.magnitude, minimumDistance, maximumDistance);
-        Vector3 playerDirection = fromPlayer.sqrMagnitude > 0.0001f ? fromPlayer.normalized : direction;
-        destination = player.position + playerDirection * distanceFromPlayer;
-        destination.y = transform.position.y;
-        if (Vector3.Distance(transform.position, destination) <= distanceTolerance) return;
-        ChasePosition = destination;
+
+        if (playerHealth != null && Time.time >= nextEntityAttackAt)
+            entityAttackRoutine = StartCoroutine(EntityAttackRoutine(playerHealth));
+    }
+
+    private System.Collections.IEnumerator EntityAttackRoutine(PlayerHealth target)
+    {
+        isEntityAttacking = true;
+        Transform attackPoint = entityAttackPoint != null ? entityAttackPoint : Entity.transform;
+        if (animations == null || !animations.TryPlayEntityAttackAnimation(out float duration))
+        {
+            isEntityAttacking = false;
+            entityAttackRoutine = null;
+            nextEntityAttackAt = Time.time + Mathf.Max(0.1f, entityAttackInterval);
+            yield break;
+        }
+
+        yield return new WaitForSeconds(duration * 0.4f);
+        if (target != null && target.isActiveAndEnabled && !target.IsDead && attackPoint != null)
+            target.TryReceiveEnemyAttack(attackPower, attackPoint.position, entityAttackPointRadius, transform.position);
+
+        yield return new WaitForSeconds(duration * 0.6f);
+        isEntityAttacking = false;
+        entityAttackRoutine = null;
+        nextEntityAttackAt = Time.time + Mathf.Max(0.1f, entityAttackInterval);
+    }
+
+    private void CancelEntityAttack()
+    {
+        if (entityAttackRoutine != null)
+        {
+            StopCoroutine(entityAttackRoutine);
+            entityAttackRoutine = null;
+        }
+        isEntityAttacking = false;
     }
 
 
