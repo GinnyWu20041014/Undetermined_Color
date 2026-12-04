@@ -174,6 +174,12 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
         {
             if (isPlayingAttack)
             {
+                if (playerMovement != null && playerMovement.IsMoving)
+                {
+                    InterruptAttackForMovement();
+                    return;
+                }
+
                 if (Time.frameCount == attackStartedFrame) return;
                 AnimatorStateInfo state = yuanAnimator.GetCurrentAnimatorStateInfo(0);
                 string currentAttackState = GetAttackStateName((nextAttackIndex + 2) % 3);
@@ -193,6 +199,21 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
             }
             UpdateMovementAnimation(false);
         }
+    }
+
+    private void InterruptAttackForMovement()
+    {
+        // PlayerAttack applies its hit immediately when the attack starts, so stopping
+        // this animation must not undo that already-resolved damage.
+        isPlayingAttack = false;
+        queuedAttackCount = 0;
+        nextAttackIndex = 0;
+        comboInputDeadline = 0f;
+
+        TrySetBool(movingParameterName, true);
+        PlayState(walkStateName, "移動");
+        hasMovementState = true;
+        lastMoving = true;
     }
 
     private void ResolveReferences()
