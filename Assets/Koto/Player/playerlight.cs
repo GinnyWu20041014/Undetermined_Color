@@ -9,6 +9,14 @@ public class playerlight : MonoBehaviour
     [InspectorName("能量 Slider")]
     [SerializeField] private Slider energySlider;
 
+    [Header("光照範圍提示")]
+    [InspectorName("外圍粒子特效子物件")]
+    [SerializeField] private Transform rangeIndicator;
+    [InspectorName("關燈後收回時間")]
+    [SerializeField, Min(0.01f)] private float rangeIndicatorTransitionTime = 0.45f;
+    [InspectorName("特效粒子錐體長度")]
+    [SerializeField, Min(0.01f)] private float rangeIndicatorBaseLength = 5f;
+
     [Header("能量設定")]
     [InspectorName("初始能量")]
     [SerializeField, Min(0f)] private float initialEnergy = 100f;
@@ -26,6 +34,9 @@ public class playerlight : MonoBehaviour
     private float currentEnergy;
     private bool isLightOn;
     private ScanningSystem scanningSystem;
+    private Transform rangeIndicatorTransform;
+    private ParticleSystem[] rangeIndicatorParticles = System.Array.Empty<ParticleSystem>();
+    private float rangeIndicatorProgress;
 
     public Light ActiveLight => isLightOn && playerLight != null && playerLight.isActiveAndEnabled ? playerLight : null;
 
@@ -33,6 +44,7 @@ public class playerlight : MonoBehaviour
     {
         scanningSystem = GetComponent<ScanningSystem>();
         currentEnergy = Mathf.Max(0f, initialEnergy);
+        InitializeRangeIndicator();
         SetLight(false);
 
         if (energySlider != null)
@@ -47,6 +59,8 @@ public class playerlight : MonoBehaviour
 
     private void Update()
     {
+        UpdateRangeIndicator();
+
         if (scanningSystem == null) scanningSystem = GetComponent<ScanningSystem>();
         if (scanningSystem != null && scanningSystem.IsScanning)
         {
@@ -103,5 +117,85 @@ public class playerlight : MonoBehaviour
         {
             playerLight.enabled = isLightOn;
         }
+
+        if (isLightOn)
+        {
+            rangeIndicatorProgress = 1f;
+            ApplyRangeIndicatorScale();
+
+            foreach (ParticleSystem particle in rangeIndicatorParticles)
+            {
+                if (particle != null && !particle.isPlaying) particle.Play(true);
+            }
+        }
+    }
+
+    private void InitializeRangeIndicator()
+    {
+        if (rangeIndicator == null)
+        {
+            Transform[] childTransforms = GetComponentsInChildren<Transform>(true);
+            foreach (Transform child in childTransforms)
+            {
+                if (child != transform && child.name == "light domain2")
+                {
+                    rangeIndicator = child;
+                    break;
+                }
+            }
+        }
+
+        if (rangeIndicator == null) return;
+
+        rangeIndicatorTransform = rangeIndicator;
+        rangeIndicatorParticles = rangeIndicator.GetComponentsInChildren<ParticleSystem>(true);
+        rangeIndicatorTransform.localScale = Vector3.zero;
+        foreach (ParticleSystem particle in rangeIndicatorParticles)
+        {
+            if (particle != null) particle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+    }
+
+    private void UpdateRangeIndicator()
+    {
+        if (rangeIndicatorTransform == null || playerLight == null) return;
+
+        if (isLightOn)
+        {
+            rangeIndicatorProgress = 1f;
+        }
+        else
+        {
+            float transitionTime = Mathf.Max(0.01f, rangeIndicatorTransitionTime);
+            rangeIndicatorProgress = Mathf.MoveTowards(rangeIndicatorProgress, 0f, Time.deltaTime / transitionTime);
+        }
+
+        ApplyRangeIndicatorScale();
+
+        if (!isLightOn && rangeIndicatorProgress <= 0f)
+        {
+            foreach (ParticleSystem particle in rangeIndicatorParticles)
+            {
+                if (particle != null && particle.isPlaying)
+                    particle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+        }
+    }
+
+    private void ApplyRangeIndicatorScale()
+    {
+        if (rangeIndicatorTransform == null || playerLight == null) return;
+
+        float parentScale = 1f;
+        if (rangeIndicatorParticles.Length > 0 && rangeIndicatorParticles[0] != null &&
+            rangeIndicatorParticles[0].main.scalingMode == ParticleSystemScalingMode.Hierarchy)
+        {
+            Vector3 lightScale = playerLight.transform.lossyScale;
+            parentScale = Mathf.Max(0.01f, Mathf.Max(lightScale.x, Mathf.Max(lightScale.y, lightScale.z)));
+        }
+
+        float rangeScale = Mathf.Max(0f, playerLight.range) /
+            (Mathf.Max(0.01f, rangeIndicatorBaseLength) * parentScale);
+        rangeIndicatorTransform.localScale = Vector3.one * (rangeScale * rangeIndicatorProgress);
     }
 }
