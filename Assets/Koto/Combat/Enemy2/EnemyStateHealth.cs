@@ -64,12 +64,15 @@ public sealed class EnemyStateHealth : MonoBehaviour
 
     private bool entityDefeated;
 
+    private bool bodyDefeatPending;
+
     private Vector3 revivePosition;
 
     private GameObject npcInstance;
     private readonly Dictionary<Renderer, bool> entityRendererStates = new Dictionary<Renderer, bool>();
     private readonly Dictionary<Renderer, bool> npcRendererStates = new Dictionary<Renderer, bool>();
     private readonly Dictionary<Renderer, bool> bodyRendererStates = new Dictionary<Renderer, bool>();
+    private readonly Dictionary<Renderer, int> bodyRendererSortingOrders = new Dictionary<Renderer, int>();
 
     private bool initialized;
     private Coroutine reviveRoutine;
@@ -87,9 +90,11 @@ public sealed class EnemyStateHealth : MonoBehaviour
     public GameObject NpcInstance => npcInstance;
     public bool BodyCanAppear => isActiveAndEnabled && !IsFriendly && !entityDefeated &&
         bodyHasBeenIlluminated && Time.time < bodyLightLostAt + BodyLightLossDelay;
-    public bool BodyCanBeHit => BodyCanAppear && body != null && body.activeInHierarchy;
+    public bool BodyCanBeHit => BodyCanAppear && bodyHealth > 0 && body != null && body.activeInHierarchy;
 
     public event Action CombatInterrupted;
+    public event Action Damaged;
+    public event Action BodyDefeated;
     public event Action BecameFriendly;
     public event Action Revived;
 
@@ -99,13 +104,13 @@ public sealed class EnemyStateHealth : MonoBehaviour
     private void Update()
     {
         UpdateBodyIllumination();
-        SetRenderersVisible(bodyRendererStates, BodyCanAppear);
+        SetBodyRenderersVisible(BodyCanAppear);
     }
 
     private void OnDisable()
     {
         ResetBodyIllumination();
-        SetRenderersVisible(bodyRendererStates, false);
+        SetBodyRenderersVisible(false);
     }
 
     private void UpdateBodyIllumination()
@@ -152,11 +157,13 @@ public sealed class EnemyStateHealth : MonoBehaviour
         }
         CacheAppearanceRenderers(normalNpc, npcRendererStates);
         CacheAppearanceRenderers(body, bodyRendererStates);
+        foreach (Renderer renderer in bodyRendererStates.Keys)
+            if (renderer != null) bodyRendererSortingOrders[renderer] = renderer.sortingOrder;
         // Keep the Animator hierarchy alive; visibility is controlled through its renderers.
         SetActive(body, true);
         ApplyStatusVisuals();
         UpdateBodyIllumination();
-        SetRenderersVisible(bodyRendererStates, BodyCanAppear);
+        SetBodyRenderersVisible(BodyCanAppear);
     }
 
     public void TakeDamage(int damage)
@@ -165,11 +172,15 @@ public sealed class EnemyStateHealth : MonoBehaviour
         if (!isActiveAndEnabled || damage <= 0 || entityHealth <= 0 || entityDefeated) return;
         entityHealth = Mathf.Max(0, entityHealth - damage);
         Debug.Log($"【敵人】實體受到 {damage} 點傷害，目前血量：{entityHealth}。", this);
-        if (entityHealth != 0) return;
+        if (entityHealth != 0)
+        {
+            Damaged?.Invoke();
+            return;
+        }
 
         entityDefeated = true;
         ResetBodyIllumination();
-        SetRenderersVisible(bodyRendererStates, false);
+        SetBodyRenderersVisible(false);
         CombatInterrupted?.Invoke();
         reviveRoutine = StartCoroutine(ReviveEntity());
     }
@@ -202,13 +213,27 @@ public sealed class EnemyStateHealth : MonoBehaviour
         if (damage <= 0 || bodyHealth <= 0 || IsFriendly) return;
         bodyHealth = Mathf.Max(0, bodyHealth - damage);
         Debug.Log($"【敵人】本體受到 {damage} 點傷害，目前血量：{bodyHealth}。", this);
-        if (bodyHealth == 0) BecomeFriendly();
+        if (bodyHealth == 0)
+        {
+            bodyDefeatPending = true;
+            if (BodyDefeated != null)
+                BodyDefeated.Invoke();
+            else
+                CompleteBodyDefeat();
+        }
+    }
+
+    public void CompleteBodyDefeat()
+    {
+        if (!bodyDefeatPending) return;
+        bodyDefeatPending = false;
+        BecomeFriendly();
     }
 
     private IEnumerator ReviveEntity()
     {
         revivePosition = transform.position;
-        SetRenderersVisible(bodyRendererStates, false);
+        SetBodyRenderersVisible(false);
         Debug.Log($"【敵人】實體血量歸零，將在原地等待 {reviveDelay:0.##} 秒後復活。", this);
         yield return new WaitForSeconds(reviveDelay);
         transform.position = revivePosition;
@@ -221,6 +246,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
 
     private void BecomeFriendly()
     {
+        if (IsFriendly) return;
         if (reviveRoutine != null)
         {
             StopCoroutine(reviveRoutine);
@@ -231,7 +257,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
         entityDefeated = false;
         CombatInterrupted?.Invoke();
         ApplyStatusVisuals();
-        SetRenderersVisible(bodyRendererStates, false);
+        SetBodyRenderersVisible(false);
         BecameFriendly?.Invoke();
         Debug.Log("【敵人】本體血量歸零，已切換友好狀態並顯示 NPC 物件。", this);
     }
@@ -279,7 +305,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
 
         if (isFriendly)
         {
-            SetRenderersVisible(bodyRendererStates, false);
+            SetBodyRenderersVisible(false);
         }
     }
 
@@ -340,6 +366,21 @@ public sealed class EnemyStateHealth : MonoBehaviour
         {
             if (entry.Key != null)
                 entry.Key.enabled = visible && entry.Value;
+        }
+    }
+
+    private void SetBodyRenderersVisible(bool visible)
+    {
+        // Body renderers must be enabled on reveal; preserving a cached disabled state can leave
+        // every moster2 sprite hidden even though illumination detection and summon animation run.
+        foreach (var entry in bodyRendererStates)
+        {
+            if (entry.Key != null)
+            {
+                entry.Key.enabled = visible;
+                if (bodyRendererSortingOrders.TryGetValue(entry.Key, out int originalSortingOrder))
+                    entry.Key.sortingOrder = visible ? originalSortingOrder + 100 : originalSortingOrder;
+            }
         }
     }
     private void OnDrawGizmosSelected()

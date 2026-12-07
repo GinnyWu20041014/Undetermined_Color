@@ -28,14 +28,15 @@ public sealed class EnemyAnimationController : MonoBehaviour
     private Animator resolvedNpcAnimator;
     private int npcAnimationStateHash;
     private bool hasNpcAnimationState;
+    private Coroutine npcWalkCycleRoutine;
 
-    [Header("受光召喚動畫")]
-    [InspectorName("實體召喚動畫狀態名稱")]
-    [Tooltip("影紋首次受到光線照射時，實體要播放的完整 Animator 狀態名稱。Enemy2 預設為 Base Layer.call。")]
-    [SerializeField] private string entitySummonAnimationStateName = "Base Layer.call";
+    [Header("受光顯示與受擊動畫")]
+    [InspectorName("實體受光／受擊動畫狀態名稱")]
+    [Tooltip("影紋首次受到光線照射時，實體要播放一次的完整 Animator 狀態名稱。Enemy2 使用 Base Layer.hit enemy2。")]
+    [SerializeField] private string entitySummonAnimationStateName = "Base Layer.hit enemy2";
 
-    [InspectorName("實體召喚動畫片段")]
-    [Tooltip("放入 Enemy2 的 call 動畫片段；未指定時會依狀態名稱自動尋找。")]
+    [InspectorName("實體受光／受擊動畫片段")]
+    [Tooltip("放入 Enemy2 的 hit enemy2 動畫片段；未指定時會依狀態名稱自動尋找。")]
     [SerializeField] private AnimationClip entitySummonAnimationClip = null;
 
     [InspectorName("實體召喚後待機動畫狀態名稱")]
@@ -97,6 +98,14 @@ public sealed class EnemyAnimationController : MonoBehaviour
     [Tooltip("放入影紋／本體的攻擊動畫片段，用來計算攻擊與攻擊點命中區間。")]
     [SerializeField] private AnimationClip bodyAttackAnimationClip = null;
 
+    [Header("影紋死亡動畫")]
+    [InspectorName("影紋死亡動畫狀態名稱")]
+    [Tooltip("影紋血量歸零時播放的 Animator 狀態。moster2 預設為 Base Layer.die moster。")]
+    [SerializeField] private string bodyDeathAnimationStateName = "Base Layer.die moster";
+
+    [InspectorName("影紋死亡動畫片段")]
+    [SerializeField] private AnimationClip bodyDeathAnimationClip = null;
+
     [Header("Animator 參數")]
     [InspectorName("實體移動參數名稱")]
     [Tooltip("Enemy2 Animator 內控制走路的 Bool 參數。目前控制器使用 isMoving。若找不到此參數才會改用上方狀態名稱。")]
@@ -107,7 +116,7 @@ public sealed class EnemyAnimationController : MonoBehaviour
     [SerializeField] private string entityAttackTriggerParameterName = "attack";
 
     [InspectorName("實體召喚參數名稱")]
-    [Tooltip("Enemy2 Animator 內播放召喚的 Trigger 參數。目前控制器使用 call。")]
+    [Tooltip("Enemy2 Animator 內播放受光／受擊一次性動畫的 Trigger 參數。Enemy2 使用 hit。")]
     [SerializeField] private string entitySummonTriggerParameterName = "call";
 
     [InspectorName("實體顯示影紋參數名稱")]
@@ -131,7 +140,11 @@ public sealed class EnemyAnimationController : MonoBehaviour
 
     private bool isEntitySummoning;
 
+    private bool isEntityHitAnimating;
+
     private bool isBodySummoning;
+
+    private bool isBodyDeathAnimating;
 
     private bool bodyWasVisible;
 
@@ -147,7 +160,11 @@ public sealed class EnemyAnimationController : MonoBehaviour
 
     private Coroutine entitySummonRoutine;
 
+    private Coroutine entityHitRoutine;
+
     private Coroutine bodySummonRoutine;
+
+    private Coroutine bodyDeathRoutine;
     private EnemyStateHealth state;
     private EnemyPlayerAttackController combat;
     private EnemyAreaMovement movement;
@@ -155,7 +172,8 @@ public sealed class EnemyAnimationController : MonoBehaviour
     private GameObject body => state != null ? state.Body : null;
     private bool isEntityAttacking => combat != null && combat.IsEntityAttacking;
     private bool isBodyAttacking => combat != null && combat.IsBodyAttacking;
-    public bool IsSummoning => isActiveAndEnabled && IsAnySummonInProgress();
+    public bool IsSummoning => isActiveAndEnabled &&
+        (IsAnySummonInProgress() || isEntityHitAnimating || isBodyDeathAnimating);
     public bool IsEntitySummoning => isEntitySummoning;
     public bool IsBodySummoning => isBodySummoning;
     public float EntityAttackDuration => GetAnimationDuration(entityAttackAnimationClip);
@@ -184,6 +202,8 @@ public sealed class EnemyAnimationController : MonoBehaviour
         if (state != null)
         {
             state.CombatInterrupted += OnCombatInterrupted;
+            state.Damaged += OnEntityDamaged;
+            state.BodyDefeated += OnBodyDefeated;
             state.Revived += OnRevived;
             state.BecameFriendly += OnBecameFriendly;
         }
@@ -195,6 +215,8 @@ public sealed class EnemyAnimationController : MonoBehaviour
         if (state != null)
         {
             state.CombatInterrupted -= OnCombatInterrupted;
+            state.Damaged -= OnEntityDamaged;
+            state.BodyDefeated -= OnBodyDefeated;
             state.Revived -= OnRevived;
             state.BecameFriendly -= OnBecameFriendly;
         }
@@ -204,8 +226,6 @@ public sealed class EnemyAnimationController : MonoBehaviour
     private void Update()
     {
         UpdateBodyVisibility();
-        if (state != null && state.IsFriendly)
-            SetNpcLocomotionAnimation(false);
     }
 
     private void OnMoved(Vector3 displacement)
@@ -228,6 +248,7 @@ public sealed class EnemyAnimationController : MonoBehaviour
     private void OnCombatInterrupted()
     {
         CancelAllSummons(false);
+        CancelEntityHitAnimation();
         SetEntityHasBodyParameter(false);
         bodyWasVisible = false;
         hasBodyAnimationState = false;
@@ -244,8 +265,72 @@ public sealed class EnemyAnimationController : MonoBehaviour
         SetEntityLocomotionAnimation(false);
     }
 
+    private void OnEntityDamaged()
+    {
+        if (isEntitySummoning || state == null || state.IsEntityDefeated) return;
+        combat?.CancelAllAttacks(false);
+        PlayEntityHitAnimation();
+    }
+
+    private bool PlayEntityHitAnimation()
+    {
+        if (state == null || state.IsEntityDefeated ||
+            !PlayEntityAnimatorState(entitySummonAnimationStateName, "實體受擊", true, true))
+        {
+            return false;
+        }
+
+        if (entityHitRoutine != null)
+            StopCoroutine(entityHitRoutine);
+        isEntityHitAnimating = true;
+        entityHitRoutine = StartCoroutine(EntityHitAnimationRoutine());
+        return true;
+    }
+
+    private IEnumerator EntityHitAnimationRoutine()
+    {
+        yield return new WaitForSeconds(GetAnimationDuration(entitySummonAnimationClip));
+        entityHitRoutine = null;
+        isEntityHitAnimating = false;
+        if (state != null && !state.IsEntityDefeated && !state.IsFriendly)
+            SetEntityLocomotionAnimation(false);
+    }
+
+    private void CancelEntityHitAnimation()
+    {
+        if (entityHitRoutine != null)
+        {
+            StopCoroutine(entityHitRoutine);
+            entityHitRoutine = null;
+        }
+        isEntityHitAnimating = false;
+    }
+
+    private void OnBodyDefeated()
+    {
+        combat?.CancelAllAttacks(false);
+        CancelAllSummons(false);
+        if (PlayBodyAnimatorState(bodyDeathAnimationStateName, "影紋死亡", true, true))
+        {
+            isBodyDeathAnimating = true;
+            bodyDeathRoutine = StartCoroutine(BodyDeathAnimationRoutine());
+            return;
+        }
+
+        state?.CompleteBodyDefeat();
+    }
+
+    private IEnumerator BodyDeathAnimationRoutine()
+    {
+        yield return new WaitForSeconds(GetAnimationDuration(bodyDeathAnimationClip));
+        bodyDeathRoutine = null;
+        isBodyDeathAnimating = false;
+        state?.CompleteBodyDefeat();
+    }
+
     private void OnBecameFriendly()
     {
+        CancelNpcWalkCycle();
         hasNpcAnimationState = false;
         SetNpcLocomotionAnimation(false);
     }
@@ -254,18 +339,27 @@ public sealed class EnemyAnimationController : MonoBehaviour
     {
         Unbind();
         CancelAllSummons(false);
+        CancelEntityHitAnimation();
         combat?.CancelAllAttacks(false);
+        if (bodyDeathRoutine != null)
+        {
+            StopCoroutine(bodyDeathRoutine);
+            bodyDeathRoutine = null;
+            isBodyDeathAnimating = false;
+            state?.CompleteBodyDefeat();
+        }
         hasEntityAnimationState = false;
         hasBodyAnimationState = false;
         bodyWasVisible = false;
         if (resolvedNpcAnimator != null && resolvedNpcAnimator.isActiveAndEnabled)
             TrySetBoolParameter(resolvedNpcAnimator, npcMovingBoolParameterName, false);
+        CancelNpcWalkCycle();
         hasNpcAnimationState = false;
     }
 
     public bool TryPlayEntityAttack()
     {
-        if (IsSummoning)
+        if (IsSummoning || isEntityHitAnimating)
         {
             return false;
         }
@@ -386,14 +480,16 @@ public sealed class EnemyAnimationController : MonoBehaviour
 
     private void StartSummonAnimations()
     {
-        // 光線剛照到時，中斷既有揮擊，讓兩個 call 動畫能從第 0 秒完整播放。
+        ResolveAttackAnimationReferences();
+
+        // 光線剛照到時，中斷既有揮擊，讓實體受擊式顯示與影紋召喚各播放一次。
         combat?.CancelAllAttacks(false);
         SetEntityHasBodyParameter(true);
 
         // 召喚屬於一次性動畫，直接從第 0 秒播放；名稱找不到時才退回 Trigger。
         bool entitySummonStarted = PlayEntityAnimatorState(
             entitySummonAnimationStateName,
-            "實體召喚",
+            "實體受光顯示",
             true,
             false);
         if (!entitySummonStarted)
@@ -404,7 +500,7 @@ public sealed class EnemyAnimationController : MonoBehaviour
         }
         if (!entitySummonStarted)
         {
-            entitySummonStarted = PlayEntityAnimatorState(entitySummonAnimationStateName, "實體召喚", true, true);
+            entitySummonStarted = PlayEntityAnimatorState(entitySummonAnimationStateName, "實體受光顯示", true, true);
         }
         if (entitySummonStarted)
         {
@@ -422,10 +518,20 @@ public sealed class EnemyAnimationController : MonoBehaviour
             isBodySummoning = true;
             bodySummonRoutine = StartCoroutine(BodySummonRoutine());
         }
+        else
+        {
+            // 實體與影紋 Animator 分開播放；即使實體召喚成功，影紋狀態缺失時仍需顯示本體。
+            SetBodyIdleAnimation();
+        }
+
+        if (!entitySummonStarted)
+        {
+            SetEntityLocomotionAnimation(false);
+        }
 
         if (entitySummonStarted || bodySummonStarted)
         {
-            Debug.Log("【敵人】受到光線照射，已播放實體與影紋的召喚動畫。", this);
+            Debug.Log("【敵人】受到光線照射，已播放一次實體顯示動畫並召喚影紋。", this);
             return;
         }
 
@@ -456,7 +562,8 @@ public sealed class EnemyAnimationController : MonoBehaviour
         if (body != null && body.activeInHierarchy && state != null && !state.IsFriendly &&
             state.BodyCanAppear)
         {
-            SetBodyIdleAnimation();
+            // Explicitly restart the idle state so a looping call clip cannot retain the pose.
+            SetBodyIdleAnimation(true);
         }
     }
 
@@ -526,6 +633,11 @@ public sealed class EnemyAnimationController : MonoBehaviour
         if (bodyAttackAnimationClip == null)
         {
             bodyAttackAnimationClip = FindAnimatorClip(bodyAttackAnimator, bodyAttackAnimationStateName);
+        }
+
+        if (bodyDeathAnimationClip == null)
+        {
+            bodyDeathAnimationClip = FindAnimatorClip(bodyAttackAnimator, bodyDeathAnimationStateName);
         }
 
         if (bodySummonAnimationClip == null)
@@ -665,7 +777,7 @@ public sealed class EnemyAnimationController : MonoBehaviour
             SetNpcLocomotionAnimation(isMoving);
             return;
         }
-        if (isEntityAttacking || isEntitySummoning ||
+        if (isEntityAttacking || isEntitySummoning || isEntityHitAnimating ||
             (state != null && state.IsEntityDefeated) || entityAttackAnimator == null)
         {
             return;
@@ -695,6 +807,7 @@ public sealed class EnemyAnimationController : MonoBehaviour
             target = state.NpcInstance.GetComponentInChildren<Animator>(true);
         if (resolvedNpcAnimator != target)
         {
+            CancelNpcWalkCycle();
             resolvedNpcAnimator = target;
             hasNpcAnimationState = false;
         }
@@ -705,8 +818,65 @@ public sealed class EnemyAnimationController : MonoBehaviour
             hasNpcAnimationState = false;
             return;
         }
+
+        if (isMoving)
+        {
+            CancelNpcWalkCycle();
+            PlayAnimatorState(target, npcWalkAnimationStateName, "NPC 待機／行走", false, false,
+                ref npcAnimationStateHash, ref hasNpcAnimationState);
+            return;
+        }
+
+        if (npcWalkCycleRoutine != null) return;
+
+        int walkStateHash = Animator.StringToHash(npcWalkAnimationStateName);
+        AnimatorStateInfo currentState = target.GetCurrentAnimatorStateInfo(0);
+        bool walkingOrEnteringWalk = currentState.fullPathHash == walkStateHash ||
+            (target.IsInTransition(0) && target.GetNextAnimatorStateInfo(0).fullPathHash == walkStateHash);
+        if (walkingOrEnteringWalk)
+        {
+            npcWalkCycleRoutine = StartCoroutine(FinishNpcWalkCycle(target, walkStateHash));
+            return;
+        }
+
         PlayAnimatorState(target, isMoving ? npcWalkAnimationStateName : npcIdleAnimationStateName,
             "NPC 待機／移動", false, false, ref npcAnimationStateHash, ref hasNpcAnimationState);
+    }
+
+    private IEnumerator FinishNpcWalkCycle(Animator target, int walkStateHash)
+    {
+        while (target != null && target.isActiveAndEnabled && target.IsInTransition(0))
+            yield return null;
+
+        if (target != null && target.isActiveAndEnabled)
+        {
+            AnimatorStateInfo walkState = target.GetCurrentAnimatorStateInfo(0);
+            if (walkState.fullPathHash == walkStateHash)
+            {
+                float cycleEnd = Mathf.Floor(walkState.normalizedTime) + 1f;
+                while (target != null && target.isActiveAndEnabled &&
+                    target.GetCurrentAnimatorStateInfo(0).fullPathHash == walkStateHash &&
+                    target.GetCurrentAnimatorStateInfo(0).normalizedTime < cycleEnd)
+                {
+                    yield return null;
+                }
+            }
+        }
+
+        npcWalkCycleRoutine = null;
+        if (target != null && target.isActiveAndEnabled && state != null && state.IsFriendly &&
+            resolvedNpcAnimator == target)
+        {
+            PlayAnimatorState(target, npcIdleAnimationStateName, "NPC 待機", false, false,
+                ref npcAnimationStateHash, ref hasNpcAnimationState);
+        }
+    }
+
+    private void CancelNpcWalkCycle()
+    {
+        if (npcWalkCycleRoutine == null) return;
+        StopCoroutine(npcWalkCycleRoutine);
+        npcWalkCycleRoutine = null;
     }
 
     private string GetEntityIdleAnimationStateName()
@@ -720,14 +890,14 @@ public sealed class EnemyAnimationController : MonoBehaviour
         return entityIdleAnimationStateName;
     }
 
-    public void SetBodyIdleAnimation()
+    public void SetBodyIdleAnimation(bool restart = false)
     {
-        if (isBodyAttacking || isBodySummoning || body == null || state == null || !state.BodyCanAppear || bodyAttackAnimator == null)
+        if (isBodyAttacking || isBodySummoning || isBodyDeathAnimating || body == null || state == null || !state.BodyCanAppear || bodyAttackAnimator == null)
         {
             return;
         }
 
-        PlayBodyAnimatorState(bodyIdleAnimationStateName, "影紋待機", false, false);
+        PlayBodyAnimatorState(bodyIdleAnimationStateName, "影紋待機", restart, false);
     }
 
     private void UpdateBodyVisibility()

@@ -54,7 +54,7 @@ public class playerlight : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.E))
         {
             SetLight(!isLightOn && currentEnergy > 0f);
         }

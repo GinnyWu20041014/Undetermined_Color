@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 9035573368360648725}
   - component: {fileID: 5743802623256477850}
   m_Layer: 0
-  m_Name: Enemy2  (1)
+  m_Name: Enemy2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -327,8 +327,8 @@ MonoBehaviour:
   npcMovingBoolParameterName: isMoving
   npcIdleAnimationStateName: Base Layer.stand npc2
   npcWalkAnimationStateName: Base Layer.walk npc2
-  entitySummonAnimationStateName: Base Layer.call
-  entitySummonAnimationClip: {fileID: 7400000, guid: f141ad12baa61284eb6c8d72edbb5391, type: 2}
+  entitySummonAnimationStateName: Base Layer.hit enemy2
+  entitySummonAnimationClip: {fileID: 7400000, guid: 09c19e9ed5a8aa943b33accc6006930c, type: 2}
   entitySummonedIdleAnimationStateName: Base Layer.stand with moster
   bodySummonAnimationStateName: Base Layer.call
   bodySummonAnimationClip: {fileID: 7400000, guid: e106a80be4027d343ae50ef9bca9ddd3, type: 2}
@@ -343,9 +343,11 @@ MonoBehaviour:
   bodyIdleAnimationStateName: Base Layer.stand
   bodyAttackAnimationStateName: Base Layer.attack2
   bodyAttackAnimationClip: {fileID: 7400000, guid: c7b71384ddb62cb4ca3ea1179893f16c, type: 2}
+  bodyDeathAnimationStateName: Base Layer.die moster
+  bodyDeathAnimationClip: {fileID: 7400000, guid: f2fd84d0ad375a043a7054671ffbacfb, type: 2}
   entityMovingBoolParameterName: isMoving
   entityAttackTriggerParameterName: attak
-  entitySummonTriggerParameterName: call
+  entitySummonTriggerParameterName: hit
   entityHasBodyBoolParameterName: hasMonster
   bodyAttackTriggerParameterName: attack2
   visualRoot: {fileID: 1270142193612848373}
