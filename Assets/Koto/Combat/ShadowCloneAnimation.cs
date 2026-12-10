@@ -7,6 +7,8 @@ public sealed class ShadowCloneAnimation : MonoBehaviour
 {
     [SerializeField] private UnityArmatureComponent armature;
     [SerializeField] private string summonAnimation = "appear";
+    [Tooltip("appear 動畫播放時間（秒）。DragonBones 素材目前每秒 24 格。")]
+    [SerializeField, Min(0.01f)] private float summonAnimationDuration = 34f / 24f;
     [SerializeField] private string idleAnimation = "idle";
     [SerializeField] private string moveAnimation = "move";
     [SerializeField] private string[] attackAnimations = { "attack1", "attack2", "attack3" };
@@ -15,6 +17,9 @@ public sealed class ShadowCloneAnimation : MonoBehaviour
     [SerializeField] private string deathAnimation = "SpecialAttack";
     private string currentAnimation;
     private bool facingRight;
+    private float summonAnimationEndTime;
+
+    public bool IsPlayingSummon => Time.time < summonAnimationEndTime;
 
     private void Awake()
     {
@@ -23,12 +28,25 @@ public sealed class ShadowCloneAnimation : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (armature != null && armature.armature != null) armature.armature.flipX = !facingRight;
+        Vector3 scale = transform.localScale;
+        float facingScaleX = Mathf.Abs(scale.x) * (facingRight ? -1f : 1f);
+        if (!Mathf.Approximately(scale.x, facingScaleX))
+        {
+            scale.x = facingScaleX;
+            transform.localScale = scale;
+        }
+
+        if (armature != null && armature.armature != null)
+            armature.armature.flipX = false;
     }
 
     public void SetFacingRight(bool value) => facingRight = value;
 
-    public void PlaySummon() => Play(summonAnimation, 1);
+    public void PlaySummon()
+    {
+        Play(summonAnimation, 1);
+        summonAnimationEndTime = Time.time + Mathf.Max(0.01f, summonAnimationDuration);
+    }
     public void SetMoving(bool moving) => Play(moving ? moveAnimation : idleAnimation, 0);
     public float PlayAttack(int stage)
     {

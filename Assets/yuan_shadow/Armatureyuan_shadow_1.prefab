@@ -400,6 +400,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   armature: {fileID: 5933778483544783023}
   summonAnimation: appear
+  summonAnimationDuration: 1.4166667
   idleAnimation: idle
   moveAnimation: move
   attackAnimations:

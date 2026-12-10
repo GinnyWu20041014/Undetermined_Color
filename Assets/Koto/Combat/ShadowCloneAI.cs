@@ -44,7 +44,6 @@ public sealed class ShadowCloneAI : MonoBehaviour
         if (attackPoint == null) attackPoint = transform;
         PlayerMovement movement = playerTransform.GetComponentInParent<PlayerMovement>();
         animations?.SetFacingRight(movement != null ? movement.IsFacingRight : playerTransform.lossyScale.x < 0f);
-        animations?.PlaySummon();
     }
 
     private void Update()
@@ -55,6 +54,7 @@ public sealed class ShadowCloneAI : MonoBehaviour
         Vector3 clonePosition = transform.position;
         if (!Mathf.Approximately(clonePosition.y, lockedY))
             transform.position = new Vector3(clonePosition.x, lockedY, clonePosition.z);
+        if (animations != null && animations.IsPlayingSummon) return;
 
         Object target = FindTarget(out Vector3 targetPosition);
         if (reservedTarget != null && reservedTarget != target &&
@@ -147,7 +147,12 @@ public sealed class ShadowCloneAI : MonoBehaviour
 
     private void FaceTarget(Vector3 targetPosition)
     {
-        float horizontalDirection = targetPosition.x - transform.position.x;
+        Vector3 toTarget = Vector3.ProjectOnPlane(targetPosition - transform.position, Vector3.up);
+        Camera camera = Camera.main;
+        Vector3 screenRight = camera != null
+            ? Vector3.ProjectOnPlane(camera.transform.right, Vector3.up).normalized
+            : Vector3.right;
+        float horizontalDirection = Vector3.Dot(toTarget, screenRight);
         if (Mathf.Abs(horizontalDirection) > 0.001f)
             animations?.SetFacingRight(horizontalDirection > 0f);
     }
