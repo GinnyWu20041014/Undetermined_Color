@@ -78,7 +78,6 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
     private EnemyAreaMovement movement;
     private Monster3ThornAttack thornAttack;
     private ShadowCloneAI attractedClone;
-    private readonly HashSet<int> evaluatedCloneAttractions = new HashSet<int>();
     private GameObject body => state != null ? state.Body : null;
     private int attackPower => state != null ? state.AttackPower : 0;
     public bool IsEntityAttacking => isEntityAttacking;
@@ -242,9 +241,7 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         foreach (ShadowCloneAI clone in clones)
         {
             if (clone == null || !clone.CanAttractEnemies ||
-                HorizontalDistance(clone.transform.position) > playerDetectionRange ||
-                !evaluatedCloneAttractions.Add(clone.GetInstanceID()) ||
-                UnityEngine.Random.value > clone.EnemyAttractionChance) continue;
+                HorizontalDistance(clone.transform.position) > playerDetectionRange) continue;
             float distance = HorizontalDistance(clone.transform.position);
             if (distance < nearest)
             {

@@ -87,7 +87,6 @@ public sealed class Monster32StateHealth : MonoBehaviour
     private Monster32AnimationController animations;
     private Monster3ThornAttack thornAttack;
     private ShadowCloneAI attractedClone;
-    private readonly HashSet<int> evaluatedCloneAttractions = new HashSet<int>();
     private Coroutine entityAttackRoutine;
     private bool isEntityAttacking;
     private float nextEntityAttackAt;
@@ -517,8 +516,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
         {
             if (clone == null || !clone.CanAttractEnemies) continue;
             float distance = Vector3.ProjectOnPlane(transform.position - clone.transform.position, Vector3.up).sqrMagnitude;
-            if (distance > playerDetectionRange * playerDetectionRange || distance >= nearest ||
-                !evaluatedCloneAttractions.Add(clone.GetInstanceID()) || Random.value > clone.EnemyAttractionChance) continue;
+            if (distance > playerDetectionRange * playerDetectionRange || distance >= nearest) continue;
             nearest = distance;
             attractedClone = clone;
         }

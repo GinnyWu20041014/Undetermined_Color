@@ -380,13 +380,12 @@ MonoBehaviour:
   moveSpeed: 3
   attackRange: 1.5
   attackRadius: 0.7
-  orbitSpacing: 0.8
+  attackPointForwardOffset: 0.35
   maxHealth: 100
   firstAttackDamage: 10
   secondAttackDamage: 15
   thirdAttackDamage: 25
   comboCooldown: 2
-  enemyAttractionChance: 0.25
 --- !u!114 &8224771023410000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -407,6 +406,10 @@ MonoBehaviour:
   - attack1
   - attack2
   - attack3
+  attackAnimationDurations:
+  - 0.6666667
+  - 0.4583333
+  - 0.7916667
   deathAnimation: SpecialAttack
 --- !u!4 &2921340442397244747
 Transform:

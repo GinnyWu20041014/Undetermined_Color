@@ -11,68 +11,78 @@ public sealed class ShadowCloneAI : MonoBehaviour
     [SerializeField, Min(0.1f)] private float moveSpeed = 3f;
     [SerializeField, Min(0.1f)] private float attackRange = 1.5f;
     [SerializeField, Min(0.01f)] private float attackRadius = 0.7f;
-    [SerializeField, Min(0f)] private float orbitSpacing = 0.8f;
+    [Tooltip("攻擊點朝目標方向延伸的距離（世界單位）。")]
+    [SerializeField, Min(0f)] private float attackPointForwardOffset = 0.35f;
     [Header("生命與攻擊")]
     [SerializeField, Min(1)] private int maxHealth = 100;
     [SerializeField, Min(1)] private int firstAttackDamage = 10;
     [SerializeField, Min(1)] private int secondAttackDamage = 15;
     [SerializeField, Min(1)] private int thirdAttackDamage = 25;
     [SerializeField, Min(0f)] private float comboCooldown = 2f;
-    [SerializeField, Range(0f, 1f)] private float enemyAttractionChance = 0.25f;
 
     private Transform player;
-    private List<ShadowCloneAI> siblingClones;
     private ShadowCloneAnimation animations;
     private int currentHealth;
     private float nextComboTime;
     private bool dead;
     private bool recalling;
     private float lockedY;
-    private float lockedZ;
     private Coroutine attackRoutine;
+    private Object reservedTarget;
     private static readonly Dictionary<Object, ShadowCloneAI> TargetOwners = new Dictionary<Object, ShadowCloneAI>();
 
     public bool IsDead => dead;
     public bool CanAttractEnemies => !dead && !recalling && isActiveAndEnabled && gameObject.activeInHierarchy;
-    public float EnemyAttractionChance => Mathf.Clamp01(enemyAttractionChance);
     public float HitRadius => Mathf.Max(0.1f, attackRadius);
 
-    public void Initialize(Transform playerTransform, List<ShadowCloneAI> siblings, ShadowCloneAnimation animationDriver,
-        float fixedY, float fixedZ)
+    public void Initialize(Transform playerTransform, ShadowCloneAnimation animationDriver, float fixedY)
     {
         player = playerTransform;
-        siblingClones = siblings;
         animations = animationDriver;
         currentHealth = Mathf.Max(1, maxHealth);
         lockedY = fixedY;
-        lockedZ = fixedZ;
         if (attackPoint == null) attackPoint = transform;
+        PlayerMovement movement = playerTransform.GetComponentInParent<PlayerMovement>();
+        animations?.SetFacingRight(movement != null ? movement.IsFacingRight : playerTransform.lossyScale.x < 0f);
         animations?.PlaySummon();
     }
 
     private void Update()
     {
         if (dead || recalling || player == null) return;
+
+        // 召喚時鎖定玩家當下的世界 Y，之後不隨索敵或移動改變。
+        Vector3 clonePosition = transform.position;
+        if (!Mathf.Approximately(clonePosition.y, lockedY))
+            transform.position = new Vector3(clonePosition.x, lockedY, clonePosition.z);
+
         Object target = FindTarget(out Vector3 targetPosition);
+        if (reservedTarget != null && reservedTarget != target &&
+            TargetOwners.TryGetValue(reservedTarget, out ShadowCloneAI previousOwner) && previousOwner == this)
+            TargetOwners.Remove(reservedTarget);
+        reservedTarget = target;
+        if (target != null) TargetOwners[target] = this;
         if (target == null)
         {
             animations?.SetMoving(false);
             return;
         }
+        FaceTarget(targetPosition);
+        if (attackRoutine != null) return;
 
         targetPosition.y = lockedY;
-        targetPosition.z = lockedZ;
-        float distance = Mathf.Abs(targetPosition.x - transform.position.x);
-        Vector3 destination = new Vector3(targetPosition.x, lockedY, lockedZ);
-        if (siblingClones != null)
+        Vector3 attackPosition = GetAttackPointPosition(targetPosition);
+        Vector3 toTarget = Vector3.ProjectOnPlane(targetPosition - attackPosition, Vector3.up);
+        float distance = toTarget.magnitude;
+        float desiredDistance = Mathf.Max(0.1f, Mathf.Min(attackRange * 0.6f, attackRadius + 0.15f));
+        if (distance > desiredDistance)
         {
-            int index = siblingClones.IndexOf(this);
-            if (index > 0) destination.x += orbitSpacing * index;
-        }
-        if (distance > attackRange * 0.8f)
-        {
-            float x = Mathf.MoveTowards(transform.position.x, destination.x, moveSpeed * Time.deltaTime);
-            transform.position = new Vector3(x, lockedY, lockedZ);
+            Vector3 direction = toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized : Vector3.right;
+            Vector3 attackPointOffset = Vector3.ProjectOnPlane(attackPosition - transform.position, Vector3.up);
+            Vector3 desiredAttackPoint = targetPosition - direction * desiredDistance;
+            Vector3 destination = desiredAttackPoint - attackPointOffset;
+            destination.y = lockedY;
+            transform.position = Vector3.MoveTowards(transform.position, destination, moveSpeed * Time.deltaTime);
             animations?.SetMoving(true);
             return;
         }
@@ -92,7 +102,7 @@ public sealed class ShadowCloneAI : MonoBehaviour
             if (enemy == null || !enemy.isActiveAndEnabled || enemy.IsFriendly || enemy.IsEntityDefeated) continue;
             if (enemy.BodyCanBeHit && enemy.Body != null && IsAvailable(enemy))
             {
-                float d = (enemy.Body.transform.position - player.position).sqrMagnitude;
+                float d = HorizontalSqrDistance(enemy.Body.transform.position, player.position);
                 if (d < bestDistance) { best = enemy; position = enemy.Body.transform.position; bestDistance = d; }
             }
         }
@@ -101,7 +111,7 @@ public sealed class ShadowCloneAI : MonoBehaviour
             if (enemy == null || !enemy.isActiveAndEnabled || enemy.IsFriendly || enemy.IsEntityDefeated) continue;
             if (enemy.BodyCanBeHit && enemy.Body != null && IsAvailable(enemy))
             {
-                float d = (enemy.Body.transform.position - player.position).sqrMagnitude;
+                float d = HorizontalSqrDistance(enemy.Body.transform.position, player.position);
                 if (d < bestDistance) { best = enemy; position = enemy.Body.transform.position; bestDistance = d; }
             }
         }
@@ -112,20 +122,38 @@ public sealed class ShadowCloneAI : MonoBehaviour
         {
             if (enemy == null || !enemy.isActiveAndEnabled || enemy.IsFriendly || enemy.IsEntityDefeated || !IsAvailable(enemy)) continue;
             Transform target = enemy.Entity != null ? enemy.Entity.transform : enemy.transform;
-            float d = (target.position - player.position).sqrMagnitude;
+            float d = HorizontalSqrDistance(target.position, player.position);
             if (d < bestDistance) { best = enemy; position = target.position; bestDistance = d; }
         }
         foreach (Monster32StateHealth enemy in FindObjectsByType<Monster32StateHealth>(FindObjectsSortMode.None))
         {
             if (enemy == null || !enemy.isActiveAndEnabled || enemy.IsFriendly || enemy.IsEntityDefeated || !IsAvailable(enemy)) continue;
             Transform target = enemy.Entity != null ? enemy.Entity.transform : enemy.transform;
-            float d = (target.position - player.position).sqrMagnitude;
+            float d = HorizontalSqrDistance(target.position, player.position);
             if (d < bestDistance) { best = enemy; position = target.position; bestDistance = d; }
         }
         return best;
     }
 
     private bool IsAvailable(Object target) => !TargetOwners.TryGetValue(target, out ShadowCloneAI owner) || owner == null || owner == this || owner.dead;
+
+    private Vector3 GetAttackPointPosition(Vector3 targetPosition)
+    {
+        Vector3 basePosition = attackPoint != null ? attackPoint.position : transform.position;
+        Vector3 direction = Vector3.ProjectOnPlane(targetPosition - basePosition, Vector3.up);
+        if (direction.sqrMagnitude <= 0.0001f || attackPointForwardOffset <= 0f) return basePosition;
+        return basePosition + direction.normalized * attackPointForwardOffset;
+    }
+
+    private void FaceTarget(Vector3 targetPosition)
+    {
+        float horizontalDirection = targetPosition.x - transform.position.x;
+        if (Mathf.Abs(horizontalDirection) > 0.001f)
+            animations?.SetFacingRight(horizontalDirection > 0f);
+    }
+
+    private static float HorizontalSqrDistance(Vector3 first, Vector3 second) =>
+        Vector3.ProjectOnPlane(first - second, Vector3.up).sqrMagnitude;
 
     private IEnumerator AttackCombo(Object target)
     {
@@ -134,13 +162,14 @@ public sealed class ShadowCloneAI : MonoBehaviour
         for (int i = 0; i < damages.Length; i++)
         {
             if (dead || !TargetStillHostile(target)) break;
-            animations?.PlayAttack(i);
-            yield return new WaitForSeconds(0.25f);
+            float attackDuration = animations != null ? animations.PlayAttack(i) : 0.6f;
+            yield return new WaitForSeconds(attackDuration * 0.4f);
             if (TargetStillHostile(target)) ApplyDamage(target, damages[i]);
-            if (i < damages.Length - 1) yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(attackDuration * 0.6f);
         }
         nextComboTime = Time.time + comboCooldown;
         if (TargetOwners.TryGetValue(target, out ShadowCloneAI owner) && owner == this) TargetOwners.Remove(target);
+        if (reservedTarget == target) reservedTarget = null;
         attackRoutine = null;
     }
 
@@ -153,12 +182,20 @@ public sealed class ShadowCloneAI : MonoBehaviour
 
     private void ApplyDamage(Object target, int damage)
     {
-        Vector3 origin = attackPoint != null ? attackPoint.position : transform.position;
-        Vector3 targetPosition = target is EnemyStateHealth e ? (e.BodyCanBeHit && e.Body != null ? e.Body.transform.position : e.Entity.transform.position) :
-            target is Monster32StateHealth m ? (m.BodyCanBeHit && m.Body != null ? m.Body.transform.position : m.Entity.transform.position) : origin;
+        Vector3 targetPosition = GetTargetPosition(target);
+        Vector3 origin = GetAttackPointPosition(targetPosition);
         if ((Vector3.ProjectOnPlane(targetPosition - origin, Vector3.up)).sqrMagnitude > (attackRange + attackRadius) * (attackRange + attackRadius)) return;
         if (target is EnemyStateHealth enemy) enemy.TryReceivePlayerAttack(damage, origin, attackRadius, transform.position);
         else if (target is Monster32StateHealth monster) monster.TryReceivePlayerAttack(damage, origin, attackRadius, transform.position);
+    }
+
+    private static Vector3 GetTargetPosition(Object target)
+    {
+        if (target is EnemyStateHealth enemy)
+            return enemy.BodyCanBeHit && enemy.Body != null ? enemy.Body.transform.position : (enemy.Entity != null ? enemy.Entity.transform.position : enemy.transform.position);
+        if (target is Monster32StateHealth monster)
+            return monster.BodyCanBeHit && monster.Body != null ? monster.Body.transform.position : (monster.Entity != null ? monster.Entity.transform.position : monster.transform.position);
+        return Vector3.zero;
     }
 
     public void TakeDamage(int damage)

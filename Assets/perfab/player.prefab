@@ -380,10 +380,12 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 0.35
   shadowClonePrefab: {fileID: 2706614471884415115, guid: 5862114bec557d54e84dadcbe0190ca9, type: 3}
+  shadowCloneHeightOffset: 2.1
   shadowSummonEnergyCost: 20
   shadowRecallEnergyRefund: 10
   maxShadowClones: 2
   shadowSummonKey: 104
+  shadowClearAllHoldDuration: 0.5
 --- !u!114 &7854966706156990743
 MonoBehaviour:
   m_ObjectHideFlags: 0

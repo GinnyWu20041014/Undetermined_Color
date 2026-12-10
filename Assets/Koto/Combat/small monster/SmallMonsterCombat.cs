@@ -25,7 +25,6 @@ public sealed class SmallMonsterCombat : MonoBehaviour
     private SmallMonsterAnimation animations;
     private EnemyAreaMovement movement;
     private ShadowCloneAI attractedClone;
-    private readonly HashSet<int> evaluatedCloneAttractions = new HashSet<int>();
     public int CurrentHealth => health;
     public int MaxHealth => Mathf.Max(1, maxHealth);
     public int AttackDamage => attackDamage;
@@ -89,8 +88,7 @@ public sealed class SmallMonsterCombat : MonoBehaviour
         {
             if (clone == null || !clone.CanAttractEnemies) continue;
             float distance = Vector3.ProjectOnPlane(transform.position - clone.transform.position, Vector3.up).sqrMagnitude;
-            if (distance > detection.DetectionRadius * detection.DetectionRadius || distance >= nearest ||
-                !evaluatedCloneAttractions.Add(clone.GetInstanceID()) || Random.value > clone.EnemyAttractionChance) continue;
+            if (distance > detection.DetectionRadius * detection.DetectionRadius || distance >= nearest) continue;
             nearest = distance;
             attractedClone = clone;
         }
