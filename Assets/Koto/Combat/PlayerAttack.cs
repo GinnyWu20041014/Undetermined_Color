@@ -11,6 +11,16 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private KeyCode attackKey = KeyCode.F;
     [SerializeField] private ScanningSystem scanningSystem;
 
+    [Header("分身召喚")]
+    [SerializeField] private GameObject shadowClonePrefab;
+    [Tooltip("玩家身上的 Armatureyuan_shadow_1 子物件；未指定時會自動尋找同名子物件。")]
+    [SerializeField] private Transform shadowClonePlacement;
+    [SerializeField, Min(0f)] private float shadowSummonEnergyCost = 20f;
+    [SerializeField, Min(0f)] private float shadowRecallEnergyRefund = 10f;
+    [SerializeField, Min(1)] private int maxShadowClones = 2;
+    [SerializeField] private KeyCode shadowSummonKey = KeyCode.H;
+    private readonly System.Collections.Generic.List<ShadowCloneAI> shadowClones = new System.Collections.Generic.List<ShadowCloneAI>();
+
     [Header("攻擊中心")]
     [Tooltip("指定圓形攻擊範圍的中心位置。")]
     [SerializeField] private Transform attackDirection = null;
@@ -36,6 +46,12 @@ public class PlayerAttack : MonoBehaviour
             scanningSystem = GetComponent<ScanningSystem>();
         }
 
+        Transform embeddedClone = GetShadowCloneReference();
+        if (embeddedClone != null && embeddedClone.gameObject.activeSelf)
+        {
+            embeddedClone.gameObject.SetActive(false);
+        }
+
         if (GetComponent<PlayerHealth>() == null)
         {
             gameObject.AddComponent<PlayerHealth>();
@@ -44,10 +60,76 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(shadowSummonKey)) TryToggleShadowClone();
         if (Input.GetKeyDown(attackKey))
         {
             TryAttack();
         }
+    }
+
+    private void TryToggleShadowClone()
+    {
+        PlayerHealth health = GetComponentInParent<PlayerHealth>(true);
+        if (health != null && health.IsDead) return;
+        shadowClones.RemoveAll(clone => clone == null || clone.IsDead);
+        if (shadowClones.Count >= maxShadowClones)
+        {
+            ShadowCloneAI recalled = shadowClones[shadowClones.Count - 1];
+            shadowClones.RemoveAt(shadowClones.Count - 1);
+            recalled.Recall();
+            GetPlayerEnergy()?.RestoreEnergy(shadowRecallEnergyRefund);
+            return;
+        }
+        if (shadowClonePrefab == null)
+        {
+            Debug.LogWarning("【分身】請在 PlayerAttack 指定 Armatureyuan_shadow_1 prefab。", this);
+            return;
+        }
+        playerlight energy = GetPlayerEnergy();
+        if (energy != null && !energy.TrySpendEnergy(shadowSummonEnergyCost)) return;
+
+        Transform cloneReference = GetShadowCloneReference();
+        float side = shadowClones.Count == 0 ? 1f : -1f;
+        Vector3 spawnPosition = transform.position + Vector3.right * side * 1.2f;
+        Vector3 cloneScale = shadowClonePrefab.transform.localScale;
+        if (cloneReference != null)
+        {
+            Vector3 childOffset = cloneReference.localPosition;
+            spawnPosition = transform.position + new Vector3(side * Mathf.Abs(childOffset.x), childOffset.y, 0f);
+            cloneScale = cloneReference.lossyScale;
+        }
+
+        GameObject cloneObject = Instantiate(shadowClonePrefab, spawnPosition, transform.rotation);
+        cloneObject.transform.localScale = new Vector3(
+            Mathf.Sign(transform.lossyScale.x) * Mathf.Abs(cloneScale.x), cloneScale.y, cloneScale.z);
+        ShadowCloneAnimation animationDriver = cloneObject.GetComponent<ShadowCloneAnimation>();
+        if (animationDriver == null) animationDriver = cloneObject.AddComponent<ShadowCloneAnimation>();
+        animationDriver.PlaySummon();
+        ShadowCloneAI ai = cloneObject.GetComponent<ShadowCloneAI>();
+        if (ai == null) ai = cloneObject.AddComponent<ShadowCloneAI>();
+        ai.Initialize(transform, shadowClones, animationDriver, spawnPosition.y, spawnPosition.z);
+        shadowClones.Add(ai);
+    }
+
+    private Transform GetShadowCloneReference()
+    {
+        if (shadowClonePlacement != null) return shadowClonePlacement;
+        Transform[] children = GetComponentsInChildren<Transform>(true);
+        foreach (Transform child in children)
+        {
+            if (child != transform && child.name == "Armatureyuan_shadow_1")
+            {
+                shadowClonePlacement = child;
+                break;
+            }
+        }
+        return shadowClonePlacement;
+    }
+
+    private playerlight GetPlayerEnergy()
+    {
+        playerlight energy = GetComponentInParent<playerlight>();
+        return energy != null ? energy : GetComponentInChildren<playerlight>(true);
     }
 
     /// <summary>可由動畫事件或其他腳本呼叫的攻擊入口。</summary>

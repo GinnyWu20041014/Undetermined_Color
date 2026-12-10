@@ -6,6 +6,7 @@ public sealed class SmallMonsterDetection : MonoBehaviour
     [SerializeField, InspectorName("玩家（留空自動尋找 Player Tag）")] private Transform player;
     [SerializeField, Min(0.1f), InspectorName("玩家偵測半徑")] private float detectionRadius = 8f;
     public PlayerHealth Target { get; private set; }
+    public float DetectionRadius => detectionRadius;
     private float nextSearch;
 
     private void Update()
