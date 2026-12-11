@@ -508,7 +508,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -519,7 +519,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: moster2 attack_0
+    path: moster2 roar_0
     classID: 1
     script: {fileID: 0}
     flags: 16
@@ -538,7 +538,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -549,7 +549,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: moster2 roar_0
+    path: boss1 attack_0
     classID: 1
     script: {fileID: 0}
     flags: 16
@@ -688,7 +688,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2556553945
+      path: 2908988265
       attribute: 2086281974
       script: {fileID: 0}
       typeID: 1
@@ -697,7 +697,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2908988265
+      path: 3795024215
       attribute: 2086281974
       script: {fileID: 0}
       typeID: 1
@@ -2380,7 +2380,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -2391,7 +2391,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: moster2 attack_0
+    path: moster2 roar_0
     classID: 1
     script: {fileID: 0}
     flags: 16
@@ -2410,7 +2410,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -2421,7 +2421,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: moster2 roar_0
+    path: boss1 attack_0
     classID: 1
     script: {fileID: 0}
     flags: 16
