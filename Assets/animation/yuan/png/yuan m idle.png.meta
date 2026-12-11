@@ -1,0 +1,705 @@
+fileFormatVersion: 2
+guid: 99dafa6419d61a54f9c1a4aad481f150
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yuan m idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2144
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67d477bcf7b86dc45adf4a627accef19
+      internalID: 1005866287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_1
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 2144
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a7265afda8a9004eb7034d570a4064d
+      internalID: 1030377259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_2
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 2144
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 375d73fe0ca7f2a40a9367bc34e4242f
+      internalID: -708551732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_3
+      rect:
+        serializedVersion: 2
+        x: 2013
+        y: 2144
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b51d72e817d2ce142be4b3468bf0f985
+      internalID: 1877051756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_4
+      rect:
+        serializedVersion: 2
+        x: 2684
+        y: 2144
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a34b33c81a3bbfb4d9bab14aac0a2954
+      internalID: -1752311064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_5
+      rect:
+        serializedVersion: 2
+        x: 3355
+        y: 2144
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f190cf0934af334684891cf565ef76f
+      internalID: 1416622538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_6
+      rect:
+        serializedVersion: 2
+        x: 4026
+        y: 2144
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6ca6d3bc941d2a4681085d6fee185b5
+      internalID: 624758287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1430
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d504ca7bf6c9bd4785fa1a886ba31ae
+      internalID: -1604925961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_8
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 1430
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4926301ddbcd3b64aa949d91e5aa9d32
+      internalID: -996551331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_9
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 1430
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048abe8f77878f44da81df7889a9d2c5
+      internalID: -896257482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_10
+      rect:
+        serializedVersion: 2
+        x: 2013
+        y: 1430
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d335f5700fb1c548abb116af31220b2
+      internalID: -2062851222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_11
+      rect:
+        serializedVersion: 2
+        x: 2684
+        y: 1430
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb29926000094542baa44e94bf01117
+      internalID: 1261437858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_12
+      rect:
+        serializedVersion: 2
+        x: 3355
+        y: 1430
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f5802126a5e00b40883e6e7687c863a
+      internalID: 1727319859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_13
+      rect:
+        serializedVersion: 2
+        x: 4026
+        y: 1430
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6a73db53cee4a048b555ec16efc86bb
+      internalID: 1913260649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 716
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 871e368a73a28af4ba19469e4371f6bf
+      internalID: 525359260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_15
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 716
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c9c371196fd84a40ae215cc9ed4acc4
+      internalID: -341910816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_16
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 716
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcd283c5dcedccd479eb1e9ed76d3b7c
+      internalID: -961174640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_17
+      rect:
+        serializedVersion: 2
+        x: 2013
+        y: 716
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adc57039425352541b893aafd34347de
+      internalID: 1198374270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_18
+      rect:
+        serializedVersion: 2
+        x: 2684
+        y: 716
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b07e49bfe6a2a614e824e2dd71d1d4bd
+      internalID: 1108095760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_19
+      rect:
+        serializedVersion: 2
+        x: 3355
+        y: 716
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba8655399fa77ec4cb526c4de54d69e8
+      internalID: 410107556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_20
+      rect:
+        serializedVersion: 2
+        x: 4026
+        y: 716
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eb68ec1878bdfc42b75417ef777a96a
+      internalID: 1859311997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24e94c813d6d9864d9129c99ad4fea88
+      internalID: 795334162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_22
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 2
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5998ec06ed2d43543ac0f5d1b1578c88
+      internalID: 357220923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_23
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 2
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 286dd7ac3ee725a42a49f0827ee3578a
+      internalID: -469045188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m idle_24
+      rect:
+        serializedVersion: 2
+        x: 2013
+        y: 2
+        width: 671
+        height: 714
+      alignment: 9
+      pivot: {x: 0.54, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68ecf71df4a0f0743a192110233a18ae
+      internalID: 853916900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: af9eed92efd72f34589ee84bf373539c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yuan m idle_0: 1005866287
+      yuan m idle_1: 1030377259
+      yuan m idle_10: -2062851222
+      yuan m idle_11: 1261437858
+      yuan m idle_12: 1727319859
+      yuan m idle_13: 1913260649
+      yuan m idle_14: 525359260
+      yuan m idle_15: -341910816
+      yuan m idle_16: -961174640
+      yuan m idle_17: 1198374270
+      yuan m idle_18: 1108095760
+      yuan m idle_19: 410107556
+      yuan m idle_2: -708551732
+      yuan m idle_20: 1859311997
+      yuan m idle_21: 795334162
+      yuan m idle_22: 357220923
+      yuan m idle_23: -469045188
+      yuan m idle_24: 853916900
+      yuan m idle_3: 1877051756
+      yuan m idle_4: -1752311064
+      yuan m idle_5: 1416622538
+      yuan m idle_6: 624758287
+      yuan m idle_7: -1604925961
+      yuan m idle_8: -996551331
+      yuan m idle_9: -896257482
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
