@@ -86,7 +86,6 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
     private Monster32AnimationController animations;
     private Monster3ThornAttack thornAttack;
-    private ShadowCloneAI attractedClone;
     private Coroutine entityAttackRoutine;
     private bool isEntityAttacking;
     private float nextEntityAttackAt;
@@ -472,15 +471,9 @@ public sealed class Monster32StateHealth : MonoBehaviour
     {
         FacingTarget = null;
         ChasePosition = null;
-        if (IsFriendly || IsEntityDefeated || IsKnockedBack) return;
-
-        if (TrySelectAttractedClone())
-        {
-            UpdateCloneDetection();
-            return;
-        }
-        attractedClone = null;
-        if (player == null || !player.gameObject.activeInHierarchy) return;
+        if (IsFriendly || IsEntityDefeated ||
+            player == null || !player.gameObject.activeInHierarchy ||
+            IsKnockedBack) return;
         PlayerHealth playerHealth = player.GetComponentInParent<PlayerHealth>();
         if (playerHealth != null && playerHealth.IsDead) return;
         Vector3 offset = Vector3.ProjectOnPlane(transform.position - player.position, Vector3.up);
@@ -502,72 +495,6 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
         if (playerHealth != null && Time.time >= nextEntityAttackAt)
             entityAttackRoutine = StartCoroutine(EntityAttackRoutine(playerHealth));
-    }
-
-    private bool TrySelectAttractedClone()
-    {
-        if (attractedClone != null && attractedClone.CanAttractEnemies &&
-            Vector3.ProjectOnPlane(transform.position - attractedClone.transform.position, Vector3.up).sqrMagnitude <=
-            playerDetectionRange * playerDetectionRange) return true;
-
-        attractedClone = null;
-        float nearest = float.PositiveInfinity;
-        foreach (ShadowCloneAI clone in FindObjectsByType<ShadowCloneAI>(FindObjectsSortMode.None))
-        {
-            if (clone == null || !clone.CanAttractEnemies) continue;
-            float distance = Vector3.ProjectOnPlane(transform.position - clone.transform.position, Vector3.up).sqrMagnitude;
-            if (distance > playerDetectionRange * playerDetectionRange || distance >= nearest) continue;
-            nearest = distance;
-            attractedClone = clone;
-        }
-        return attractedClone != null;
-    }
-
-    private void UpdateCloneDetection()
-    {
-        if (attractedClone == null) return;
-        Transform attackPoint = entityAttackPoint != null ? entityAttackPoint : Entity.transform;
-        Transform target = attractedClone.transform;
-        FacingTarget = target;
-        animations?.FaceTarget(target);
-        if ((animations != null && animations.IsSummoning) || isEntityAttacking) return;
-
-        Vector3 offset = Vector3.ProjectOnPlane(target.position - attackPoint.position, Vector3.up);
-        float gap = offset.magnitude - (entityAttackPointRadius + attractedClone.HitRadius);
-        if (gap > 0.01f)
-        {
-            ChasePosition = transform.position + offset.normalized * gap;
-            return;
-        }
-
-        if (Time.time >= nextEntityAttackAt)
-            entityAttackRoutine = StartCoroutine(EntityAttackRoutine(attractedClone));
-    }
-
-    private System.Collections.IEnumerator EntityAttackRoutine(ShadowCloneAI target)
-    {
-        isEntityAttacking = true;
-        Transform attackPoint = entityAttackPoint != null ? entityAttackPoint : Entity.transform;
-        if (animations == null || !animations.TryPlayEntityAttackAnimation(out float duration))
-        {
-            isEntityAttacking = false;
-            entityAttackRoutine = null;
-            nextEntityAttackAt = Time.time + Mathf.Max(0.1f, entityAttackInterval);
-            yield break;
-        }
-
-        yield return new WaitForSeconds(duration * 0.4f);
-        if (target != null && target.CanAttractEnemies && attackPoint != null)
-        {
-            Vector3 offset = Vector3.ProjectOnPlane(target.transform.position - attackPoint.position, Vector3.up);
-            float reach = entityAttackPointRadius + target.HitRadius;
-            if (offset.sqrMagnitude <= reach * reach) target.TakeDamage(attackPower);
-        }
-
-        yield return new WaitForSeconds(duration * 0.6f);
-        isEntityAttacking = false;
-        entityAttackRoutine = null;
-        nextEntityAttackAt = Time.time + Mathf.Max(0.1f, entityAttackInterval);
     }
 
     private System.Collections.IEnumerator EntityAttackRoutine(PlayerHealth target)

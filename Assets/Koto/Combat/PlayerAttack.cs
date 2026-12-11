@@ -11,22 +11,6 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private KeyCode attackKey = KeyCode.F;
     [SerializeField] private ScanningSystem scanningSystem;
 
-    [Header("分身召喚")]
-    [SerializeField] private GameObject shadowClonePrefab;
-    [Tooltip("玩家身上的 Armatureyuan_shadow_1 子物件；未指定時會自動尋找同名子物件。")]
-    [SerializeField] private Transform shadowClonePlacement;
-    [Tooltip("分身召喚時相對玩家目前世界 Y 座標的高度偏移；召喚後會固定在此高度。")]
-    [SerializeField] private float shadowCloneHeightOffset = 2.1f;
-    [SerializeField, Min(0f)] private float shadowSummonEnergyCost = 20f;
-    [SerializeField, Min(0f)] private float shadowRecallEnergyRefund = 10f;
-    [SerializeField, Min(1)] private int maxShadowClones = 2;
-    [SerializeField] private KeyCode shadowSummonKey = KeyCode.H;
-    [SerializeField, Min(0.1f)] private float shadowClearAllHoldDuration = 0.5f;
-    private readonly System.Collections.Generic.List<ShadowCloneAI> shadowClones = new System.Collections.Generic.List<ShadowCloneAI>();
-    private float shadowKeyHeldTime;
-    private bool shadowKeyPressActive;
-    private bool shadowLongPressHandled;
-
     [Header("攻擊中心")]
     [Tooltip("指定圓形攻擊範圍的中心位置。")]
     [SerializeField] private Transform attackDirection = null;
@@ -52,12 +36,6 @@ public class PlayerAttack : MonoBehaviour
             scanningSystem = GetComponent<ScanningSystem>();
         }
 
-        Transform embeddedClone = GetShadowCloneReference();
-        if (embeddedClone != null && embeddedClone.gameObject.activeSelf)
-        {
-            embeddedClone.gameObject.SetActive(false);
-        }
-
         if (GetComponent<PlayerHealth>() == null)
         {
             gameObject.AddComponent<PlayerHealth>();
@@ -66,108 +44,10 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(shadowSummonKey))
-        {
-            shadowKeyPressActive = true;
-            shadowKeyHeldTime = 0f;
-            shadowLongPressHandled = false;
-        }
-        if (shadowKeyPressActive && !shadowLongPressHandled && Input.GetKey(shadowSummonKey))
-        {
-            shadowKeyHeldTime += Time.deltaTime;
-            if (shadowKeyHeldTime >= shadowClearAllHoldDuration)
-            {
-                shadowLongPressHandled = true;
-                RecallAllShadowClones();
-            }
-        }
-        if (shadowKeyPressActive && Input.GetKeyUp(shadowSummonKey))
-        {
-            if (!shadowLongPressHandled) TrySummonShadowClone();
-            shadowKeyPressActive = false;
-        }
         if (Input.GetKeyDown(attackKey))
         {
             TryAttack();
         }
-    }
-
-    private void TrySummonShadowClone()
-    {
-        PlayerHealth health = GetComponentInParent<PlayerHealth>(true);
-        if (health != null && health.IsDead) return;
-        shadowClones.RemoveAll(clone => clone == null || clone.IsDead);
-        if (shadowClones.Count >= maxShadowClones) return;
-        if (shadowClonePrefab == null)
-        {
-            Debug.LogWarning("【分身】請在 PlayerAttack 指定 Armatureyuan_shadow_1 prefab。", this);
-            return;
-        }
-        playerlight energy = GetPlayerEnergy();
-        if (energy != null && !energy.TrySpendEnergy(shadowSummonEnergyCost)) return;
-
-        PlayerMovement movement = GetComponentInParent<PlayerMovement>();
-        Transform playerRoot = movement != null ? movement.transform : transform;
-        Transform cloneReference = GetShadowCloneReference();
-        float side = shadowClones.Count == 0 ? 1f : -1f;
-        float spawnY = playerRoot.position.y + shadowCloneHeightOffset;
-        Vector3 spawnPosition = playerRoot.position + Vector3.right * side * 1.2f;
-        spawnPosition.y = spawnY;
-        Vector3 cloneScale = shadowClonePrefab.transform.localScale;
-        if (cloneReference != null)
-        {
-            cloneScale = cloneReference.lossyScale;
-        }
-
-        GameObject cloneObject = Instantiate(shadowClonePrefab, spawnPosition, Quaternion.Euler(35f, -45f, 0f));
-        cloneObject.transform.localScale = new Vector3(
-            Mathf.Abs(cloneScale.x), cloneScale.y, cloneScale.z);
-        ShadowCloneAnimation animationDriver = cloneObject.GetComponent<ShadowCloneAnimation>();
-        if (animationDriver == null) animationDriver = cloneObject.AddComponent<ShadowCloneAnimation>();
-        animationDriver.SetFacingRight(movement != null ? movement.IsFacingRight : playerRoot.lossyScale.x < 0f);
-        animationDriver.PlaySummon();
-        ShadowCloneAI ai = cloneObject.GetComponent<ShadowCloneAI>();
-        if (ai == null) ai = cloneObject.AddComponent<ShadowCloneAI>();
-        ai.Initialize(playerRoot, animationDriver, spawnY);
-        shadowClones.Add(ai);
-    }
-
-    private void RecallAllShadowClones()
-    {
-        PlayerHealth health = GetComponentInParent<PlayerHealth>(true);
-        if (health != null && health.IsDead) return;
-
-        shadowClones.RemoveAll(clone => clone == null || clone.IsDead);
-        playerlight energy = GetPlayerEnergy();
-        for (int i = shadowClones.Count - 1; i >= 0; i--)
-        {
-            ShadowCloneAI clone = shadowClones[i];
-            if (clone == null || clone.IsDead) continue;
-            clone.Recall();
-            energy?.RestoreEnergy(shadowRecallEnergyRefund);
-        }
-        shadowClones.Clear();
-    }
-
-    private Transform GetShadowCloneReference()
-    {
-        if (shadowClonePlacement != null) return shadowClonePlacement;
-        Transform[] children = GetComponentsInChildren<Transform>(true);
-        foreach (Transform child in children)
-        {
-            if (child != transform && child.name == "Armatureyuan_shadow_1")
-            {
-                shadowClonePlacement = child;
-                break;
-            }
-        }
-        return shadowClonePlacement;
-    }
-
-    private playerlight GetPlayerEnergy()
-    {
-        playerlight energy = GetComponentInParent<playerlight>();
-        return energy != null ? energy : GetComponentInChildren<playerlight>(true);
     }
 
     /// <summary>可由動畫事件或其他腳本呼叫的攻擊入口。</summary>

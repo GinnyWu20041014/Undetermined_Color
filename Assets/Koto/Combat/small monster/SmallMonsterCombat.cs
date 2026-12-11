@@ -24,7 +24,6 @@ public sealed class SmallMonsterCombat : MonoBehaviour
     private SmallMonsterDetection detection;
     private SmallMonsterAnimation animations;
     private EnemyAreaMovement movement;
-    private ShadowCloneAI attractedClone;
     public int CurrentHealth => health;
     public int MaxHealth => Mathf.Max(1, maxHealth);
     public int AttackDamage => attackDamage;
@@ -56,17 +55,6 @@ public sealed class SmallMonsterCombat : MonoBehaviour
     {
         ChasePosition = null;
         if (!CanMove || movement.IsKnockedBack) return;
-        if (TrySelectAttractedClone())
-        {
-            Vector3 cloneOffset = attractedClone.transform.position - AttackPosition;
-            cloneOffset.y = 0f;
-            float cloneReach = attackRadius * Size + attractedClone.HitRadius;
-            float cloneGap = cloneOffset.magnitude - cloneReach * 0.85f;
-            if (cloneGap > 0f) ChasePosition = transform.position + cloneOffset.normalized * cloneGap;
-            else if (Time.time >= nextAttack) StartCoroutine(Attack(attractedClone));
-            return;
-        }
-        attractedClone = null;
         var target = detection.Target;
         if (target == null) return;
         Vector3 offset = target.transform.position - AttackPosition;
@@ -74,25 +62,6 @@ public sealed class SmallMonsterCombat : MonoBehaviour
         float gap = offset.magnitude - (attackRadius * Size + target.HitRadius) * 0.85f;
         if (gap > 0f) ChasePosition = transform.position + offset.normalized * gap;
         else if (Time.time >= nextAttack) StartCoroutine(Attack(target));
-    }
-
-    private bool TrySelectAttractedClone()
-    {
-        if (attractedClone != null && attractedClone.CanAttractEnemies &&
-            Vector3.ProjectOnPlane(transform.position - attractedClone.transform.position, Vector3.up).sqrMagnitude <=
-            detection.DetectionRadius * detection.DetectionRadius) return true;
-
-        attractedClone = null;
-        float nearest = float.PositiveInfinity;
-        foreach (ShadowCloneAI clone in FindObjectsByType<ShadowCloneAI>(FindObjectsSortMode.None))
-        {
-            if (clone == null || !clone.CanAttractEnemies) continue;
-            float distance = Vector3.ProjectOnPlane(transform.position - clone.transform.position, Vector3.up).sqrMagnitude;
-            if (distance > detection.DetectionRadius * detection.DetectionRadius || distance >= nearest) continue;
-            nearest = distance;
-            attractedClone = clone;
-        }
-        return attractedClone != null;
     }
     private void LateUpdate()
     {
@@ -108,23 +77,6 @@ public sealed class SmallMonsterCombat : MonoBehaviour
         yield return new WaitForSeconds(duration * hitProgress);
         if (!dead && !movement.IsKnockedBack && target != null && target.isActiveAndEnabled)
             target.TryReceiveEnemyAttack(attackDamage, AttackPosition, attackRadius * Size, transform.position);
-        yield return new WaitForSeconds(duration * (1f - hitProgress));
-        attacking = false;
-    }
-
-    private IEnumerator Attack(ShadowCloneAI target)
-    {
-        attacking = true;
-        nextAttack = Time.time + Mathf.Max(0.01f, attackInterval);
-        animations.PlayAttack();
-        float duration = animations.AttackDuration;
-        yield return new WaitForSeconds(duration * hitProgress);
-        if (!dead && !movement.IsKnockedBack && target != null && target.CanAttractEnemies)
-        {
-            Vector3 offset = Vector3.ProjectOnPlane(target.transform.position - AttackPosition, Vector3.up);
-            float reach = attackRadius * Size + target.HitRadius;
-            if (offset.sqrMagnitude <= reach * reach) target.TakeDamage(attackDamage);
-        }
         yield return new WaitForSeconds(duration * (1f - hitProgress));
         attacking = false;
     }

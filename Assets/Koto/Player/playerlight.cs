@@ -39,27 +39,6 @@ public class playerlight : MonoBehaviour
     private float rangeIndicatorProgress;
 
     public Light ActiveLight => isLightOn && playerLight != null && playerLight.isActiveAndEnabled ? playerLight : null;
-    public float CurrentEnergy => currentEnergy;
-
-    public bool TrySpendEnergy(float amount)
-    {
-        amount = Mathf.Max(0f, amount);
-        if (currentEnergy < amount) return false;
-        currentEnergy -= amount;
-        UpdateEnergySlider();
-        return true;
-    }
-
-    public void RestoreEnergy(float amount)
-    {
-        currentEnergy = Mathf.Clamp(currentEnergy + Mathf.Max(0f, amount), 0f, Mathf.Max(0f, initialEnergy));
-        UpdateEnergySlider();
-    }
-
-    private void UpdateEnergySlider()
-    {
-        if (energySlider != null) energySlider.SetValueWithoutNotify(currentEnergy);
-    }
 
     private void Awake()
     {

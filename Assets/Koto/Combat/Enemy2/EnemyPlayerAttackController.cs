@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -77,7 +76,6 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
     private EnemyAnimationController animations;
     private EnemyAreaMovement movement;
     private Monster3ThornAttack thornAttack;
-    private ShadowCloneAI attractedClone;
     private GameObject body => state != null ? state.Body : null;
     private int attackPower => state != null ? state.AttackPower : 0;
     public bool IsEntityAttacking => isEntityAttacking;
@@ -145,14 +143,6 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         }
         if (!state.BodyCanBeHit) CancelBodyAttack(false);
         if (animations != null && animations.IsSummoning) return;
-        if (TrySelectAttractedClone())
-        {
-            UpdateCloneTarget();
-            return;
-        }
-        bool lostCloneTarget = attractedClone != null;
-        attractedClone = null;
-        if (lostCloneTarget) CancelAllAttacks();
         if (player == null)
         {
             CancelAllAttacks();
@@ -227,71 +217,6 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         {
             UpdateAttackApproach(playerHealth);
             animations?.SetEntityLocomotionAnimation(false);
-        }
-    }
-
-    private bool TrySelectAttractedClone()
-    {
-        if (attractedClone != null && attractedClone.CanAttractEnemies &&
-            HorizontalDistance(attractedClone.transform.position) <= playerDetectionRange) return true;
-
-        attractedClone = null;
-        ShadowCloneAI[] clones = FindObjectsByType<ShadowCloneAI>(FindObjectsSortMode.None);
-        float nearest = float.PositiveInfinity;
-        foreach (ShadowCloneAI clone in clones)
-        {
-            if (clone == null || !clone.CanAttractEnemies ||
-                HorizontalDistance(clone.transform.position) > playerDetectionRange) continue;
-            float distance = HorizontalDistance(clone.transform.position);
-            if (distance < nearest)
-            {
-                nearest = distance;
-                attractedClone = clone;
-            }
-        }
-        return attractedClone != null;
-    }
-
-    private void UpdateCloneTarget()
-    {
-        if (attractedClone == null) return;
-        Transform target = attractedClone.transform;
-        FacingTarget = target;
-        animations?.FaceTarget(target);
-        if (animations != null && animations.IsSummoning) return;
-        if (IsAnyAttackInProgress())
-        {
-            UpdateCloneAttackApproach();
-            animations?.SetEntityLocomotionAnimation(false);
-            return;
-        }
-
-        Transform point = EntityAttackPoint;
-        Vector3 offset = Vector3.ProjectOnPlane(target.position - point.position, Vector3.up);
-        float reach = attractedClone.HitRadius + entityAttackPointRadius;
-        float gap = offset.magnitude - reach;
-        if (gap > 0.01f)
-        {
-            ChaseTarget = target;
-            ChasePosition = transform.position + offset.normalized * gap;
-            animations?.SetEntityLocomotionAnimation(true);
-            return;
-        }
-
-        TryStartEntityAttack();
-        animations?.SetEntityLocomotionAnimation(false);
-    }
-
-    private void UpdateCloneAttackApproach()
-    {
-        if (attractedClone == null) return;
-        Transform point = EntityAttackPoint;
-        Vector3 offset = Vector3.ProjectOnPlane(attractedClone.transform.position - point.position, Vector3.up);
-        float gap = offset.magnitude - (attractedClone.HitRadius + entityAttackPointRadius);
-        if (gap > 0.01f)
-        {
-            ChaseTarget = attractedClone.transform;
-            ChasePosition = transform.position + offset.normalized * gap;
         }
     }
 
@@ -488,16 +413,7 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
 
     private bool TryApplyPointHit(Transform point, float radius, string attackerName)
     {
-        if (attackPower <= 0 || point == null || !point.gameObject.activeInHierarchy) return false;
-        if (attractedClone != null)
-        {
-            if (!attractedClone.CanAttractEnemies) return false;
-            Vector3 cloneOffset = Vector3.ProjectOnPlane(attractedClone.transform.position - point.position, Vector3.up);
-            if (cloneOffset.sqrMagnitude > Mathf.Pow(attractedClone.HitRadius + radius, 2f)) return false;
-            attractedClone.TakeDamage(attackPower);
-            return true;
-        }
-        if (player == null) return false;
+        if (player == null || attackPower <= 0 || point == null || !point.gameObject.activeInHierarchy) return false;
         PlayerHealth playerHealth = GetPlayerHealth();
         if (playerHealth == null || playerHealth.IsDead) return false;
         return playerHealth.TryReceiveEnemyAttack(attackPower, point.position, radius, transform.position);
