@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5192922823474210572}
-  - component: {fileID: 3589005241365429705}
   - component: {fileID: 2556058040806308058}
   m_Layer: 0
   m_Name: 'boss1 bakebrake '
@@ -33,28 +32,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5655821311919867714}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &3589005241365429705
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2055969470700971252}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 44c076e53bad1804abdb0fa7a046566a, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &2556058040806308058
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -206,7 +183,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4179332683280342519}
-  - component: {fileID: 2536159387235852180}
   - component: {fileID: 5695292987850565567}
   m_Layer: 0
   m_Name: boss1 brake
@@ -230,28 +206,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5655821311919867714}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &2536159387235852180
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5173138557807014719}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 44c076e53bad1804abdb0fa7a046566a, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &5695292987850565567
 SpriteRenderer:
   m_ObjectHideFlags: 0

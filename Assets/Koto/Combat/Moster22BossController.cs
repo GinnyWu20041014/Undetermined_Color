@@ -157,7 +157,6 @@ public sealed class Moster22BossController : MonoBehaviour
         state = BossState.Braking;
         while (animationController != null && !animationController.IsBrakeAnimationComplete)
             yield return null;
-        yield return new WaitForSeconds(0.2f);
         if (state == BossState.Braking)
         {
             nextAttackTime = Time.time + attackCooldown;
