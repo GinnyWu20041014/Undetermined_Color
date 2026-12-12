@@ -3964,6 +3964,10 @@ PrefabInstance:
       value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
+      propertyPath: attackWidth
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
       propertyPath: attackDamage
       value: 20
       objectReference: {fileID: 0}
