@@ -9,9 +9,11 @@ public sealed class Moster22AnimationController : MonoBehaviour
     [SerializeField, InspectorName("待機狀態名稱")] private string idleState = "Base Layer.Moster2 stand";
     [SerializeField, InspectorName("咆哮狀態名稱")] private string roarState = "Base Layer.Moster2 roar";
     [SerializeField, InspectorName("攻擊動畫狀態名稱")] private string attackState = "Base Layer.Moster2 attack";
+    [SerializeField, InspectorName("煞車動畫狀態名稱")] private string brakeState = "Base Layer.Moster2 brake";
+    [SerializeField, InspectorName("畜力動畫片段")] private AnimationClip chargeClip;
     [SerializeField, InspectorName("攻擊動畫片段")] private AnimationClip attackClip;
-    [SerializeField, Min(0), InspectorName("畜力起始影格")] private int chargeStartFrame = 61;
-    [SerializeField, Min(0), InspectorName("畜力結束影格")] private int chargeEndFrame = 55;
+    [SerializeField, Min(0), InspectorName("畜力起始影格")] private int chargeStartFrame = 51;
+    [SerializeField, Min(0), InspectorName("畜力結束影格")] private int chargeEndFrame = 45;
     [SerializeField, Min(1), InspectorName("動畫影格率")] private int frameRate = 60;
     [SerializeField, Min(0f), InspectorName("衝刺前畜力秒數")] private float chargeDuration = 2f;
 
@@ -20,8 +22,14 @@ public sealed class Moster22AnimationController : MonoBehaviour
     private Quaternion fixedRotation;
     private bool holdChargePose;
     private float dashAttackFinishTime;
+    private float brakeFinishTime;
+    private bool isChargeActive;
+    private float chargeProgress;
 
     public bool IsDashAttackComplete => Time.time >= dashAttackFinishTime;
+    public bool IsBrakeAnimationComplete => Time.time >= brakeFinishTime;
+    public bool IsChargeActive => isChargeActive;
+    public float ChargeProgress => chargeProgress;
 
     private void Awake()
     {
@@ -33,8 +41,8 @@ public sealed class Moster22AnimationController : MonoBehaviour
     private void LateUpdate()
     {
         if (transform.rotation != fixedRotation) transform.rotation = fixedRotation;
-        if (holdChargePose && attackClip != null)
-            attackClip.SampleAnimation(bossAnimator.gameObject, chargeEndFrame / (float)frameRate);
+        if (holdChargePose && chargeClip != null)
+            chargeClip.SampleAnimation(bossAnimator.gameObject, chargeEndFrame / (float)frameRate);
     }
 
     public void PlayIdle()
@@ -48,10 +56,22 @@ public sealed class Moster22AnimationController : MonoBehaviour
         }
     }
 
-    public void PlayAttackCharge(System.Action onChargeReady)
+    public void PlayCharge(System.Action onChargeReady)
     {
         StopSequence();
+        isChargeActive = false;
+        chargeProgress = 0f;
         sequence = StartCoroutine(ChargeSequence(onChargeReady));
+    }
+
+    public void PlayBrake()
+    {
+        StopSequence();
+        holdChargePose = false;
+        if (bossAnimator == null) return;
+        bossAnimator.speed = originalAnimatorSpeed;
+        bossAnimator.Play(brakeState, 0, 0f);
+        brakeFinishTime = Time.time + GetStateClipLength(brakeState) / Mathf.Max(0.01f, Mathf.Abs(originalAnimatorSpeed));
     }
 
     /// <summary>Play the complete attack clip during the dash, scaled to its duration.</summary>
@@ -64,15 +84,16 @@ public sealed class Moster22AnimationController : MonoBehaviour
         bossAnimator.speed = attackClip != null && expectedDuration > 0f
             ? attackClip.length / expectedDuration
             : originalAnimatorSpeed;
-        float clipLength = attackClip != null ? attackClip.length : GetAttackClipLength();
+        float clipLength = attackClip != null ? attackClip.length : GetStateClipLength(attackState);
         dashAttackFinishTime = Time.time + clipLength / Mathf.Max(0.01f, bossAnimator.speed);
     }
 
-    private float GetAttackClipLength()
+    private float GetStateClipLength(string stateName)
     {
         if (bossAnimator == null || bossAnimator.runtimeAnimatorController == null) return 1f;
+        string clipName = stateName.Substring(stateName.LastIndexOf('.') + 1);
         foreach (AnimationClip clip in bossAnimator.runtimeAnimatorController.animationClips)
-            if (clip.name == attackState.Substring(attackState.LastIndexOf('.') + 1)) return clip.length;
+            if (clip.name == clipName) return clip.length;
         return 1f;
     }
 
@@ -80,6 +101,8 @@ public sealed class Moster22AnimationController : MonoBehaviour
     {
         if (bossAnimator == null) { onChargeReady?.Invoke(); yield break; }
         holdChargePose = false;
+        isChargeActive = false;
+        chargeProgress = 0f;
         fixedRotation = transform.rotation;
         bossAnimator.speed = originalAnimatorSpeed;
         bossAnimator.Play(roarState, 0, 0f);
@@ -90,11 +113,12 @@ public sealed class Moster22AnimationController : MonoBehaviour
             yield return null;
         }
         float chargeStartedAt = Time.time;
-        if (attackClip != null)
+        isChargeActive = true;
+        if (chargeClip != null)
         {
             for (int frame = chargeStartFrame; frame >= chargeEndFrame; frame--)
             {
-                attackClip.SampleAnimation(bossAnimator.gameObject, frame / (float)frameRate);
+                chargeClip.SampleAnimation(bossAnimator.gameObject, frame / (float)frameRate);
                 transform.rotation = fixedRotation;
                 // Sample after Animator evaluation so its normal state update cannot
                 // overwrite this frame before it is rendered.
@@ -117,9 +141,14 @@ public sealed class Moster22AnimationController : MonoBehaviour
         }
         while (Time.time - chargeStartedAt < chargeDuration)
         {
+            chargeProgress = chargeDuration > 0f
+                ? Mathf.Clamp01((Time.time - chargeStartedAt) / chargeDuration)
+                : 1f;
             transform.rotation = fixedRotation;
             yield return null;
         }
+        chargeProgress = 1f;
+        isChargeActive = false;
         bossAnimator.speed = originalAnimatorSpeed;
         sequence = null;
         onChargeReady?.Invoke();

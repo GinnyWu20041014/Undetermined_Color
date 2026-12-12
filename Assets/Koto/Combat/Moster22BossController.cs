@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("Koto/Combat/Moster2-2 血量與攻擊控制")]
 public sealed class Moster22BossController : MonoBehaviour
 {
-    private enum BossState { Idle, Roaring, Charging, Recovering, Dead }
+    private enum BossState { Idle, Charging, Dashing, DashFinishing, Braking, Dead }
 
     [Header("血量與攻擊")]
     [SerializeField, Min(1), InspectorName("Boss 最大血量")] private int maxHealth = 300;
@@ -18,6 +18,7 @@ public sealed class Moster22BossController : MonoBehaviour
     [SerializeField, InspectorName("引導線顏色")] private Color guideColor = new Color(1f, 0.08f, 0.08f, 0.38f);
     [SerializeField, InspectorName("地板 Tag")] private string floorTag = "floor";
     [SerializeField, Min(0f), InspectorName("離地板表面高度")] private float guideSurfaceOffset = 0.04f;
+    [SerializeField, Range(0f, 1f), InspectorName("預警線透明度")] private float guideTransparency = 0.35f;
 
     private int currentHealth;
     private BossState state;
@@ -32,6 +33,11 @@ public sealed class Moster22BossController : MonoBehaviour
     private PlayerHealth player;
     private bool hitPlayerThisDash;
     private Quaternion fixedRotation;
+    private MeshFilter fillMeshFilter;
+    private Mesh fillMesh;
+    private Material guideMaterial;
+    private Material fillMaterial;
+    private float guideSurfaceY;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -51,7 +57,13 @@ public sealed class Moster22BossController : MonoBehaviour
         if (player == null || player.IsDead) player = FindPlayer();
         if (state == BossState.Idle && Time.time >= nextAttackTime && player != null && !player.IsDead)
             BeginAttack();
-        else if (state == BossState.Charging) MoveCharge();
+        else if (state == BossState.Dashing) MoveCharge();
+
+        if (state == BossState.Charging && animationController != null && animationController.IsChargeActive)
+        {
+            if (!guide.enabled) ShowGuide(true);
+            UpdateGuideFill(animationController.ChargeProgress);
+        }
     }
 
     private void BeginAttack()
@@ -66,19 +78,27 @@ public sealed class Moster22BossController : MonoBehaviour
         lockedTargetPosition = dashStart + attackDirection * currentDashDistance;
         dashTravelled = 0f;
         hitPlayerThisDash = false;
-        state = BossState.Roaring;
-        ShowGuide(true);
-        if (animationController != null) animationController.PlayAttackCharge(FinishCharge);
+        state = BossState.Charging;
+        ShowGuide(false);
+        if (animationController != null) animationController.PlayCharge(FinishCharge);
         else FinishCharge();
     }
 
     private void FinishCharge()
     {
-        if (state != BossState.Roaring) return;
-        ShowGuide(false);
+        if (state != BossState.Charging) return;
+        UpdateGuideFill(1f);
+        if (animationController != null) StartCoroutine(HideGuideAfterChargeFrame());
+        else ShowGuide(false);
         if (animationController != null)
             animationController.PlayDashAttack(currentDashDistance / dashSpeed);
-        state = BossState.Charging;
+        state = BossState.Dashing;
+    }
+
+    private IEnumerator HideGuideAfterChargeFrame()
+    {
+        yield return new WaitForEndOfFrame();
+        ShowGuide(false);
     }
 
     private void MoveCharge()
@@ -124,18 +144,23 @@ public sealed class Moster22BossController : MonoBehaviour
 
     private void EndDash()
     {
-        state = BossState.Recovering;
-        nextAttackTime = Time.time + attackCooldown;
-        StartCoroutine(Recover());
+        state = BossState.DashFinishing;
+        StartCoroutine(BrakeThenIdle());
     }
 
-    private IEnumerator Recover()
+    private IEnumerator BrakeThenIdle()
     {
         while (animationController != null && !animationController.IsDashAttackComplete)
             yield return null;
+        if (state != BossState.DashFinishing) yield break;
+        if (animationController != null) animationController.PlayBrake();
+        state = BossState.Braking;
+        while (animationController != null && !animationController.IsBrakeAnimationComplete)
+            yield return null;
         yield return new WaitForSeconds(0.2f);
-        if (state == BossState.Recovering)
+        if (state == BossState.Braking)
         {
+            nextAttackTime = Time.time + attackCooldown;
             state = BossState.Idle;
             if (animationController != null) animationController.PlayIdle();
         }
@@ -173,22 +198,53 @@ public sealed class Moster22BossController : MonoBehaviour
         guide.useWorldSpace = true;
         guide.positionCount = 5;
         guide.startWidth = guide.endWidth = 0.035f;
-        guide.material = new Material(Shader.Find("Sprites/Default"));
-        guide.startColor = guide.endColor = guideColor;
-        guide.sortingOrder = 100;
+        guideMaterial = new Material(Shader.Find("Sprites/Default"));
+        guide.material = guideMaterial;
+        Color translucentGuideColor = guideColor;
+        translucentGuideColor.a = guideTransparency;
+        guide.startColor = guide.endColor = translucentGuideColor;
+        SpriteRenderer[] bossSprites = GetComponentsInChildren<SpriteRenderer>(true);
+        int spriteSortingOrder = 0;
+        if (bossSprites.Length > 0)
+        {
+            guide.sortingLayerID = bossSprites[0].sortingLayerID;
+            spriteSortingOrder = bossSprites[0].sortingOrder;
+            for (int i = 1; i < bossSprites.Length; i++)
+                if (bossSprites[i].sortingLayerID == guide.sortingLayerID)
+                    spriteSortingOrder = Mathf.Min(spriteSortingOrder, bossSprites[i].sortingOrder);
+        }
+        guide.sortingOrder = spriteSortingOrder - 1;
         guide.enabled = false;
+
+        GameObject fillObject = new GameObject("Charge warning fill");
+        fillObject.transform.SetParent(transform, false);
+        fillMeshFilter = fillObject.AddComponent<MeshFilter>();
+        fillMesh = new Mesh { name = "Boss charge warning fill" };
+        fillMesh.MarkDynamic();
+        fillMeshFilter.sharedMesh = fillMesh;
+        MeshRenderer fillRenderer = fillObject.AddComponent<MeshRenderer>();
+        fillMaterial = new Material(Shader.Find("Sprites/Default"));
+        fillRenderer.sharedMaterial = fillMaterial;
+        fillRenderer.sortingLayerID = guide.sortingLayerID;
+        fillRenderer.sortingOrder = spriteSortingOrder - 2;
+        fillObject.SetActive(false);
     }
 
     private void ShowGuide(bool visible)
     {
         if (guide == null) return;
         guide.enabled = visible;
-        if (!visible) return;
+        if (!visible)
+        {
+            if (fillMeshFilter != null) fillMeshFilter.gameObject.SetActive(false);
+            return;
+        }
         Vector3 start = dashStart;
         if (TryGetFloorHeight(dashStart, out float floorHeight))
             start.y = floorHeight + guideSurfaceOffset;
         else
             start.y += guideSurfaceOffset;
+        guideSurfaceY = start.y;
         Vector3 end = start + attackDirection * currentDashDistance;
         Vector3 side = new Vector3(-attackDirection.z, 0f, attackDirection.x) * attackWidth * 0.5f;
         guide.SetPosition(0, start - side);
@@ -196,6 +252,49 @@ public sealed class Moster22BossController : MonoBehaviour
         guide.SetPosition(2, end + side);
         guide.SetPosition(3, end - side);
         guide.SetPosition(4, start - side);
+
+        Color translucentGuideColor = guideColor;
+        translucentGuideColor.a = guideTransparency;
+        guide.startColor = guide.endColor = translucentGuideColor;
+        if (guideMaterial != null) guideMaterial.color = translucentGuideColor;
+        if (fillMaterial != null) fillMaterial.color = translucentGuideColor;
+        UpdateGuideFill(0f);
+    }
+
+    private void UpdateGuideFill(float progress)
+    {
+        if (fillMeshFilter == null || fillMesh == null) return;
+        progress = Mathf.Clamp01(progress);
+        if (progress <= 0f || !guide.enabled)
+        {
+            fillMeshFilter.gameObject.SetActive(false);
+            return;
+        }
+
+        Vector3 start = dashStart;
+        start.y = guideSurfaceY + 0.006f;
+        Vector3 frontier = start + attackDirection * (currentDashDistance * progress);
+        Vector3 side = new Vector3(-attackDirection.z, 0f, attackDirection.x) * attackWidth * 0.5f;
+        Vector3[] vertices =
+        {
+            transform.InverseTransformPoint(start - side),
+            transform.InverseTransformPoint(start + side),
+            transform.InverseTransformPoint(frontier + side),
+            transform.InverseTransformPoint(frontier - side)
+        };
+        fillMesh.Clear();
+        fillMesh.vertices = vertices;
+        fillMesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+        fillMesh.RecalculateNormals();
+        fillMesh.RecalculateBounds();
+        fillMeshFilter.gameObject.SetActive(true);
+    }
+
+    private void OnDestroy()
+    {
+        if (fillMesh != null) Destroy(fillMesh);
+        if (guideMaterial != null) Destroy(guideMaterial);
+        if (fillMaterial != null) Destroy(fillMaterial);
     }
 
     private bool TryGetFloorHeight(Vector3 position, out float height)

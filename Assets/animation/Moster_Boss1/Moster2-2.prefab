@@ -693,9 +693,11 @@ MonoBehaviour:
   idleState: Base Layer.Moster2 stand
   roarState: Base Layer.Moster2 roar
   attackState: Base Layer.Moster2 attack
+  brakeState: Base Layer.Moster2 brake
+  chargeClip: {fileID: 7400000, guid: 2668d43e73b154a4c800f365027736bc, type: 2}
   attackClip: {fileID: 7400000, guid: 85bc304e02428b040925214fa66062bd, type: 2}
-  chargeStartFrame: 61
-  chargeEndFrame: 55
+  chargeStartFrame: 51
+  chargeEndFrame: 45
   frameRate: 60
   chargeDuration: 2
 --- !u!114 &6712000000000000002
@@ -718,3 +720,6 @@ MonoBehaviour:
   dashSpeed: 12
   playerAttackHitRadius: 2
   guideColor: {r: 1, g: 0.08, b: 0.08, a: 0.38}
+  floorTag: floor
+  guideSurfaceOffset: 0.04
+  guideTransparency: 0.35
