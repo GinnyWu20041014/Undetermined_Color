@@ -101,6 +101,13 @@ public class PlayerAttack : MonoBehaviour
                 energy?.RestoreEnergyFromAttack(enemy.IsEntityDefeated || enemy.IsFriendly);
         }
 
+        foreach (Moster22BossController boss in FindObjectsByType<Moster22BossController>(FindObjectsSortMode.None))
+        {
+            if (boss == null || boss.transform.root == transform.root) continue;
+            if (boss.TryReceivePlayerAttack(attackDamage, origin, attackRange, transform.position))
+                energy?.RestoreEnergyFromAttack(false);
+        }
+
         // 分裂小球只有命中回能，即使致命一擊也不領取擊敗獎勵。
         foreach (SmallMonsterCombat enemy in FindObjectsByType<SmallMonsterCombat>(FindObjectsSortMode.None))
         {

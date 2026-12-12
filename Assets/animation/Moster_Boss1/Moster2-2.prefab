@@ -248,6 +248,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: eee327d2f4fe698419307e489eeac1f1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8601740501903392164}
+    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: eee327d2f4fe698419307e489eeac1f1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6712000000000000001}
+    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: eee327d2f4fe698419307e489eeac1f1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6712000000000000002}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: eee327d2f4fe698419307e489eeac1f1, type: 3}
 --- !u!4 &5655821311919867714 stripped
 Transform:
@@ -355,3 +361,44 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6712000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824530481533034273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31b880a2492c4d6bb46b5519b83fc5c0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  bossAnimator: {fileID: 8601740501903392164}
+  idleState: Base Layer.Moster2 stand
+  roarState: Base Layer.Moster2 roar
+  attackState: Base Layer.Moster2 attack
+  attackClip: {fileID: 7400000, guid: 85bc304e02428b040925214fa66062bd, type: 2}
+  chargeStartFrame: 61
+  chargeEndFrame: 55
+  frameRate: 60
+  chargeDuration: 2
+--- !u!114 &6712000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824530481533034273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c37eb8de04824a48bb03026aafd71ed8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  maxHealth: 300
+  attackDamage: 30
+  dashLength: 8
+  attackWidth: 2
+  attackCooldown: 2
+  dashSpeed: 12
+  playerAttackHitRadius: 2
+  guideColor: {r: 1, g: 0.08, b: 0.08, a: 0.38}
