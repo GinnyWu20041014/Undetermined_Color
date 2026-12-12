@@ -3959,6 +3959,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6712000000000000001, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
+      propertyPath: visualFacesRightWhenScaleXPositive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
+      propertyPath: dashSpeed
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
       propertyPath: dashLength
       value: 20

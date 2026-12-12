@@ -16,6 +16,8 @@ public sealed class Moster22AnimationController : MonoBehaviour
     [SerializeField, Min(0), InspectorName("畜力結束影格")] private int chargeEndFrame = 45;
     [SerializeField, Min(1), InspectorName("動畫影格率")] private int frameRate = 60;
     [SerializeField, Min(0f), InspectorName("衝刺前畜力秒數")] private float chargeDuration = 2f;
+    [SerializeField, InspectorName("視覺根節點")] private Transform visualRoot;
+    [SerializeField, InspectorName("正 X 縮放時面向右方")] private bool visualFacesRightWhenScaleXPositive = true;
 
     private float originalAnimatorSpeed = 1f;
     private Coroutine sequence;
@@ -25,6 +27,7 @@ public sealed class Moster22AnimationController : MonoBehaviour
     private float brakeFinishTime;
     private bool isChargeActive;
     private float chargeProgress;
+    private Vector3 visualRootOriginalScale;
 
     public bool IsDashAttackComplete => Time.time >= dashAttackFinishTime;
     public bool IsBrakeAnimationComplete => Time.time >= brakeFinishTime;
@@ -35,7 +38,25 @@ public sealed class Moster22AnimationController : MonoBehaviour
     {
         if (bossAnimator == null) bossAnimator = GetComponentInChildren<Animator>(true);
         if (bossAnimator != null) originalAnimatorSpeed = bossAnimator.speed;
+        if (visualRoot == null) visualRoot = transform;
+        visualRootOriginalScale = visualRoot.localScale;
         fixedRotation = transform.rotation;
+    }
+
+    public void FaceTarget(Transform target)
+    {
+        if (target == null || visualRoot == null) return;
+        float horizontalOffset = target.position.x - transform.position.x;
+        if (Mathf.Abs(horizontalOffset) < 0.001f) return;
+        SetFacingRight(horizontalOffset > 0f);
+    }
+
+    private void SetFacingRight(bool faceRight)
+    {
+        Vector3 scale = visualRootOriginalScale;
+        bool positiveXFacesRight = faceRight == visualFacesRightWhenScaleXPositive;
+        scale.x = Mathf.Abs(scale.x) * (positiveXFacesRight ? 1f : -1f);
+        visualRoot.localScale = scale;
     }
 
     private void LateUpdate()

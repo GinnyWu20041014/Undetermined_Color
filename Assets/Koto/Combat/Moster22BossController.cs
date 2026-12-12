@@ -74,6 +74,7 @@ public sealed class Moster22BossController : MonoBehaviour
         attackDirection.y = 0f;
         if (attackDirection.sqrMagnitude < 0.0001f) attackDirection = Vector3.right;
         else attackDirection.Normalize();
+        if (animationController != null) animationController.FaceTarget(player.transform);
         currentDashDistance = dashLength;
         lockedTargetPosition = dashStart + attackDirection * currentDashDistance;
         dashTravelled = 0f;
@@ -203,16 +204,12 @@ public sealed class Moster22BossController : MonoBehaviour
         translucentGuideColor.a = guideTransparency;
         guide.startColor = guide.endColor = translucentGuideColor;
         SpriteRenderer[] bossSprites = GetComponentsInChildren<SpriteRenderer>(true);
-        int spriteSortingOrder = 0;
         if (bossSprites.Length > 0)
         {
             guide.sortingLayerID = bossSprites[0].sortingLayerID;
-            spriteSortingOrder = bossSprites[0].sortingOrder;
-            for (int i = 1; i < bossSprites.Length; i++)
-                if (bossSprites[i].sortingLayerID == guide.sortingLayerID)
-                    spriteSortingOrder = Mathf.Min(spriteSortingOrder, bossSprites[i].sortingOrder);
         }
-        guide.sortingOrder = spriteSortingOrder - 1;
+        // Keep the floor warning beneath every sprite on this sorting layer.
+        guide.sortingOrder = short.MinValue;
         guide.enabled = false;
 
         GameObject fillObject = new GameObject("Charge warning fill");
@@ -225,7 +222,7 @@ public sealed class Moster22BossController : MonoBehaviour
         fillMaterial = new Material(Shader.Find("Sprites/Default"));
         fillRenderer.sharedMaterial = fillMaterial;
         fillRenderer.sortingLayerID = guide.sortingLayerID;
-        fillRenderer.sortingOrder = spriteSortingOrder - 2;
+        fillRenderer.sortingOrder = short.MinValue;
         fillObject.SetActive(false);
     }
 
