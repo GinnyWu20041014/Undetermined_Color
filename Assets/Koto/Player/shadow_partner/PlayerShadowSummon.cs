@@ -37,8 +37,10 @@ public sealed class PlayerShadowSummon : MonoBehaviour
         if (shadowPrefab == null) shadowPrefab = Resources.Load<GameObject>("yuan_shadow");
     }
 
-    private void Update()
+    /// <summary>由玩家攻擊腳本輪詢分身召喚與回收輸入。</summary>
+    public void HandlePlayerInput()
     {
+        if (!isActiveAndEnabled) return;
         if (health != null && health.IsDead) return;
         if (Input.GetKeyDown(KeyCode.H)) { hPressedAt = Time.time; handledPress = false; }
         if (hPressedAt >= 0f && Input.GetKey(KeyCode.H) && !handledPress && Time.time - hPressedAt >= longPressSeconds)
@@ -63,11 +65,13 @@ public sealed class PlayerShadowSummon : MonoBehaviour
             : transform.position + right * (slot == 0 ? -summonSpacing : summonSpacing);
         Quaternion spawnRotation = shadowTemplate != null ? shadowTemplate.rotation : transform.rotation;
         GameObject instance = Instantiate(shadowPrefab, spawn, spawnRotation);
-        if (shadowTemplate != null) instance.transform.localScale = shadowTemplate.lossyScale;
         if (!instance.activeSelf) instance.SetActive(true);
         PlayerShadowCompanion companion = instance.GetComponent<PlayerShadowCompanion>();
         if (companion == null) companion = instance.AddComponent<PlayerShadowCompanion>();
         companion.Initialize(transform, slot);
+        // Spawned companions are world roots, so match the disabled child template's
+        // world scale instead of inheriting the prefab's default or player scale.
+        if (shadowTemplate != null) instance.transform.localScale = shadowTemplate.lossyScale;
         companions.Add(companion);
     }
 

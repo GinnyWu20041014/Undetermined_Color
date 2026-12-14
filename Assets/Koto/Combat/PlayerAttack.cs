@@ -11,6 +11,7 @@ public class PlayerAttack : MonoBehaviour
     [Tooltip("按下此按鍵即可攻擊。")]
     [SerializeField] private KeyCode attackKey = KeyCode.F;
     [SerializeField] private ScanningSystem scanningSystem;
+    [SerializeField] private PlayerShadowSummon shadowSummon;
 
     [Header("攻擊中心")]
     [Tooltip("指定圓形攻擊範圍的中心位置。")]
@@ -38,7 +39,8 @@ public class PlayerAttack : MonoBehaviour
 
     private void Awake()
     {
-        if (GetComponent<PlayerShadowSummon>() == null) gameObject.AddComponent<PlayerShadowSummon>();
+        if (shadowSummon == null) shadowSummon = GetComponent<PlayerShadowSummon>();
+        if (shadowSummon == null) shadowSummon = gameObject.AddComponent<PlayerShadowSummon>();
         animationController = GetComponentInChildren<YuanPlayerAnimationController>(true);
         if (scanningSystem == null)
         {
@@ -53,6 +55,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
+        if (shadowSummon != null) shadowSummon.HandlePlayerInput();
         if (Input.GetKeyDown(attackKey))
         {
             TryAttack();
