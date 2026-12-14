@@ -31,6 +31,7 @@ public sealed class Moster22BossController : MonoBehaviour
     private float dashTravelled;
     private float nextAttackTime;
     private PlayerHealth player;
+    private PlayerShadowCompanion shadowTarget;
     private bool hitPlayerThisDash;
     private Quaternion fixedRotation;
     private MeshFilter fillMeshFilter;
@@ -55,7 +56,8 @@ public sealed class Moster22BossController : MonoBehaviour
         if (state == BossState.Dead) return;
         transform.rotation = fixedRotation;
         if (player == null || player.IsDead) player = FindPlayer();
-        if (state == BossState.Idle && Time.time >= nextAttackTime && player != null && !player.IsDead)
+        shadowTarget = FindNearestShadow();
+        if (state == BossState.Idle && Time.time >= nextAttackTime && CurrentTargetTransform != null)
             BeginAttack();
         else if (state == BossState.Dashing) MoveCharge();
 
@@ -68,8 +70,10 @@ public sealed class Moster22BossController : MonoBehaviour
 
     private void BeginAttack()
     {
+        Transform target = CurrentTargetTransform;
+        if (target == null) return;
         dashStart = transform.position;
-        lockedTargetPosition = player.transform.position;
+        lockedTargetPosition = target.position;
         attackDirection = lockedTargetPosition - dashStart;
         attackDirection.y = 0f;
         if (attackDirection.sqrMagnitude < 0.0001f) attackDirection = Vector3.right;
@@ -108,11 +112,14 @@ public sealed class Moster22BossController : MonoBehaviour
         Vector3 oldPosition = transform.position;
         transform.position += attackDirection * step;
         dashTravelled += step;
-        if (!hitPlayerThisDash && player != null && !player.IsDead &&
-            IsPlayerContactedThisStep(oldPosition, step, player.transform.position))
+        Transform target = CurrentTargetTransform;
+        if (!hitPlayerThisDash && target != null &&
+            IsTargetContactedThisStep(oldPosition, step, target.position))
         {
             hitPlayerThisDash = true;
-            if (!player.TryReceiveEnemyAttack(attackDamage, transform.position, attackWidth * 0.5f, dashStart))
+            if (shadowTarget != null)
+                shadowTarget.TryReceiveEnemyAttack(attackDamage, transform.position, attackWidth * 0.5f, dashStart);
+            else if (player != null && !player.IsDead && !player.TryReceiveEnemyAttack(attackDamage, transform.position, attackWidth * 0.5f, dashStart))
                 player.ReceiveDamageOverTime(attackDamage);
         }
         if (dashTravelled >= currentDashDistance)
@@ -127,18 +134,18 @@ public sealed class Moster22BossController : MonoBehaviour
         Vector3 offset = position - dashStart;
         offset.y = 0f;
         float forward = Vector3.Dot(offset, attackDirection);
-        if (forward < 0f || forward > currentDashDistance + player.HitRadius) return false;
+        if (forward < 0f || forward > currentDashDistance + CurrentTargetRadius) return false;
         Vector3 sideDirection = new Vector3(-attackDirection.z, 0f, attackDirection.x);
-        return Mathf.Abs(Vector3.Dot(offset, sideDirection)) <= attackWidth * 0.5f + player.HitRadius;
+        return Mathf.Abs(Vector3.Dot(offset, sideDirection)) <= attackWidth * 0.5f + CurrentTargetRadius;
     }
 
-    private bool IsPlayerContactedThisStep(Vector3 stepStart, float stepLength, Vector3 position)
+    private bool IsTargetContactedThisStep(Vector3 stepStart, float stepLength, Vector3 position)
     {
         Vector3 offset = position - stepStart;
         offset.y = 0f;
         float along = Vector3.Dot(offset, attackDirection);
         float side = Mathf.Abs(Vector3.Dot(offset, new Vector3(-attackDirection.z, 0f, attackDirection.x)));
-        float radius = player.HitRadius;
+        float radius = CurrentTargetRadius;
         return along >= -radius && along <= stepLength + radius &&
                side <= attackWidth * 0.5f + radius && IsPlayerInAttackLane(position);
     }
@@ -181,6 +188,28 @@ public sealed class Moster22BossController : MonoBehaviour
             gameObject.SetActive(false);
         }
         return true;
+    }
+
+    private Transform CurrentTargetTransform => shadowTarget != null && shadowTarget.IsAlive
+        ? shadowTarget.transform
+        : player != null && !player.IsDead ? player.transform : null;
+
+    private float CurrentTargetRadius => shadowTarget != null && shadowTarget.IsAlive
+        ? shadowTarget.HitRadius
+        : player != null ? player.HitRadius : 0f;
+
+    private PlayerShadowCompanion FindNearestShadow()
+    {
+        PlayerShadowCompanion nearest = null;
+        float distance = float.PositiveInfinity;
+        foreach (PlayerShadowCompanion candidate in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+        {
+            if (candidate == null || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene) continue;
+            Vector3 offset = candidate.transform.position - transform.position;
+            offset.y = 0f;
+            if (offset.sqrMagnitude < distance) { distance = offset.sqrMagnitude; nearest = candidate; }
+        }
+        return nearest;
     }
 
     private PlayerHealth FindPlayer()

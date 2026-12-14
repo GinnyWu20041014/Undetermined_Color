@@ -31,7 +31,7 @@ public sealed class SmallMonsterCombat : MonoBehaviour
     public bool IsDead => dead;
     public bool CanMove => isActiveAndEnabled && !dead && !summoning && !attacking;
     public Vector3? ChasePosition { get; private set; }
-    public bool WantsToWander => detection == null || detection.Target == null;
+    public bool WantsToWander => detection == null || detection.TargetTransform == null;
     private float Size => Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
     private Vector3 AttackPosition => attackPoint != null ? attackPoint.position : transform.position;
 
@@ -55,28 +55,36 @@ public sealed class SmallMonsterCombat : MonoBehaviour
     {
         ChasePosition = null;
         if (!CanMove || movement.IsKnockedBack) return;
-        var target = detection.Target;
-        if (target == null) return;
-        Vector3 offset = target.transform.position - AttackPosition;
+        Transform targetTransform = detection.TargetTransform;
+        if (targetTransform == null) return;
+        PlayerHealth playerTarget = detection.Target;
+        PlayerShadowCompanion shadowTarget = detection.ShadowTarget;
+        float targetRadius = shadowTarget != null ? shadowTarget.HitRadius : playerTarget != null ? playerTarget.HitRadius : 0f;
+        Vector3 offset = targetTransform.position - AttackPosition;
         offset.y = 0f;
-        float gap = offset.magnitude - (attackRadius * Size + target.HitRadius) * 0.85f;
+        float gap = offset.magnitude - (attackRadius * Size + targetRadius) * 0.85f;
         if (gap > 0f) ChasePosition = transform.position + offset.normalized * gap;
-        else if (Time.time >= nextAttack) StartCoroutine(Attack(target));
+        else if (Time.time >= nextAttack) StartCoroutine(Attack(playerTarget, shadowTarget));
     }
     private void LateUpdate()
     {
         if (!dead && !summoning && !attacking)
             animations.Locomotion(movement.FrameDisplacement.sqrMagnitude > 0.000001f);
     }
-    private IEnumerator Attack(PlayerHealth target)
+    private IEnumerator Attack(PlayerHealth playerTarget, PlayerShadowCompanion shadowTarget)
     {
         attacking = true;
         nextAttack = Time.time + Mathf.Max(0.01f, attackInterval);
         animations.PlayAttack();
         float duration = animations.AttackDuration;
         yield return new WaitForSeconds(duration * hitProgress);
-        if (!dead && !movement.IsKnockedBack && target != null && target.isActiveAndEnabled)
-            target.TryReceiveEnemyAttack(attackDamage, AttackPosition, attackRadius * Size, transform.position);
+        if (!dead && !movement.IsKnockedBack)
+        {
+            if (shadowTarget != null && shadowTarget.IsAlive)
+                shadowTarget.TryReceiveEnemyAttack(attackDamage, AttackPosition, attackRadius * Size, transform.position);
+            else if (playerTarget != null && playerTarget.isActiveAndEnabled && !playerTarget.IsDead)
+                playerTarget.TryReceiveEnemyAttack(attackDamage, AttackPosition, attackRadius * Size, transform.position);
+        }
         yield return new WaitForSeconds(duration * (1f - hitProgress));
         attacking = false;
     }

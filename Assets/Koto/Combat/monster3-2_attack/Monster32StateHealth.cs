@@ -85,6 +85,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
     private Vector3 friendlyMoveTarget;
 
     private Monster32AnimationController animations;
+    private PlayerShadowCompanion shadowTarget;
     private Monster3ThornAttack thornAttack;
     private Coroutine entityAttackRoutine;
     private bool isEntityAttacking;
@@ -471,20 +472,21 @@ public sealed class Monster32StateHealth : MonoBehaviour
     {
         FacingTarget = null;
         ChasePosition = null;
-        if (IsFriendly || IsEntityDefeated ||
-            player == null || !player.gameObject.activeInHierarchy ||
-            IsKnockedBack) return;
-        PlayerHealth playerHealth = player.GetComponentInParent<PlayerHealth>();
+        shadowTarget = FindNearestShadow();
+        Transform target = shadowTarget != null ? shadowTarget.transform : player;
+        if (IsFriendly || IsEntityDefeated || target == null || !target.gameObject.activeInHierarchy || IsKnockedBack) return;
+        PlayerHealth playerHealth = target.GetComponentInParent<PlayerHealth>();
         if (playerHealth != null && playerHealth.IsDead) return;
-        Vector3 offset = Vector3.ProjectOnPlane(transform.position - player.position, Vector3.up);
+        Vector3 offset = Vector3.ProjectOnPlane(transform.position - target.position, Vector3.up);
         if (offset.sqrMagnitude > playerDetectionRange * playerDetectionRange) return;
-        FacingTarget = player;
-        animations?.FaceTarget(player);
+        FacingTarget = target;
+        animations?.FaceTarget(target);
         if ((animations != null && animations.IsSummoning) || isEntityAttacking) return;
 
         Transform attackPoint = entityAttackPoint != null ? entityAttackPoint : Entity.transform;
-        Vector3 toPlayer = Vector3.ProjectOnPlane(player.position - attackPoint.position, Vector3.up);
-        float hitReach = entityAttackPointRadius + (playerHealth != null ? playerHealth.HitRadius : 0f);
+        Vector3 toPlayer = Vector3.ProjectOnPlane(target.position - attackPoint.position, Vector3.up);
+        float targetRadius = shadowTarget != null ? shadowTarget.HitRadius : playerHealth != null ? playerHealth.HitRadius : 0f;
+        float hitReach = entityAttackPointRadius + targetRadius;
         float gap = toPlayer.magnitude - hitReach;
         if (gap > 0.01f)
         {
@@ -493,11 +495,24 @@ public sealed class Monster32StateHealth : MonoBehaviour
             return;
         }
 
-        if (playerHealth != null && Time.time >= nextEntityAttackAt)
-            entityAttackRoutine = StartCoroutine(EntityAttackRoutine(playerHealth));
+        if ((shadowTarget != null || playerHealth != null) && Time.time >= nextEntityAttackAt)
+            entityAttackRoutine = StartCoroutine(EntityAttackRoutine(target, playerHealth, shadowTarget));
     }
 
-    private System.Collections.IEnumerator EntityAttackRoutine(PlayerHealth target)
+    private PlayerShadowCompanion FindNearestShadow()
+    {
+        PlayerShadowCompanion nearest = null;
+        float nearestDistance = playerDetectionRange * playerDetectionRange;
+        foreach (PlayerShadowCompanion candidate in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+        {
+            if (candidate == null || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene) continue;
+            Vector3 offset = Vector3.ProjectOnPlane(candidate.transform.position - transform.position, Vector3.up);
+            if (offset.sqrMagnitude < nearestDistance) { nearestDistance = offset.sqrMagnitude; nearest = candidate; }
+        }
+        return nearest;
+    }
+
+    private System.Collections.IEnumerator EntityAttackRoutine(Transform target, PlayerHealth playerTarget, PlayerShadowCompanion shadow)
     {
         isEntityAttacking = true;
         Transform attackPoint = entityAttackPoint != null ? entityAttackPoint : Entity.transform;
@@ -510,8 +525,13 @@ public sealed class Monster32StateHealth : MonoBehaviour
         }
 
         yield return new WaitForSeconds(duration * 0.4f);
-        if (target != null && target.isActiveAndEnabled && !target.IsDead && attackPoint != null)
-            target.TryReceiveEnemyAttack(attackPower, attackPoint.position, entityAttackPointRadius, transform.position);
+        if (attackPoint != null)
+        {
+            if (shadow != null && shadow.IsAlive)
+                shadow.TryReceiveEnemyAttack(attackPower, attackPoint.position, entityAttackPointRadius, transform.position);
+            else if (playerTarget != null && playerTarget.isActiveAndEnabled && !playerTarget.IsDead)
+                playerTarget.TryReceiveEnemyAttack(attackPower, attackPoint.position, entityAttackPointRadius, transform.position);
+        }
 
         yield return new WaitForSeconds(duration * 0.6f);
         isEntityAttacking = false;

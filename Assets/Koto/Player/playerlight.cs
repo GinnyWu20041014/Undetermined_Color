@@ -110,6 +110,22 @@ public class playerlight : MonoBehaviour
         }
     }
 
+    public bool TrySpendEnergy(float amount)
+    {
+        amount = Mathf.Max(0f, amount);
+        if (currentEnergy < amount) return false;
+        currentEnergy = Mathf.Max(0f, currentEnergy - amount);
+        if (energySlider != null) energySlider.SetValueWithoutNotify(currentEnergy);
+        if (currentEnergy <= 0f) SetLight(false);
+        return true;
+    }
+
+    public void RestoreEnergy(float amount)
+    {
+        currentEnergy = Mathf.Clamp(currentEnergy + Mathf.Max(0f, amount), 0f, Mathf.Max(0f, initialEnergy));
+        if (energySlider != null) energySlider.SetValueWithoutNotify(currentEnergy);
+    }
+
     private void SetLight(bool enabled)
     {
         isLightOn = enabled && playerLight != null;

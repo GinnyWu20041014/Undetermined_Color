@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// 玩家依指定方向物件攻擊。掃描模式啟用時不允許攻擊。
@@ -16,13 +17,19 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Transform attackDirection = null;
 
     [Header("攻擊判定")]
-    [Tooltip("攻擊造成的傷害。")]
-    [SerializeField, Min(1)] private int attackDamage = 20;
+    [Header("三段攻擊傷害")]
+    [InspectorName("第一段攻擊傷害")]
+    [SerializeField, Min(1), FormerlySerializedAs("attackDamage")] private int attackDamage1 = 20;
+    [InspectorName("第二段攻擊傷害")]
+    [SerializeField, Min(1)] private int attackDamage2 = 25;
+    [InspectorName("第三段攻擊傷害")]
+    [SerializeField, Min(1)] private int attackDamage3 = 30;
     [Tooltip("以攻擊方向物件為中心的圓形攻擊範圍半徑。")]
     [SerializeField, Min(0.01f)] private float attackRange = 2f;
     [SerializeField, Min(0f)] private float attackCooldown = 0.35f;
 
     private float nextAttackTime;
+    private YuanPlayerAnimationController animationController;
     public event System.Action AttackStarted;
     public event System.Action AttackAnimationRequested;
 
@@ -31,6 +38,8 @@ public class PlayerAttack : MonoBehaviour
 
     private void Awake()
     {
+        if (GetComponent<PlayerShadowSummon>() == null) gameObject.AddComponent<PlayerShadowSummon>();
+        animationController = GetComponentInChildren<YuanPlayerAnimationController>(true);
         if (scanningSystem == null)
         {
             scanningSystem = GetComponent<ScanningSystem>();
@@ -77,6 +86,11 @@ public class PlayerAttack : MonoBehaviour
         // presses can be buffered by the animation controller without speeding up hits.
         AttackAnimationRequested?.Invoke();
 
+        if (animationController == null)
+            animationController = GetComponentInChildren<YuanPlayerAnimationController>(true);
+        int damageIndex = animationController != null ? animationController.LastRequestedAttackIndex : 0;
+        int damage = GetAttackDamage(damageIndex);
+
         nextAttackTime = Time.time + attackCooldown;
         AttackStarted?.Invoke();
         Vector3 origin = attackDirection.position;
@@ -90,32 +104,42 @@ public class PlayerAttack : MonoBehaviour
                 continue;
             }
 
-            if (enemy.TryReceivePlayerAttack(attackDamage, origin, attackRange, transform.position))
+            if (enemy.TryReceivePlayerAttack(damage, origin, attackRange, transform.position))
                 energy?.RestoreEnergyFromAttack(enemy.IsEntityDefeated || enemy.IsFriendly);
         }
 
         foreach (Monster32StateHealth enemy in FindObjectsByType<Monster32StateHealth>(FindObjectsSortMode.None))
         {
             if (enemy == null || enemy.transform.root == transform.root) continue;
-            if (enemy.TryReceivePlayerAttack(attackDamage, origin, attackRange, transform.position))
+            if (enemy.TryReceivePlayerAttack(damage, origin, attackRange, transform.position))
                 energy?.RestoreEnergyFromAttack(enemy.IsEntityDefeated || enemy.IsFriendly);
         }
 
         foreach (Moster22BossController boss in FindObjectsByType<Moster22BossController>(FindObjectsSortMode.None))
         {
             if (boss == null || boss.transform.root == transform.root) continue;
-            if (boss.TryReceivePlayerAttack(attackDamage, origin, attackRange, transform.position))
+            if (boss.TryReceivePlayerAttack(damage, origin, attackRange, transform.position))
                 energy?.RestoreEnergyFromAttack(false);
         }
 
         // 分裂小球只有命中回能，即使致命一擊也不領取擊敗獎勵。
         foreach (SmallMonsterCombat enemy in FindObjectsByType<SmallMonsterCombat>(FindObjectsSortMode.None))
         {
-            if (enemy.TryReceivePlayerAttack(attackDamage, origin, attackRange, transform.position))
+            if (enemy.TryReceivePlayerAttack(damage, origin, attackRange, transform.position))
                 energy?.RestoreEnergyFromAttack(false);
         }
 
         Debug.Log("【攻擊系統】已使用圓形範圍發動攻擊。", this);
+    }
+
+    private int GetAttackDamage(int index)
+    {
+        switch (index)
+        {
+            case 1: return attackDamage2;
+            case 2: return attackDamage3;
+            default: return attackDamage1;
+        }
     }
 
     private void OnDrawGizmosSelected()

@@ -40,6 +40,9 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     private int attackStartedFrame;
     private int nextAttackIndex;
     private float comboInputDeadline;
+    private int lastAttackRequestFrame = -1;
+    private int lastAttackPlaybackFrame = -1;
+    public int LastRequestedAttackIndex { get; private set; }
 
     private void OnEnable() => BindAttack();
 
@@ -65,9 +68,15 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
         if (yuanAnimator == null || !yuanAnimator.isActiveAndEnabled ||
             (playerHealth != null && playerHealth.IsDead)) return;
 
+        // A duplicated event subscription or multiple input callbacks in one frame
+        // must not restart the current strike or enqueue an unintended extra strike.
+        if (lastAttackRequestFrame == Time.frameCount) return;
+        lastAttackRequestFrame = Time.frameCount;
+
         // Buffer up to the remaining two strikes in the three-part combo.
         if (isPlayingAttack)
         {
+            LastRequestedAttackIndex = (nextAttackIndex + queuedAttackCount) % 3;
             queuedAttackCount = Mathf.Min(2, queuedAttackCount + 1);
             return;
         }
@@ -81,8 +90,15 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
             Debug.LogWarning($"【Yuan 動畫】找不到攻擊狀態「{stateName}」。", this);
             return;
         }
+        if (lastAttackPlaybackFrame == Time.frameCount) return;
         TrySetBool(movingParameterName, false);
+        // Attack states are started directly below. Clear the legacy state-machine
+        // trigger so it cannot route back into attack1 and restart the same strike.
+        if (HasParameter("attack1", AnimatorControllerParameterType.Trigger))
+            yuanAnimator.ResetTrigger("attack1");
         yuanAnimator.Play(hash, 0, 0f);
+        lastAttackPlaybackFrame = Time.frameCount;
+        LastRequestedAttackIndex = nextAttackIndex;
         isPlayingAttack = true;
         attackStartedFrame = Time.frameCount;
         nextAttackIndex = (nextAttackIndex + 1) % 3;

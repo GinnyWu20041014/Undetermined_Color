@@ -1,0 +1,289 @@
+using UnityEngine;
+using System.Collections;
+
+/// <summary>分身追蹤並攻擊最近的敵人；死亡不返還召喚能量。</summary>
+public sealed class PlayerShadowCompanion : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float moveSpeed = 3f;
+    [SerializeField, Min(0.1f)] private float attackInterval = 1.1f;
+    [SerializeField, Min(0.01f)] private float attackRange = 1.25f;
+    [SerializeField, InspectorName("攻擊點位"), Tooltip("分身會移動到此點位能觸及敵人的位置；留空時使用分身根物件。")]
+    private Transform attackPoint;
+    [SerializeField, Min(1)] private int attackDamage = 10;
+    [SerializeField, Min(0.01f)] private float hitRadius = 0.65f;
+    [SerializeField, Range(0f, 1f), InspectorName("每段攻擊傷害判定動畫進度")] private float hitTiming = 0.35f;
+    [SerializeField, Min(1)] private int maxHealth = 60;
+    [SerializeField] private string awakeState = "Base Layer.yuan_shadow awake";
+    [SerializeField] private string idleState = "Base Layer.yuan_shadow idle ";
+    [SerializeField] private string moveState = "Base Layer.yuan_shadow move";
+    [SerializeField] private string movingParameterName = "isMoving";
+    [SerializeField] private string attackingParameterName = "isAttacking";
+    [SerializeField] private string[] attackStates = { "Base Layer.yuan_shadow attack1", "Base Layer.yuan_shadow attack2", "Base Layer.yuan_shadow attack3" };
+
+    private Transform owner;
+    private Animator animator;
+    private SpriteRenderer[] sprites;
+    private bool hasMovingParameter;
+    private bool hasAttackingParameter;
+    private int health;
+    private int slot;
+    private float nextAttack;
+    private float awakeUntil;
+    private bool recalled;
+    private Coroutine attackRoutine;
+    private Transform AttackPoint => attackPoint != null ? attackPoint : transform;
+    public bool IsAlive => health > 0 && !recalled;
+    public float HitRadius => hitRadius;
+
+    public bool TryReceiveEnemyAttack(int damage, Vector3 attackPosition, float attackRadius, Vector3? attackerPosition = null)
+    {
+        if (!IsAlive || damage <= 0) return false;
+        Vector3 offset = transform.position - attackPosition;
+        offset.y = 0f;
+        float reach = Mathf.Max(0f, attackRadius) + HitRadius;
+        if (offset.sqrMagnitude > reach * reach) return false;
+        ReceiveDamage(damage);
+        return true;
+    }
+
+    public void Initialize(Transform player, int formationSlot)
+    {
+        owner = player; slot = formationSlot; health = maxHealth;
+        animator = GetComponentInChildren<Animator>();
+        sprites = GetComponentsInChildren<SpriteRenderer>(true);
+        hasMovingParameter = false;
+        hasAttackingParameter = false;
+        if (animator != null)
+            foreach (AnimatorControllerParameter parameter in animator.parameters)
+            {
+                if (parameter.name == movingParameterName && parameter.type == AnimatorControllerParameterType.Bool)
+                    hasMovingParameter = true;
+                if (parameter.name == attackingParameterName && parameter.type == AnimatorControllerParameterType.Bool)
+                    hasAttackingParameter = true;
+            }
+        CurrentTarget = null;
+        SetMoving(false);
+        Play(awakeState);
+        awakeUntil = Time.time + 0.7f;
+        SyncFacing();
+    }
+
+    private void Update()
+    {
+        if (!IsAlive || owner == null) return;
+        SyncFacing();
+        if (Time.time < awakeUntil) return;
+        if (attackRoutine != null) return;
+        Transform target = FindTarget();
+        if (target == null) { SetMoving(false); return; }
+        Vector3 delta = target.position - AttackPoint.position; delta.y = 0f;
+        float targetReach = attackRange + GetTargetRadius(target);
+        if (delta.sqrMagnitude > targetReach * targetReach)
+        {
+            transform.position += delta.normalized * moveSpeed * Time.deltaTime;
+            SetMoving(true);
+        }
+        else
+        {
+            SetMoving(false);
+            if (Time.time >= nextAttack)
+            {
+                nextAttack = Time.time + attackInterval;
+                attackRoutine = StartCoroutine(PlayAttackCombo());
+            }
+        }
+    }
+
+    private IEnumerator PlayAttackCombo()
+    {
+        if (attackStates == null || attackStates.Length < 3)
+        {
+            attackRoutine = null;
+            yield break;
+        }
+
+        SetMoving(false);
+        SetAttacking(true);
+        Play(attackStates[0]);
+        yield return null;
+        for (int i = 0; i < 3; i++)
+        {
+            if (string.IsNullOrEmpty(attackStates[i])) break;
+            int stateHash = Animator.StringToHash(attackStates[i]);
+            float stateDeadline = Time.time + 2f;
+            while (animator != null && animator.GetCurrentAnimatorStateInfo(0).fullPathHash != stateHash && Time.time < stateDeadline)
+                yield return null;
+
+            Transform target = FindTarget();
+            float duration = 0.6f;
+            if (animator != null)
+            {
+                AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+                if (state.fullPathHash == stateHash) duration = Mathf.Max(0.05f, state.length);
+            }
+
+            float hitProgress = Mathf.Clamp01(hitTiming);
+            if (animator != null)
+            {
+                while (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == stateHash &&
+                       animator.GetCurrentAnimatorStateInfo(0).normalizedTime < hitProgress)
+                    yield return null;
+            }
+            else if (hitProgress > 0f) yield return new WaitForSeconds(duration * hitProgress);
+
+            if (IsAlive && target != null && FlatDistanceFromAttackPoint(target.position) <=
+                Mathf.Pow(attackRange + GetTargetRadius(target), 2f))
+                ApplyDamage(target);
+
+            if (i < 2)
+            {
+                // Do not leave this strike until its animation has completed once.
+                if (animator != null)
+                {
+                    while (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == stateHash &&
+                           animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+                        yield return null;
+                }
+                else
+                {
+                    float remaining = duration * (1f - hitProgress);
+                    if (remaining > 0f) yield return new WaitForSeconds(remaining);
+                }
+                // The generic "attack" trigger in yuan_shadow.controller always
+                // routes to attack1. Triggering it here replays the first strike
+                // before the requested next combo state, so select that state
+                // directly for each follow-up strike.
+                Play(attackStates[i + 1]);
+                yield return null;
+            }
+            else if (IsAlive && animator != null && hasAttackingParameter)
+            {
+                while (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == stateHash &&
+                       animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+                    yield return null;
+                SetAttacking(false);
+                SetMoving(false);
+                int idleHash = Animator.StringToHash(idleState);
+                float idleDeadline = Time.time + 1f;
+                while (Time.time < idleDeadline &&
+                       (animator.GetCurrentAnimatorStateInfo(0).fullPathHash != idleHash || animator.IsInTransition(0)))
+                    yield return null;
+            }
+            else if (IsAlive)
+            {
+                float remaining = Mathf.Max(0f, duration * (1f - hitProgress));
+                if (remaining > 0f) yield return new WaitForSeconds(remaining);
+                SetAttacking(false);
+                Play(idleState);
+            }
+        }
+
+        if (IsAlive) { SetAttacking(false); SetMoving(false); }
+        attackRoutine = null;
+    }
+
+    private Transform FindTarget()
+    {
+        // Visible enemy bodies take priority, each companion chooses a different one.
+        Monster32StateHealth[] advanced = FindObjectsByType<Monster32StateHealth>(FindObjectsSortMode.None);
+        Transform bestBody = null; float bodyDistance = float.PositiveInfinity;
+        foreach (var e in advanced) if (e != null && e.BodyCanBeHit && NotClaimed(e.Body.transform))
+        { float d = FlatDistance(e.Body.transform.position); if (d < bodyDistance) { bodyDistance = d; bestBody = e.Body.transform; } }
+        if (bestBody != null) return CurrentTarget = bestBody;
+        EnemyStateHealth[] enemies = FindObjectsByType<EnemyStateHealth>(FindObjectsSortMode.None);
+        Transform best = null; float distance = float.PositiveInfinity;
+        foreach (var e in enemies) if (e != null && !e.IsFriendly && e.BodyCanBeHit && e.Body != null && NotClaimed(e.Body.transform))
+        { float d = FlatDistance(e.Body.transform.position); if (d < distance) { distance = d; best = e.Body.transform; } }
+        if (best != null) return CurrentTarget = best;
+        foreach (var e in enemies) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.Entity != null && e.Entity.activeInHierarchy && NotClaimed(e.transform))
+        { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
+        foreach (var e in advanced) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && NotClaimed(e.transform))
+        { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
+        foreach (GameObject enemyObject in GameObject.FindGameObjectsWithTag("Enemy"))
+        {
+            if (enemyObject == null || enemyObject.transform.root == transform.root ||
+                enemyObject.GetComponentInParent<PlayerShadowCompanion>() != null || !NotClaimed(enemyObject.transform)) continue;
+            float d = FlatDistance(enemyObject.transform.position);
+            if (d < distance) { distance = d; best = enemyObject.transform; }
+        }
+        return CurrentTarget = best;
+    }
+
+    private bool NotClaimed(Transform candidate)
+    {
+        foreach (var c in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+            if (c != this && c.IsAlive && c.slot != slot && c.CurrentTarget == candidate) return false;
+        return true;
+    }
+    private Transform CurrentTarget { get; set; }
+    private float FlatDistance(Vector3 p) { p.y = transform.position.y; return (p - transform.position).sqrMagnitude; }
+    private float FlatDistanceFromAttackPoint(Vector3 p) { p.y = AttackPoint.position.y; return (p - AttackPoint.position).sqrMagnitude; }
+    private static float GetTargetRadius(Transform target)
+    {
+        var shadow = target.GetComponentInParent<PlayerShadowCompanion>();
+        if (shadow != null) return shadow.HitRadius;
+        var health = target.GetComponentInParent<EnemyStateHealth>();
+        if (health != null) return 0.75f;
+        var monster = target.GetComponentInParent<Monster32StateHealth>();
+        if (monster != null) return 0.75f;
+        var small = target.GetComponentInParent<SmallMonsterCombat>();
+        if (small != null) return 0.65f;
+        var boss = target.GetComponentInParent<Moster22BossController>();
+        if (boss != null) return 1f;
+        return 0f;
+    }
+    private void ApplyDamage(Transform target)
+    {
+        CurrentTarget = target;
+        var h = target.GetComponentInParent<EnemyStateHealth>(); if (h != null) { h.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position); return; }
+        var m = target.GetComponentInParent<Monster32StateHealth>(); if (m != null) { m.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position); return; }
+        var small = target.GetComponentInParent<SmallMonsterCombat>(); if (small != null) { small.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position); return; }
+        var boss = target.GetComponentInParent<Moster22BossController>(); if (boss != null) boss.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position);
+    }
+    private void SyncFacing()
+    {
+        if (owner == null) return;
+        Vector3 scale = transform.localScale; scale.x = Mathf.Abs(scale.x) * Mathf.Sign(owner.lossyScale.x); transform.localScale = scale;
+        bool flip = false; var ownerRenderer = owner.GetComponentInChildren<SpriteRenderer>(); if (ownerRenderer != null) flip = ownerRenderer.flipX;
+        foreach (var sr in sprites) if (sr != null) sr.flipX = flip;
+    }
+    private void Play(string state)
+    {
+        if (animator == null || string.IsNullOrEmpty(state)) return;
+        int hash = Animator.StringToHash(state);
+        if (!animator.HasState(0, hash)) return;
+        AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
+        if (current.fullPathHash == hash) return;
+        if (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).fullPathHash == hash) return;
+        animator.Play(hash, 0, 0f);
+    }
+
+    private void SetMoving(bool moving)
+    {
+        if (animator == null || !animator.isActiveAndEnabled) return;
+        if (hasMovingParameter)
+        {
+            animator.SetBool(movingParameterName, moving);
+            return;
+        }
+
+        // Fallback for a controller without the expected locomotion bool.
+        Play(moving ? moveState : idleState);
+    }
+
+    private void SetAttacking(bool attacking)
+    {
+        if (animator != null && animator.isActiveAndEnabled && hasAttackingParameter)
+            animator.SetBool(attackingParameterName, attacking);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(AttackPoint.position, attackRange);
+    }
+
+    public void ReceiveDamage(int damage) { if (damage <= 0 || !IsAlive) return; health -= damage; if (health <= 0) { health = 0; recalled = true; Destroy(gameObject); } }
+    public void Recall() { if (!IsAlive) return; recalled = true; Destroy(gameObject); }
+}
+

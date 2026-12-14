@@ -76,6 +76,8 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
     private EnemyAnimationController animations;
     private EnemyAreaMovement movement;
     private Monster3ThornAttack thornAttack;
+    private PlayerShadowCompanion shadowTarget;
+    private Transform currentTarget;
     private GameObject body => state != null ? state.Body : null;
     private int attackPower => state != null ? state.AttackPower : 0;
     public bool IsEntityAttacking => isEntityAttacking;
@@ -143,26 +145,28 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         }
         if (!state.BodyCanBeHit) CancelBodyAttack(false);
         if (animations != null && animations.IsSummoning) return;
-        if (player == null)
+        shadowTarget = FindNearestShadow();
+        currentTarget = shadowTarget != null ? shadowTarget.transform : player;
+        if (currentTarget == null)
         {
             CancelAllAttacks();
             animations?.SetEntityLocomotionAnimation(false);
             return;
         }
 
-        PlayerHealth playerHealth = GetPlayerHealth();
-        if ((playerHealth != null && playerHealth.IsDead) ||
-            HorizontalDistance(player.position) > playerDetectionRange)
+        PlayerHealth playerHealth = shadowTarget == null ? GetPlayerHealth() : null;
+        if ((shadowTarget == null && playerHealth != null && playerHealth.IsDead) ||
+            HorizontalDistance(currentTarget.position) > playerDetectionRange)
         {
             CancelAllAttacks();
             WantsToWander = true;
             return;
         }
-        FacingTarget = player;
+        FacingTarget = currentTarget;
         // 先確定面向，再計算會隨視覺翻轉的攻擊點位置。
-        animations?.FaceTarget(player);
+        animations?.FaceTarget(currentTarget);
         // 荊棘可在偵測範圍內施放；只有施放期間停步，冷卻期間繼續追蹤。
-        if (thornAttack != null && thornAttack.isActiveAndEnabled)
+        if (shadowTarget == null && thornAttack != null && thornAttack.isActiveAndEnabled)
         {
             if (state.BodyCanBeHit && thornAttack.Ready && !IsAnyAttackInProgress())
                 TryStartBodyAttack();
@@ -173,10 +177,10 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
             }
             Transform point = state.BodyCanBeHit ? BodyAttackPoint : EntityAttackPoint;
             float radius = state.BodyCanBeHit ? bodyAttackPointRadius : entityAttackPointRadius;
-            if (TryGetAttackApproach(playerHealth, point, radius, out Vector3 thornApproach) &&
+            if (TryGetAttackApproach(currentTarget, GetTargetRadius(playerHealth), point, radius, out Vector3 thornApproach) &&
                 thornApproach.sqrMagnitude > 0.0001f)
             {
-                ChaseTarget = player;
+                ChaseTarget = currentTarget;
                 ChasePosition = transform.position + thornApproach;
             }
             return;
@@ -184,14 +188,14 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         // 揮擊中不因玩家被擊退或短暫移動而取消整次攻擊。
         if (IsAnyAttackInProgress())
         {
-            UpdateAttackApproach(playerHealth);
+            UpdateAttackApproach(currentTarget, GetTargetRadius(playerHealth));
             animations?.SetEntityLocomotionAnimation(false);
             return;
         }
-        bool entityReady = TryGetAttackApproach(playerHealth, EntityAttackPoint, entityAttackPointRadius, out Vector3 entityApproach)
+        bool entityReady = TryGetAttackApproach(currentTarget, GetTargetRadius(playerHealth), EntityAttackPoint, entityAttackPointRadius, out Vector3 entityApproach)
             && entityApproach.sqrMagnitude < 0.0001f;
         bool bodyAvailable = state.BodyCanBeHit && body != null && body.activeInHierarchy;
-        bool bodyReady = bodyAvailable && TryGetAttackApproach(playerHealth, BodyAttackPoint, bodyAttackPointRadius, out Vector3 bodyApproach)
+        bool bodyReady = bodyAvailable && TryGetAttackApproach(currentTarget, GetTargetRadius(playerHealth), BodyAttackPoint, bodyAttackPointRadius, out Vector3 bodyApproach)
             && bodyApproach.sqrMagnitude < 0.0001f;
         if (entityReady) TryStartEntityAttack();
         if (bodyReady) TryStartBodyAttack();
@@ -199,12 +203,12 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         {
             // 先把攻擊點移到能命中的位置，再開始計算攻擊動畫與傷害窗口。
             Vector3 approach;
-            if ((bodyAvailable && TryGetAttackApproach(playerHealth, BodyAttackPoint, bodyAttackPointRadius, out approach)) ||
-                TryGetAttackApproach(playerHealth, EntityAttackPoint, entityAttackPointRadius, out approach))
+            if ((bodyAvailable && TryGetAttackApproach(currentTarget, GetTargetRadius(playerHealth), BodyAttackPoint, bodyAttackPointRadius, out approach)) ||
+                TryGetAttackApproach(currentTarget, GetTargetRadius(playerHealth), EntityAttackPoint, entityAttackPointRadius, out approach))
             {
                 if (approach.sqrMagnitude > 0.0001f)
                 {
-                    ChaseTarget = player;
+                    ChaseTarget = currentTarget;
                     ChasePosition = transform.position + approach;
                 }
             }
@@ -215,33 +219,33 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         }
         else
         {
-            UpdateAttackApproach(playerHealth);
+            UpdateAttackApproach(currentTarget, GetTargetRadius(playerHealth));
             animations?.SetEntityLocomotionAnimation(false);
         }
     }
 
-    private void UpdateAttackApproach(PlayerHealth playerHealth)
+    private void UpdateAttackApproach(Transform target, float targetRadius)
     {
-        if (playerHealth == null) return;
+        if (target == null) return;
 
         bool useEntity = isEntityAttacking && !entityAttackHitApplied;
         Transform point = useEntity ? EntityAttackPoint : isBodyAttacking && !bodyAttackHitApplied ? BodyAttackPoint : null;
         float radius = useEntity ? entityAttackPointRadius : bodyAttackPointRadius;
         if (point == null) return;
-        if (TryGetAttackApproach(playerHealth, point, radius, out Vector3 approach) && approach.sqrMagnitude > 0.0001f)
+        if (TryGetAttackApproach(target, targetRadius, point, radius, out Vector3 approach) && approach.sqrMagnitude > 0.0001f)
         {
-            ChaseTarget = player;
+            ChaseTarget = target;
             ChasePosition = transform.position + approach;
         }
     }
 
-    private static bool TryGetAttackApproach(PlayerHealth playerHealth, Transform point, float radius, out Vector3 approach)
+    private static bool TryGetAttackApproach(Transform target, float targetRadius, Transform point, float radius, out Vector3 approach)
     {
         approach = Vector3.zero;
-        if (playerHealth == null || point == null || !point.gameObject.activeInHierarchy) return false;
-        Vector3 offset = playerHealth.transform.position - point.position;
+        if (target == null || point == null || !target.gameObject.activeInHierarchy || !point.gameObject.activeInHierarchy) return false;
+        Vector3 offset = target.position - point.position;
         offset.y = 0f;
-        float reach = (playerHealth.HitRadius + radius) * 0.85f;
+        float reach = (targetRadius + radius) * 0.85f;
         float gap = offset.magnitude - reach;
         if (gap > 0f) approach = offset.normalized * gap;
         return true;
@@ -271,6 +275,27 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
 
         return playerHealth;
     }
+
+    private PlayerShadowCompanion FindNearestShadow()
+    {
+        PlayerShadowCompanion nearest = null;
+        float nearestDistance = playerDetectionRange * playerDetectionRange;
+        foreach (PlayerShadowCompanion candidate in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+        {
+            if (candidate == null || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene) continue;
+            Vector3 offset = candidate.transform.position - transform.position;
+            offset.y = 0f;
+            if (offset.sqrMagnitude < nearestDistance)
+            {
+                nearestDistance = offset.sqrMagnitude;
+                nearest = candidate;
+            }
+        }
+        return nearest;
+    }
+
+    private float GetTargetRadius(PlayerHealth playerHealth) =>
+        shadowTarget != null ? shadowTarget.HitRadius : (playerHealth != null ? playerHealth.HitRadius : 0f);
 
     private bool TryStartEntityAttack()
     {
@@ -330,7 +355,7 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
     {
         isBodyAttacking = true;
         bodyAttackHitApplied = false;
-        if (thornAttack != null && thornAttack.isActiveAndEnabled)
+        if (shadowTarget == null && thornAttack != null && thornAttack.isActiveAndEnabled)
             thornAttack.Release(GetPlayerHealth());
         yield return RunAttackHitWindow(
             animations.BodyAttackDuration,
@@ -398,7 +423,7 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
 
     private void TryApplyBodyPointHit()
     {
-        if (thornAttack != null && thornAttack.isActiveAndEnabled) return;
+        if (shadowTarget == null && thornAttack != null && thornAttack.isActiveAndEnabled) return;
         if (!isBodyAttacking || !isBodyHitWindowOpen || bodyAttackHitApplied ||
             body == null || !body.activeInHierarchy || (state == null || !state.BodyCanBeHit))
         {
@@ -413,7 +438,9 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
 
     private bool TryApplyPointHit(Transform point, float radius, string attackerName)
     {
-        if (player == null || attackPower <= 0 || point == null || !point.gameObject.activeInHierarchy) return false;
+        if (currentTarget == null || attackPower <= 0 || point == null || !point.gameObject.activeInHierarchy) return false;
+        if (shadowTarget != null)
+            return shadowTarget.TryReceiveEnemyAttack(attackPower, point.position, radius, transform.position);
         PlayerHealth playerHealth = GetPlayerHealth();
         if (playerHealth == null || playerHealth.IsDead) return false;
         return playerHealth.TryReceiveEnemyAttack(attackPower, point.position, radius, transform.position);
