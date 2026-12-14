@@ -88,7 +88,7 @@ public sealed class SmallMonsterCombat : MonoBehaviour
         yield return new WaitForSeconds(duration * (1f - hitProgress));
         attacking = false;
     }
-    public bool TryReceivePlayerAttack(int damage, Vector3 position, float radius, Vector3 attackerPosition)
+    public bool TryReceivePlayerAttack(int damage, Vector3 position, float radius, Vector3 attackerPosition, bool applyKnockback = true)
     {
         if (!isActiveAndEnabled || dead || summoning || damage <= 0) return false;
         Vector3 offset = transform.position - position;
@@ -108,7 +108,7 @@ public sealed class SmallMonsterCombat : MonoBehaviour
         {
             StopAllCoroutines();
             attacking = false;
-            movement.ApplyKnockback(attackerPosition);
+            if (applyKnockback) movement.ApplyKnockback(attackerPosition);
         }
         return true;
     }

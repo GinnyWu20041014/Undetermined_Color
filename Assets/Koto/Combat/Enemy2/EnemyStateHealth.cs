@@ -185,7 +185,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
         reviveRoutine = StartCoroutine(ReviveEntity());
     }
 
-    public bool TryReceivePlayerAttack(int damage, Vector3 attackPosition, float playerAttackRadius, Vector3? attackerPosition = null)
+    public bool TryReceivePlayerAttack(int damage, Vector3 attackPosition, float playerAttackRadius, Vector3? attackerPosition = null, bool applyKnockback = true)
     {
         Initialize();
         if (!isActiveAndEnabled || damage <= 0 || IsFriendly || entityDefeated) return false;
@@ -193,7 +193,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
         {
             AttackFeedbackController.NotifyPlayerHit(body, gameObject, Mathf.Min(damage, bodyHealth));
             TakeBodyDamage(damage);
-            GetComponent<EnemyAreaMovement>()?.ApplyKnockback(attackerPosition ?? attackPosition);
+            if (applyKnockback) GetComponent<EnemyAreaMovement>()?.ApplyKnockback(attackerPosition ?? attackPosition);
             return true;
         }
         if (entity != null && entity.activeInHierarchy &&
@@ -201,7 +201,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
         {
             AttackFeedbackController.NotifyPlayerHit(entity, gameObject, Mathf.Min(damage, entityHealth));
             TakeDamage(damage);
-            if (!entityDefeated)
+            if (!entityDefeated && applyKnockback)
                 GetComponent<EnemyAreaMovement>()?.ApplyKnockback(attackerPosition ?? attackPosition);
             return true;
         }
