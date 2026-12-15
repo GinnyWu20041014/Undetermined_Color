@@ -31,7 +31,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -61,7 +61,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -91,7 +91,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -121,7 +121,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -151,7 +151,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -181,7 +181,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -211,7 +211,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -241,7 +241,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -271,7 +271,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -301,7 +301,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -331,7 +331,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -361,7 +361,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -391,7 +391,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -421,7 +421,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -451,7 +451,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -481,7 +481,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -511,7 +511,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -541,7 +541,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -571,7 +571,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -601,7 +601,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -631,7 +631,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -661,7 +661,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -691,7 +691,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -721,7 +721,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -751,7 +751,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -792,47 +792,47 @@ AnimationClip:
       value: {fileID: 295432996, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.21666667
       value: {fileID: -1428582662, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.23333333
-      value: {fileID: -1422176403, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.25
-      value: {fileID: 1113562832, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.26666668
-      value: {fileID: -654341338, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.3
-      value: {fileID: 949363286, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.31666666
-      value: {fileID: -1833933469, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: -1422176403, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.33333334
-      value: {fileID: -1859993696, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.35
-      value: {fileID: -1278622328, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.36666667
-      value: {fileID: -2033492645, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: 1113562832, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.4
-      value: {fileID: -1901495757, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.41666666
-      value: {fileID: 1587621874, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.43333334
-      value: {fileID: -1696687808, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.46666667
-      value: {fileID: 174761376, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.48333332
-      value: {fileID: -1960289019, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: -654341338, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.5
-      value: {fileID: -645436402, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.51666665
-      value: {fileID: 583433125, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: 949363286, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.53333336
-      value: {fileID: -1901495757, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: -1833933469, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.55
+      value: {fileID: -1859993696, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.56666666
-      value: {fileID: -1428582662, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: -1278622328, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.5833333
-      value: {fileID: 77670690, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
-    - time: 0.6
-      value: {fileID: 1011765236, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: -2033492645, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.6166667
+      value: {fileID: -1901495757, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.6333333
-      value: {fileID: 1217036743, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+      value: {fileID: 1587621874, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     - time: 0.65
+      value: {fileID: -1696687808, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.68333334
+      value: {fileID: 174761376, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.7
+      value: {fileID: -1960289019, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.71666664
+      value: {fileID: -645436402, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.73333335
+      value: {fileID: 583433125, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.75
+      value: {fileID: -1901495757, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.78333336
+      value: {fileID: -1428582662, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.8
+      value: {fileID: 77670690, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.81666666
+      value: {fileID: 1011765236, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.85
+      value: {fileID: 1217036743, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
+    - time: 0.8666667
       value: {fileID: 316408779, guid: 9e9b084ecdd61454a9dd5c4ec5d218e3, type: 3}
     attribute: m_Sprite
     path: yuan m hardattack_0
@@ -1118,7 +1118,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.6666667
+    m_StopTime: 0.8833333
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -1148,7 +1148,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1178,7 +1178,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1208,7 +1208,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1238,7 +1238,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1268,7 +1268,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1298,7 +1298,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1328,7 +1328,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1358,7 +1358,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1388,7 +1388,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1418,7 +1418,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1448,7 +1448,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1478,7 +1478,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1508,7 +1508,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1538,7 +1538,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1568,7 +1568,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1598,7 +1598,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1628,7 +1628,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1658,7 +1658,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1688,7 +1688,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1718,7 +1718,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1748,7 +1748,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1778,7 +1778,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1808,7 +1808,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1838,7 +1838,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -1868,7 +1868,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6666667
+        time: 0.8833333
         value: 1
         inSlope: Infinity
         outSlope: Infinity
