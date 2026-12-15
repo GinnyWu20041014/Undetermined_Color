@@ -10,6 +10,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
     [SerializeField, InspectorName("攻擊點位"), Tooltip("分身會移動到此點位能觸及敵人的位置；留空時使用分身根物件。")]
     private Transform attackPoint;
     [SerializeField, Min(1)] private int attackDamage = 10;
+    [SerializeField, Min(1)] private int heavyAttackDamage = 20;
     [SerializeField, Min(0.01f)] private float hitRadius = 0.65f;
     [SerializeField, Range(0f, 1f), InspectorName("每段攻擊傷害判定動畫進度")] private float hitTiming = 0.35f;
     [SerializeField, Min(1)] private int maxHealth = 60;
@@ -18,7 +19,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
     [SerializeField] private string moveState = "Base Layer.yuan_shadow move";
     [SerializeField] private string movingParameterName = "isMoving";
     [SerializeField] private string attackingParameterName = "isAttacking";
-    [SerializeField] private string[] attackStates = { "Base Layer.yuan_shadow attack1", "Base Layer.yuan_shadow attack2", "Base Layer.yuan_shadow attack3" };
+    [SerializeField] private string[] attackStates = { "Base Layer.yuan_shadow attack1", "Base Layer.yuan_shadow attack2", "Base Layer.yuan_shadow attack3", "Base Layer.yuan_shadow hardhit" };
 
     private Transform owner;
     private Animator animator;
@@ -95,7 +96,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
 
     private IEnumerator PlayAttackCombo()
     {
-        if (attackStates == null || attackStates.Length < 3)
+        if (attackStates == null || attackStates.Length < 4)
         {
             attackRoutine = null;
             yield break;
@@ -105,7 +106,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         SetAttacking(true);
         Play(attackStates[0]);
         Transform comboTarget = FindTarget();
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 4; i++)
         {
             if (string.IsNullOrEmpty(attackStates[i])) break;
             int stateHash = Animator.StringToHash(attackStates[i]);
@@ -132,9 +133,9 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
 
             if (IsAlive && target != null && FlatDistanceFromAttackPoint(target.position) <=
                 Mathf.Pow(attackRange + GetTargetRadius(target), 2f))
-                ApplyDamage(target);
+                ApplyDamage(target, i == 3 ? heavyAttackDamage : attackDamage);
 
-            if (i < 2)
+            if (i < 3)
             {
                 // Do not leave this strike until its animation has completed once.
                 if (animator != null)
@@ -180,7 +181,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
 
         if (IsAlive) { SetAttacking(false); SetMoving(false); }
         attackRoutine = null;
-        // Start the cooldown after the complete three-strike sequence has returned
+        // Start the cooldown after the complete four-hit sequence has returned
         // to idle, so a long combo cannot immediately restart attack3.
         nextAttack = Time.time + Mathf.Max(0f, attackInterval);
     }
@@ -235,13 +236,13 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         if (boss != null) return 1f;
         return 0f;
     }
-    private void ApplyDamage(Transform target)
+    private void ApplyDamage(Transform target, int damage)
     {
         CurrentTarget = target;
-        var h = target.GetComponentInParent<EnemyStateHealth>(); if (h != null) { h.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position, false); return; }
-        var m = target.GetComponentInParent<Monster32StateHealth>(); if (m != null) { m.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position, false); return; }
-        var small = target.GetComponentInParent<SmallMonsterCombat>(); if (small != null) { small.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position, false); return; }
-        var boss = target.GetComponentInParent<Moster22BossController>(); if (boss != null) boss.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position);
+        var h = target.GetComponentInParent<EnemyStateHealth>(); if (h != null) { h.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position, false); return; }
+        var m = target.GetComponentInParent<Monster32StateHealth>(); if (m != null) { m.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position, false); return; }
+        var small = target.GetComponentInParent<SmallMonsterCombat>(); if (small != null) { small.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position, false); return; }
+        var boss = target.GetComponentInParent<Moster22BossController>(); if (boss != null) boss.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position);
     }
     private void SyncFacing()
     {

@@ -643,7 +643,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: yuan m awake_0
+    path: yuan m appear_0
     classID: 1
     script: {fileID: 0}
     flags: 16
@@ -837,7 +837,7 @@ AnimationClip:
     - time: 0.73333335
       value: {fileID: -1059417207, guid: 3e5a467e24e272142ab34bd1bc7e2baa, type: 3}
     attribute: m_Sprite
-    path: yuan m awake_0
+    path: yuan m appear_0
     classID: 212
     script: {fileID: 0}
     flags: 2
@@ -1763,7 +1763,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: yuan m awake_0
+    path: yuan m appear_0
     classID: 1
     script: {fileID: 0}
     flags: 16

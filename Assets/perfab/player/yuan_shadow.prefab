@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1958278792166340598
 Transform:
   m_ObjectHideFlags: 0
@@ -103,7 +103,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1343377518715275508
 Transform:
   m_ObjectHideFlags: 0
@@ -185,12 +185,12 @@ GameObject:
   - component: {fileID: 9210620917614989688}
   - component: {fileID: 8867739959994251164}
   m_Layer: 0
-  m_Name: yuan m awake_0
+  m_Name: yuan m appear_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &9210620917614989688
 Transform:
   m_ObjectHideFlags: 0
@@ -277,7 +277,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5701845293162810106
 Transform:
   m_ObjectHideFlags: 0
@@ -364,7 +364,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &274370461898322047
 Transform:
   m_ObjectHideFlags: 0
@@ -451,7 +451,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1342940640512108895
 Transform:
   m_ObjectHideFlags: 0
@@ -538,7 +538,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5960440825745697871
 Transform:
   m_ObjectHideFlags: 0
@@ -625,7 +625,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3883621701531828920
 Transform:
   m_ObjectHideFlags: 0
@@ -854,6 +854,7 @@ MonoBehaviour:
   attackInterval: 1.1
   attackRange: 1.25
   attackDamage: 10
+  heavyAttackDamage: 20
   maxHealth: 60
   awakeState: Base Layer.yuan_shadow awake
   idleState: 'Base Layer.yuan_shadow idle '
@@ -862,6 +863,7 @@ MonoBehaviour:
   - Base Layer.yuan_shadow attack1
   - Base Layer.yuan_shadow attack2
   - Base Layer.yuan_shadow attack3
+  - Base Layer.yuan_shadow hardhit
 --- !u!114 &6721711174510727812
 MonoBehaviour:
   m_ObjectHideFlags: 0
