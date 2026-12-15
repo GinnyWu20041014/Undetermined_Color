@@ -9235,9 +9235,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3852190198299568765, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4023631701700246017, guid: d2caef421aef8304f817e8e94737283a, type: 3}
       propertyPath: m_Name
       value: yuan_shadow
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420777913682583268, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523676521315694805, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
