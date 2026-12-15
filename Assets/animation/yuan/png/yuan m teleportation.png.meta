@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4a8e0c7f3a7941f408e2c27179f4390c
+guid: 55dd6a627f600f44fa1bf5a19d8ac465
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -114,19 +114,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 2033
-        width: 950
-        height: 1016
+        y: 1614
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf854842857a1d442b2235d0ed90c59b
-      internalID: 1557885536
+      spriteID: b06c4513c4793514395af95396cd9b07
+      internalID: 955926925
       vertices: []
       indices: 
       edges: []
@@ -135,20 +135,20 @@ TextureImporter:
       name: yuan m teleportation_1
       rect:
         serializedVersion: 2
-        x: 950
-        y: 2033
-        width: 950
-        height: 1016
+        x: 715
+        y: 1614
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c0f4f501b7ec234085fb2a227e4a733
-      internalID: -781579413
+      spriteID: 58d9dde789b05b6498f05176712c70db
+      internalID: 2058328971
       vertices: []
       indices: 
       edges: []
@@ -157,20 +157,20 @@ TextureImporter:
       name: yuan m teleportation_2
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 2033
-        width: 950
-        height: 1016
+        x: 1430
+        y: 1614
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d189a7f5d1601eb429f8550b60980f42
-      internalID: 1092142152
+      spriteID: 37865a84ff546c54ebafba7182a8a838
+      internalID: 1802942102
       vertices: []
       indices: 
       edges: []
@@ -179,20 +179,20 @@ TextureImporter:
       name: yuan m teleportation_3
       rect:
         serializedVersion: 2
-        x: 2850
-        y: 2033
-        width: 950
-        height: 1016
+        x: 2145
+        y: 1614
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2542518b3c1025e44bbff3e19712ecd4
-      internalID: 30180756
+      spriteID: 0031e32356cb0e644834e3d8511b0ff3
+      internalID: -1749356428
       vertices: []
       indices: 
       edges: []
@@ -201,20 +201,20 @@ TextureImporter:
       name: yuan m teleportation_4
       rect:
         serializedVersion: 2
-        x: 3800
-        y: 2033
-        width: 950
-        height: 1016
+        x: 2860
+        y: 1614
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe9873af68fad2a4c9ef33a2dbd77cc3
-      internalID: 1101522660
+      spriteID: c7fb76b6167018a468b7c2629608d2f3
+      internalID: -1433164566
       vertices: []
       indices: 
       edges: []
@@ -223,20 +223,20 @@ TextureImporter:
       name: yuan m teleportation_5
       rect:
         serializedVersion: 2
-        x: 4750
-        y: 2033
-        width: 950
-        height: 1016
+        x: 3575
+        y: 1614
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f9a5cbfb4f9eca47a2686a933b0b82b
-      internalID: 68153550
+      spriteID: fdf9aca6cd19c22438775bac5b65442b
+      internalID: 38392437
       vertices: []
       indices: 
       edges: []
@@ -245,20 +245,20 @@ TextureImporter:
       name: yuan m teleportation_6
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1017
-        width: 950
-        height: 1016
+        x: 4290
+        y: 1614
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 177721e542448d84db29233724d9a535
-      internalID: -1471816358
+      spriteID: f49e34431c9172742af59276bcc13c86
+      internalID: -1630387373
       vertices: []
       indices: 
       edges: []
@@ -267,20 +267,20 @@ TextureImporter:
       name: yuan m teleportation_7
       rect:
         serializedVersion: 2
-        x: 950
-        y: 1017
-        width: 950
-        height: 1016
+        x: 0
+        y: 808
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8437875f3d74bc44ebec7465b573d13c
-      internalID: 837613014
+      spriteID: ffb08b9502b4f28429a8873756e24d38
+      internalID: -194459132
       vertices: []
       indices: 
       edges: []
@@ -289,20 +289,20 @@ TextureImporter:
       name: yuan m teleportation_8
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 1017
-        width: 950
-        height: 1016
+        x: 715
+        y: 808
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8b33b92d2b48074d93c6927fe446953
-      internalID: -1089932166
+      spriteID: d411b4b6813efbb4189b13ec76cd025f
+      internalID: 547608299
       vertices: []
       indices: 
       edges: []
@@ -311,20 +311,20 @@ TextureImporter:
       name: yuan m teleportation_9
       rect:
         serializedVersion: 2
-        x: 2850
-        y: 1017
-        width: 950
-        height: 1016
+        x: 1430
+        y: 808
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92f66dcc737ffd640851dcc033b66068
-      internalID: -737309119
+      spriteID: f481059be908a4d49acadb491f41c2d3
+      internalID: -1532110111
       vertices: []
       indices: 
       edges: []
@@ -333,20 +333,20 @@ TextureImporter:
       name: yuan m teleportation_10
       rect:
         serializedVersion: 2
-        x: 3800
-        y: 1017
-        width: 950
-        height: 1016
+        x: 2145
+        y: 808
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81d1c05e484a56746a344fe32442d56c
-      internalID: -1682162848
+      spriteID: e85d9ecd9cfada34ea53da77bd8d6ef4
+      internalID: 1006239330
       vertices: []
       indices: 
       edges: []
@@ -355,20 +355,20 @@ TextureImporter:
       name: yuan m teleportation_11
       rect:
         serializedVersion: 2
-        x: 4750
-        y: 1017
-        width: 950
-        height: 1016
+        x: 2860
+        y: 808
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db2bbd8c2a2f7c6439851575647c861e
-      internalID: 928351802
+      spriteID: cc1ec194d13110e4b908e3bdd4eff3a3
+      internalID: -1614242541
       vertices: []
       indices: 
       edges: []
@@ -377,20 +377,20 @@ TextureImporter:
       name: yuan m teleportation_12
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1
-        width: 950
-        height: 1016
+        x: 3575
+        y: 808
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 014857ca0b84f7b40b11109bfdb3bbde
-      internalID: 1103346383
+      spriteID: fac876cba7c64204394e0902e0e0a12d
+      internalID: 1202022480
       vertices: []
       indices: 
       edges: []
@@ -399,20 +399,20 @@ TextureImporter:
       name: yuan m teleportation_13
       rect:
         serializedVersion: 2
-        x: 950
-        y: 1
-        width: 950
-        height: 1016
+        x: 4290
+        y: 808
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce384f132a17bec49aa6bb919471a2b8
-      internalID: 186561386
+      spriteID: cab7a696670c2b44abb2528e2b6eb42b
+      internalID: 35366698
       vertices: []
       indices: 
       edges: []
@@ -421,20 +421,20 @@ TextureImporter:
       name: yuan m teleportation_14
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 1
-        width: 950
-        height: 1016
+        x: 0
+        y: 2
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 172af25ff0c544549aa3c060d996154b
-      internalID: 1301234650
+      spriteID: 63d393ddb31f22f4daae39086c3fca67
+      internalID: -317668038
       vertices: []
       indices: 
       edges: []
@@ -443,20 +443,20 @@ TextureImporter:
       name: yuan m teleportation_15
       rect:
         serializedVersion: 2
-        x: 2850
-        y: 1
-        width: 950
-        height: 1016
+        x: 715
+        y: 2
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 548f8962c92e35a4f9ff752179bd0f35
-      internalID: -469128135
+      spriteID: a68d3cbbf71398f41ae041cc891233e2
+      internalID: -1629657376
       vertices: []
       indices: 
       edges: []
@@ -465,20 +465,20 @@ TextureImporter:
       name: yuan m teleportation_16
       rect:
         serializedVersion: 2
-        x: 3800
-        y: 1
-        width: 950
-        height: 1016
+        x: 1430
+        y: 2
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 745f8b783bde3dd4fb1a0caaf575ca07
-      internalID: 2094264084
+      spriteID: e63acbab165ac4b429afdc1acad889f9
+      internalID: 1408589801
       vertices: []
       indices: 
       edges: []
@@ -487,20 +487,86 @@ TextureImporter:
       name: yuan m teleportation_17
       rect:
         serializedVersion: 2
-        x: 4750
-        y: 1
-        width: 950
-        height: 1016
+        x: 2145
+        y: 2
+        width: 715
+        height: 806
       alignment: 9
-      pivot: {x: 0.45, y: 0.1}
+      pivot: {x: 0.44, y: 0.03}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81abb28e27592e444a132236fd5a6f01
-      internalID: -1311960335
+      spriteID: 5fac9967be91cc1488be6a274603fab0
+      internalID: 313347446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m teleportation_18
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 2
+        width: 715
+        height: 806
+      alignment: 9
+      pivot: {x: 0.44, y: 0.03}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcd0a3ad0daf91243a74dc01234eda1c
+      internalID: -161907006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m teleportation_19
+      rect:
+        serializedVersion: 2
+        x: 3575
+        y: 2
+        width: 715
+        height: 806
+      alignment: 9
+      pivot: {x: 0.44, y: 0.03}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 812073685f12a4f4fb5c6adf8b74e11b
+      internalID: -1785424666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m teleportation_20
+      rect:
+        serializedVersion: 2
+        x: 4290
+        y: 2
+        width: 715
+        height: 806
+      alignment: 9
+      pivot: {x: 0.44, y: 0.03}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a285a6971f906854e95b69b8db0bff00
+      internalID: 704450728
       vertices: []
       indices: 
       edges: []
@@ -509,7 +575,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 6ff2ae58170a2d24483a28c2a83c0773
+    spriteID: 87640b58af6053d4ea954de96cfb0284
     internalID: 0
     vertices: []
     indices: 
@@ -519,24 +585,27 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      yuan m teleportation_0: 1557885536
-      yuan m teleportation_1: -781579413
-      yuan m teleportation_10: -1682162848
-      yuan m teleportation_11: 928351802
-      yuan m teleportation_12: 1103346383
-      yuan m teleportation_13: 186561386
-      yuan m teleportation_14: 1301234650
-      yuan m teleportation_15: -469128135
-      yuan m teleportation_16: 2094264084
-      yuan m teleportation_17: -1311960335
-      yuan m teleportation_2: 1092142152
-      yuan m teleportation_3: 30180756
-      yuan m teleportation_4: 1101522660
-      yuan m teleportation_5: 68153550
-      yuan m teleportation_6: -1471816358
-      yuan m teleportation_7: 837613014
-      yuan m teleportation_8: -1089932166
-      yuan m teleportation_9: -737309119
+      yuan m teleportation_0: 955926925
+      yuan m teleportation_1: 2058328971
+      yuan m teleportation_10: 1006239330
+      yuan m teleportation_11: -1614242541
+      yuan m teleportation_12: 1202022480
+      yuan m teleportation_13: 35366698
+      yuan m teleportation_14: -317668038
+      yuan m teleportation_15: -1629657376
+      yuan m teleportation_16: 1408589801
+      yuan m teleportation_17: 313347446
+      yuan m teleportation_18: -161907006
+      yuan m teleportation_19: -1785424666
+      yuan m teleportation_2: 1802942102
+      yuan m teleportation_20: 704450728
+      yuan m teleportation_3: -1749356428
+      yuan m teleportation_4: -1433164566
+      yuan m teleportation_5: 38392437
+      yuan m teleportation_6: -1630387373
+      yuan m teleportation_7: -194459132
+      yuan m teleportation_8: 547608299
+      yuan m teleportation_9: -1532110111
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

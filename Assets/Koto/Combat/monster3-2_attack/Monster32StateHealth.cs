@@ -318,7 +318,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
         CombatInterrupted?.Invoke();
     }
 
-    public bool TryReceivePlayerAttack(int damage, Vector3 attackPosition, float playerAttackRadius, Vector3? attackerPosition = null)
+    public bool TryReceivePlayerAttack(int damage, Vector3 attackPosition, float playerAttackRadius, Vector3? attackerPosition = null, bool applyKnockback = true)
     {
         Initialize();
         if (!isActiveAndEnabled || damage <= 0 || IsFriendly || entityDefeated) return false;
@@ -333,7 +333,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
         {
             AttackFeedbackController.NotifyPlayerHit(entity, gameObject, Mathf.Min(damage, entityHealth));
             TakeDamage(damage);
-            if (!entityDefeated)
+            if (!entityDefeated && applyKnockback)
             {
                 animations?.PlayEntityHitAnimation();
                 ApplyKnockback(attackerPosition ?? attackPosition);

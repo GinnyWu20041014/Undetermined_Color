@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 9e9b084ecdd61454a9dd5c4ec5d218e3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yuan m hardattack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4572
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2eb02995e65c7443a5df6e185dd7bd7
+      internalID: 316408779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_1
+      rect:
+        serializedVersion: 2
+        x: 2183
+        y: 4572
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0271f273fb763ff46992bbd768d98193
+      internalID: 1217036743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_2
+      rect:
+        serializedVersion: 2
+        x: 4366
+        y: 4572
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a362eaa52dcd048bd58a7a0dd7141d
+      internalID: 949353395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_3
+      rect:
+        serializedVersion: 2
+        x: 6549
+        y: 4572
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 344c3f411ede087498e9d824f66f7aec
+      internalID: 1011765236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_4
+      rect:
+        serializedVersion: 2
+        x: 8732
+        y: 4572
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5821c02c792251c4aa3e8ec0c07b179e
+      internalID: -1680462104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_5
+      rect:
+        serializedVersion: 2
+        x: 10915
+        y: 4572
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bce1653b3f54b340b8163cbeb368229
+      internalID: 77670690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_6
+      rect:
+        serializedVersion: 2
+        x: 13098
+        y: 4572
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a6404aed866d74598be7727af45d78
+      internalID: -2122438137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3049
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05fd82508f02de642ae9b29704dbc1e7
+      internalID: 1612846370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_8
+      rect:
+        serializedVersion: 2
+        x: 2183
+        y: 3049
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 406ee3bcb55a25f4c9ecf6c4a8e680c0
+      internalID: 2072620473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_9
+      rect:
+        serializedVersion: 2
+        x: 4366
+        y: 3049
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97614aef2c7e9e149a42b9cfecbfe304
+      internalID: 295432996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_10
+      rect:
+        serializedVersion: 2
+        x: 6549
+        y: 3049
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f24c88738a9d26f429d8040a3400eaa4
+      internalID: -1428582662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_11
+      rect:
+        serializedVersion: 2
+        x: 8732
+        y: 3049
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7546d53868a845a4694f75b2ef0da6f4
+      internalID: -1422176403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_12
+      rect:
+        serializedVersion: 2
+        x: 10915
+        y: 3049
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ce739f6cc6b22642a444bd4b0efc0a2
+      internalID: 1113562832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_13
+      rect:
+        serializedVersion: 2
+        x: 13098
+        y: 3049
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92763066d9d311146830f14703e40063
+      internalID: -654341338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1526
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18edd86aeb94f9942b429bd773f1a208
+      internalID: 949363286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_15
+      rect:
+        serializedVersion: 2
+        x: 2183
+        y: 1526
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edfee41514a5ce747ac13ff2f2a8e0af
+      internalID: -1833933469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_16
+      rect:
+        serializedVersion: 2
+        x: 4366
+        y: 1526
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5874a36045ae2f4fa1a4625dc76683e
+      internalID: -1859993696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_17
+      rect:
+        serializedVersion: 2
+        x: 6549
+        y: 1526
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73ecfae3dc70f214fa7e5fe05e73a75d
+      internalID: -1278622328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_18
+      rect:
+        serializedVersion: 2
+        x: 8732
+        y: 1526
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1a627f4cd49f684889d79d790b0910f
+      internalID: -2033492645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_19
+      rect:
+        serializedVersion: 2
+        x: 10915
+        y: 1526
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36db9460271e8964f97f25fe5a151449
+      internalID: -1901495757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_20
+      rect:
+        serializedVersion: 2
+        x: 13098
+        y: 1526
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8f42346ac4ff9149a73a1b3a7d2bc3f
+      internalID: 1587621874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 825a672b950628e479aac4a42c8b55d9
+      internalID: -1696687808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_22
+      rect:
+        serializedVersion: 2
+        x: 2183
+        y: 3
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1bf046727c63564dbd7e04503727ced
+      internalID: 174761376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_23
+      rect:
+        serializedVersion: 2
+        x: 4366
+        y: 3
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24e57db0528b2534c86717546f7b01e0
+      internalID: -1960289019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_24
+      rect:
+        serializedVersion: 2
+        x: 6549
+        y: 3
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a9a8e1c1d62e84f8381fe18e7605d9
+      internalID: -645436402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuan m hardattack_25
+      rect:
+        serializedVersion: 2
+        x: 8732
+        y: 3
+        width: 2183
+        height: 1523
+      alignment: 9
+      pivot: {x: 0.64, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6c13b31c5f3c9c449cb8c5110611500
+      internalID: 583433125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 574447513a8054c468bd2a18c2e47fb2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yuan m hardattack_0: 316408779
+      yuan m hardattack_1: 1217036743
+      yuan m hardattack_10: -1428582662
+      yuan m hardattack_11: -1422176403
+      yuan m hardattack_12: 1113562832
+      yuan m hardattack_13: -654341338
+      yuan m hardattack_14: 949363286
+      yuan m hardattack_15: -1833933469
+      yuan m hardattack_16: -1859993696
+      yuan m hardattack_17: -1278622328
+      yuan m hardattack_18: -2033492645
+      yuan m hardattack_19: -1901495757
+      yuan m hardattack_2: 949353395
+      yuan m hardattack_20: 1587621874
+      yuan m hardattack_21: -1696687808
+      yuan m hardattack_22: 174761376
+      yuan m hardattack_23: -1960289019
+      yuan m hardattack_24: -645436402
+      yuan m hardattack_25: 583433125
+      yuan m hardattack_3: 1011765236
+      yuan m hardattack_4: -1680462104
+      yuan m hardattack_5: 77670690
+      yuan m hardattack_6: -2122438137
+      yuan m hardattack_7: 1612846370
+      yuan m hardattack_8: 2072620473
+      yuan m hardattack_9: 295432996
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

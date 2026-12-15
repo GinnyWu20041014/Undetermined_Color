@@ -88,7 +88,6 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
             SetMoving(false);
             if (Time.time >= nextAttack)
             {
-                nextAttack = Time.time + attackInterval;
                 attackRoutine = StartCoroutine(PlayAttackCombo());
             }
         }
@@ -105,7 +104,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         SetMoving(false);
         SetAttacking(true);
         Play(attackStates[0]);
-        yield return null;
+        Transform comboTarget = FindTarget();
         for (int i = 0; i < 3; i++)
         {
             if (string.IsNullOrEmpty(attackStates[i])) break;
@@ -114,7 +113,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
             while (animator != null && animator.GetCurrentAnimatorStateInfo(0).fullPathHash != stateHash && Time.time < stateDeadline)
                 yield return null;
 
-            Transform target = FindTarget();
+            Transform target = comboTarget;
             float duration = 0.6f;
             if (animator != null)
             {
@@ -154,7 +153,6 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
                 // before the requested next combo state, so select that state
                 // directly for each follow-up strike.
                 Play(attackStates[i + 1]);
-                yield return null;
             }
             else if (IsAlive && animator != null && hasAttackingParameter)
             {
@@ -168,6 +166,8 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
                 while (Time.time < idleDeadline &&
                        (animator.GetCurrentAnimatorStateInfo(0).fullPathHash != idleHash || animator.IsInTransition(0)))
                     yield return null;
+                if (animator.GetCurrentAnimatorStateInfo(0).fullPathHash != idleHash)
+                    Play(idleState);
             }
             else if (IsAlive)
             {
@@ -180,6 +180,9 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
 
         if (IsAlive) { SetAttacking(false); SetMoving(false); }
         attackRoutine = null;
+        // Start the cooldown after the complete three-strike sequence has returned
+        // to idle, so a long combo cannot immediately restart attack3.
+        nextAttack = Time.time + Mathf.Max(0f, attackInterval);
     }
 
     private Transform FindTarget()
@@ -235,9 +238,9 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
     private void ApplyDamage(Transform target)
     {
         CurrentTarget = target;
-        var h = target.GetComponentInParent<EnemyStateHealth>(); if (h != null) { h.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position); return; }
-        var m = target.GetComponentInParent<Monster32StateHealth>(); if (m != null) { m.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position); return; }
-        var small = target.GetComponentInParent<SmallMonsterCombat>(); if (small != null) { small.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position); return; }
+        var h = target.GetComponentInParent<EnemyStateHealth>(); if (h != null) { h.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position, false); return; }
+        var m = target.GetComponentInParent<Monster32StateHealth>(); if (m != null) { m.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position, false); return; }
+        var small = target.GetComponentInParent<SmallMonsterCombat>(); if (small != null) { small.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position, false); return; }
         var boss = target.GetComponentInParent<Moster22BossController>(); if (boss != null) boss.TryReceivePlayerAttack(attackDamage, AttackPoint.position, attackRange, transform.position);
     }
     private void SyncFacing()
