@@ -445,6 +445,76 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1001 &335419593158259984
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2201394338906878152}
+    m_Modifications:
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3587662557874567933, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4023631701700246017, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_Name
+      value: yuan_shadow
+      objectReference: {fileID: 0}
+    - target: {fileID: 8481061423575255801, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+--- !u!4 &2574212039228249970 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2818926134154797666, guid: d2caef421aef8304f817e8e94737283a, type: 3}
+  m_PrefabInstance: {fileID: 335419593158259984}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2522361559834741031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -542,6 +612,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4435436526537898479, guid: 1ec3135e16473b1419053db0e73ae5b4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5388868690278400999}
+    - targetCorrespondingSourceObject: {fileID: 4435436526537898479, guid: 1ec3135e16473b1419053db0e73ae5b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2574212039228249970}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3262242003946971532, guid: 1ec3135e16473b1419053db0e73ae5b4, type: 3}
       insertIndex: -1
@@ -590,8 +663,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attackKey: 102
   scanningSystem: {fileID: 6198581650122665723}
+  shadowSummon: {fileID: 0}
   attackDirection: {fileID: 7734373511981393417}
-  attackDamage: 20
+  attackDamage1: 20
+  attackDamage2: 25
+  attackDamage3: 30
   attackRange: 1.62
   attackCooldown: 0.5
 --- !u!114 &8748442952425191656
