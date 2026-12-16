@@ -35,6 +35,11 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     [InspectorName("連段輸入時間（秒）")]
     [SerializeField, Min(0f)] private float attackComboInputWindow = 5f;
     private PlayerAttack subscribedAttack;
+    private PlayerHealth subscribedHealth;
+    [Header("受擊動畫")]
+    [InspectorName("受擊動畫狀態名稱")]
+    [SerializeField] private string hitStateName = "Base Layer.hit yuan";
+    private bool isPlayingHit;
     private bool isPlayingAttack;
     private int queuedAttackCount;
     private int attackStartedFrame;
@@ -44,7 +49,36 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     private int lastAttackPlaybackFrame = -1;
     public int LastRequestedAttackIndex { get; private set; }
 
-    private void OnEnable() => BindAttack();
+    private void OnEnable()
+    {
+        BindAttack();
+        BindHealth();
+    }
+
+    private void BindHealth()
+    {
+        ResolveReferences();
+        if (subscribedHealth != null) subscribedHealth.DamageReceived -= PlayHitAnimation;
+        subscribedHealth = playerHealth;
+        if (subscribedHealth != null) subscribedHealth.DamageReceived += PlayHitAnimation;
+    }
+
+    private void PlayHitAnimation(int damage)
+    {
+        if (damage <= 0 || yuanAnimator == null || !yuanAnimator.isActiveAndEnabled ||
+            (playerHealth != null && playerHealth.IsDead)) return;
+        int hash = Animator.StringToHash(hitStateName);
+        if (!yuanAnimator.HasState(0, hash))
+        {
+            Debug.LogWarning($"【Yuan 動畫】找不到受擊狀態「{hitStateName}」。", this);
+            return;
+        }
+        isPlayingAttack = false;
+        queuedAttackCount = 0;
+        hasMovementState = false;
+        isPlayingHit = true;
+        yuanAnimator.Play(hash, 0, 0f);
+    }
 
     private void BindAttack()
     {
@@ -58,7 +92,10 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     {
         if (subscribedAttack != null) subscribedAttack.AttackAnimationRequested -= PlayAttackAnimation;
         subscribedAttack = null;
+        if (subscribedHealth != null) subscribedHealth.DamageReceived -= PlayHitAnimation;
+        subscribedHealth = null;
         isPlayingAttack = false;
+        isPlayingHit = false;
         queuedAttackCount = 0;
         hasMovementState = false;
     }
@@ -186,6 +223,15 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
             }
         }
 
+        if (!isDead && isPlayingHit)
+        {
+            AnimatorStateInfo hitState = yuanAnimator.GetCurrentAnimatorStateInfo(0);
+            if (hitState.fullPathHash == Animator.StringToHash(hitStateName) && hitState.normalizedTime < 1f)
+                return;
+            isPlayingHit = false;
+            hasMovementState = false;
+        }
+
         if (!isDead)
         {
             if (isPlayingAttack)
@@ -288,6 +334,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
 
     private void PlayDeathAnimation()
     {
+        isPlayingHit = false;
         isPlayingAttack = false;
         queuedAttackCount = 0;
         nextAttackIndex = 0;

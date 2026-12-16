@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 using TMPro;
 
-/// <summary>掛在場景空物件上；玩家確實命中 Enemy 時閃白命中部位並震動相機。</summary>
+    /// <summary>掛在場景空物件上；命中或受傷時提供閃白、傷害數字與相機震動。</summary>
 [DisallowMultipleComponent]
 [AddComponentMenu("Koto/攻擊回饋控制器")]
 public sealed class AttackFeedbackController : MonoBehaviour
@@ -69,11 +69,14 @@ public sealed class AttackFeedbackController : MonoBehaviour
             instance.PlayFeedback(hitObject, owner, damage);
     }
 
-    /// <summary>玩家實際扣血後呼叫；包含荊棘每次持續傷害，不附加閃白與震動。</summary>
+    /// <summary>玩家實際扣血後呼叫；提供與敵人受擊相同的閃白與相機震動。</summary>
     public static void NotifyPlayerDamaged(GameObject player, int damage)
     {
         if (instance != null && instance.isActiveAndEnabled && player != null)
+        {
             instance.SpawnNumber(player.transform.position, damage, instance.playerDamageColor);
+            instance.ApplyHitVisual(player);
+        }
     }
 
     private void OnEnable()
@@ -106,6 +109,12 @@ public sealed class AttackFeedbackController : MonoBehaviour
     {
         if (hitObject == null || (!HasEnemyTag(hitObject) && !HasEnemyTag(owner))) return;
         SpawnNumber(hitObject.transform.position, damage, enemyDamageColor);
+        ApplyHitVisual(hitObject);
+    }
+
+    private void ApplyHitVisual(GameObject hitObject)
+    {
+        if (hitObject == null) return;
         float now = Time.unscaledTime;
         if (whiteMaterial != null && flashDuration > 0f)
         {

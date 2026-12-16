@@ -5,12 +5,15 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System;
 
 /// <summary>
 /// 玩家生命與圓形受擊範圍控制器。
 /// </summary>
 public class PlayerHealth : MonoBehaviour
 {
+    /// <summary>每次成功扣除生命時通知玩家動畫控制器。</summary>
+    public event Action<int> DamageReceived;
     [Header("玩家生命")]
     [InspectorName("最大血量")]
     [Tooltip("玩家復活時會回復至此血量。")]
@@ -199,6 +202,7 @@ public class PlayerHealth : MonoBehaviour
         int actualDamage = Mathf.Min(currentHealth, damage);
         currentHealth = Mathf.Max(0, currentHealth - damage);
         ResetHealthRegeneration();
+        DamageReceived?.Invoke(actualDamage);
         AttackFeedbackController.NotifyPlayerDamaged(gameObject, actualDamage);
         if (currentHealth > 0 && playerMovement != null)
             playerMovement.ApplyKnockback(attackerPosition ?? enemyPosition);
@@ -218,6 +222,7 @@ public class PlayerHealth : MonoBehaviour
         int actualDamage = Mathf.Min(currentHealth, damage);
         currentHealth = Mathf.Max(0, currentHealth - damage);
         ResetHealthRegeneration();
+        DamageReceived?.Invoke(actualDamage);
         AttackFeedbackController.NotifyPlayerDamaged(gameObject, actualDamage);
         if (currentHealth == 0) StartCoroutine(DeathAndRespawn());
     }
