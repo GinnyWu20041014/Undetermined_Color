@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4fc74ee217f679d46b251419f52948f7
+guid: fbde32fb074340d47a066817d72af8cb
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -114,19 +114,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 769
-        width: 1000
-        height: 769
+        y: 731
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ecac116100a48e42a06108d56fe8aed
-      internalID: 1130354815
+      spriteID: 34eeb7f16d3e73b48bc5733fd7238429
+      internalID: 1141352060
       vertices: []
       indices: 
       edges: []
@@ -135,20 +135,20 @@ TextureImporter:
       name: boss1 die_1
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 769
-        width: 1000
-        height: 769
+        x: 974
+        y: 731
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9fb77fba02bc37a478e9790ff72803fd
-      internalID: -1493232143
+      spriteID: 50416d574c792704a9ad211359761820
+      internalID: 1647265162
       vertices: []
       indices: 
       edges: []
@@ -157,20 +157,20 @@ TextureImporter:
       name: boss1 die_2
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 769
-        width: 1000
-        height: 769
+        x: 1948
+        y: 731
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46d5adad4de2749438dbf2a0eb4605b3
-      internalID: 1794175321
+      spriteID: e236fe2f58addbc4f8366e73889e2aeb
+      internalID: -72561456
       vertices: []
       indices: 
       edges: []
@@ -179,20 +179,20 @@ TextureImporter:
       name: boss1 die_3
       rect:
         serializedVersion: 2
-        x: 3000
-        y: 769
-        width: 1000
-        height: 769
+        x: 2922
+        y: 731
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c1469b923557435429cf5717aeb4c505
-      internalID: 277368263
+      spriteID: a991881a08d920946ba571bf9396e723
+      internalID: 417848789
       vertices: []
       indices: 
       edges: []
@@ -203,18 +203,18 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1000
-        height: 769
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa279c904f4367f43849b8c35b304e5c
-      internalID: -532487412
+      spriteID: 891ad00fbe5cc964b891a32d2ee58da4
+      internalID: 918889454
       vertices: []
       indices: 
       edges: []
@@ -223,20 +223,20 @@ TextureImporter:
       name: boss1 die_5
       rect:
         serializedVersion: 2
-        x: 1000
+        x: 974
         y: 0
-        width: 1000
-        height: 769
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68be92467ebc33c42a985d084acb4619
-      internalID: -457210129
+      spriteID: a30ea53838b1f3643ad808f69bbe06c2
+      internalID: -1650597185
       vertices: []
       indices: 
       edges: []
@@ -245,20 +245,20 @@ TextureImporter:
       name: boss1 die_6
       rect:
         serializedVersion: 2
-        x: 2000
+        x: 1948
         y: 0
-        width: 1000
-        height: 769
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42791d503bdd1f14fbebe619bfb571f4
-      internalID: -774317617
+      spriteID: d0fee3fa63642474dacc2ab2f03aae22
+      internalID: -192941911
       vertices: []
       indices: 
       edges: []
@@ -267,20 +267,20 @@ TextureImporter:
       name: boss1 die_7
       rect:
         serializedVersion: 2
-        x: 3000
+        x: 2922
         y: 0
-        width: 1000
-        height: 769
+        width: 974
+        height: 731
       alignment: 9
-      pivot: {x: 0.62, y: 0.16}
+      pivot: {x: 0.64, y: 0.12}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0099d2f38aa795c469c8840894d465e5
-      internalID: -1785536305
+      spriteID: c64b800e1ddca254d8521d1597750755
+      internalID: 2000188813
       vertices: []
       indices: 
       edges: []
@@ -289,7 +289,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 6d2d3e1b3f4254343a709c02d3bf11a5
+    spriteID: f9906f15a1712df4ba8cfc6d5a1fbc02
     internalID: 0
     vertices: []
     indices: 
@@ -299,14 +299,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      boss1 die_0: 1130354815
-      boss1 die_1: -1493232143
-      boss1 die_2: 1794175321
-      boss1 die_3: 277368263
-      boss1 die_4: -532487412
-      boss1 die_5: -457210129
-      boss1 die_6: -774317617
-      boss1 die_7: -1785536305
+      boss1 die_0: 1141352060
+      boss1 die_1: 1647265162
+      boss1 die_2: -72561456
+      boss1 die_3: 417848789
+      boss1 die_4: 918889454
+      boss1 die_5: -1650597185
+      boss1 die_6: -192941911
+      boss1 die_7: 2000188813
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

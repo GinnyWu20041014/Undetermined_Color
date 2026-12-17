@@ -8353,26 +8353,6 @@ ScriptedImporter:
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: left hand
-    spriteName: left hand
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 673d1c572d1f74f4da286fde54d28f64
-    layerID: 24
-    mosaicPosition: {x: 316, y: 113}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: left h
-    spriteName: left h
-    isGroup: 0
-    parentIndex: -1
-    spriteID: eeb7459e858b25f45ad443a279d505d6
-    layerID: 22
-    mosaicPosition: {x: 111, y: 952}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
   - name: mouth
     spriteName: mouth
     isGroup: 0
@@ -8500,6 +8480,26 @@ ScriptedImporter:
     spriteID: 2649f22ad9706894b9c8403334b342a0
     layerID: 5
     mosaicPosition: {x: 167, y: 480}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: left hand
+    spriteName: left hand
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 673d1c572d1f74f4da286fde54d28f64
+    layerID: 24
+    mosaicPosition: {x: 316, y: 113}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: left h
+    spriteName: left h
+    isGroup: 0
+    parentIndex: -1
+    spriteID: eeb7459e858b25f45ad443a279d505d6
+    layerID: 22
+    mosaicPosition: {x: 111, y: 952}
     flatten: 0
     isImported: 1
     isVisible: 1

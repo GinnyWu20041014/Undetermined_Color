@@ -81,10 +81,10 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 10.005795, y: 7.6900005}
+  m_Size: {x: 9.744166, y: 7.31}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &2055969470700971252
@@ -731,8 +731,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31b880a2492c4d6bb46b5519b83fc5c0, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   bossAnimator: {fileID: 8601740501903392164}
   idleState: Base Layer.Moster2 stand
   roarState: Base Layer.Moster2 roar
@@ -744,6 +744,8 @@ MonoBehaviour:
   chargeEndFrame: 45
   frameRate: 60
   chargeDuration: 2
+  visualRoot: {fileID: 0}
+  visualFacesRightWhenScaleXPositive: 1
 --- !u!114 &6712000000000000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -754,8 +756,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c37eb8de04824a48bb03026aafd71ed8, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   maxHealth: 300
   attackDamage: 30
   dashLength: 8
