@@ -60,7 +60,7 @@ public sealed class SceneExitTrigger : MonoBehaviour
         pendingScenePath = nextScenePath;
         try
         {
-            SceneManager.LoadScene(nextScenePath, LoadSceneMode.Single);
+            SceneFadeTransition.Load(nextScenePath);
         }
         catch
         {
