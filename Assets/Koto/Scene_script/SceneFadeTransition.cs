@@ -34,10 +34,12 @@ public sealed class SceneFadeTransition : MonoBehaviour
     {
         yield return Fade(0, 1);
         yield return null;
+        SceneEntryProtection.Begin(scenePath);
         var operation = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
         if (operation != null)
             while (!operation.isDone) yield return null;
         yield return Fade(1, 0);
+        SceneEntryProtection.Complete();
         Destroy(gameObject);
     }
 

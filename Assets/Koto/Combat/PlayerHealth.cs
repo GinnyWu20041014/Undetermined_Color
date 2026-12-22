@@ -96,6 +96,15 @@ public class PlayerHealth : MonoBehaviour
     private float lastDamageTime;
     private float pendingRegeneration;
     private bool isDead;
+    [Header("進場保護")]
+    [SerializeField, Min(0f), InspectorName("淡入後保護秒數")] private float entryProtectionDuration = 1f;
+    private float entryProtectionUntil;
+    private bool EntryProtected => SceneEntryProtection.IsLoading(gameObject.scene) || Time.unscaledTime < entryProtectionUntil;
+
+    internal void GrantEntryProtection()
+    {
+        entryProtectionUntil = Time.unscaledTime + entryProtectionDuration;
+    }
     private Vector3 initialPosition;
     private Transform playerBody;
     private GameObject lowHealthScreen;
@@ -194,7 +203,7 @@ public class PlayerHealth : MonoBehaviour
     /// <summary>以 X/Z 平面圓形範圍判定玩家是否受到敵人攻擊。</summary>
     public bool TryReceiveEnemyAttack(int damage, Vector3 enemyPosition, float enemyAttackRadius, Vector3? attackerPosition = null)
     {
-        if (damage <= 0 || isDead || !IsInsideEnemyAttackRange(enemyPosition, enemyAttackRadius))
+        if (damage <= 0 || isDead || EntryProtected || !IsInsideEnemyAttackRange(enemyPosition, enemyAttackRadius))
         {
             return false;
         }
@@ -218,7 +227,7 @@ public class PlayerHealth : MonoBehaviour
     /// <summary>持續傷害不附帶擊退，仍使用既有死亡與重生流程。</summary>
     public void ReceiveDamageOverTime(int damage)
     {
-        if (damage <= 0 || isDead) return;
+        if (damage <= 0 || isDead || EntryProtected) return;
         int actualDamage = Mathf.Min(currentHealth, damage);
         currentHealth = Mathf.Max(0, currentHealth - damage);
         ResetHealthRegeneration();
@@ -239,7 +248,7 @@ public class PlayerHealth : MonoBehaviour
     /// <summary>雷射等即死機關使用，直接歸零血量並進入既有死亡流程。</summary>
     public void ForceDeath()
     {
-        if (isDead) return;
+        if (isDead || EntryProtected) return;
         currentHealth = 0;
         StartCoroutine(DeathAndRespawn());
     }

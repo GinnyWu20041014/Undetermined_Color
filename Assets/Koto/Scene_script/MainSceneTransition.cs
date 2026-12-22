@@ -135,6 +135,7 @@ public sealed class MainSceneTransition : MonoBehaviour
         progressText.gameObject.SetActive(true);
         progressFill.gameObject.SetActive(true);
         yield return null;
+        SceneEntryProtection.Begin(scenes[0]);
         for (int i = 0; i < scenes.Count; i++)
         {
             var operation = SceneManager.LoadSceneAsync(scenes[i], i == 0 ? LoadSceneMode.Single : LoadSceneMode.Additive);
@@ -156,6 +157,7 @@ public sealed class MainSceneTransition : MonoBehaviour
         progressText.gameObject.SetActive(false);
         progressFill.gameObject.SetActive(false);
         yield return Fade(1, 0);
+        SceneEntryProtection.Complete();
         Destroy(curtain.transform.root.gameObject);
     }
 
