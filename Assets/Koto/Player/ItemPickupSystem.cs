@@ -201,10 +201,9 @@ public class ItemPickupSystem : MonoBehaviour
         {
             if (!useColliderSurface)
             {
-                if (IsItemInInventory(taggedObject) || EchoPickupState.ShouldHideFromScan(taggedObject)) continue;
+                if (IsItemInInventory(taggedObject)) continue;
             }
-            StopEcho stopEcho = taggedObject.GetComponentInParent<StopEcho>();
-            if (stopEcho != null && stopEcho.IsConsumed) continue;
+            if (EchoPickupState.ShouldHideFromScan(taggedObject)) continue;
 
             Vector3 offset = taggedObject.transform.position - transform.position;
             offset.y = 0f;

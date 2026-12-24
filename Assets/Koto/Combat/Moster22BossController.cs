@@ -59,6 +59,8 @@ public sealed class Moster22BossController : MonoBehaviour
     private void Update()
     {
         if (state == BossState.Dead) return;
+        // 已開始的衝刺與收尾完整播放，待機時才檢查是否開始下一次攻擊。
+        if (state == BossState.Idle && !EnemyProximityActivation.IsNear(this)) return;
         transform.rotation = fixedRotation;
         if (player == null || player.IsDead) player = FindPlayer();
         shadowTarget = FindNearestShadow();
@@ -83,7 +85,7 @@ public sealed class Moster22BossController : MonoBehaviour
         attackDirection.y = 0f;
         if (attackDirection.sqrMagnitude < 0.0001f) attackDirection = Vector3.right;
         else attackDirection.Normalize();
-        if (animationController != null) animationController.FaceTarget(player.transform);
+        if (animationController != null) animationController.FaceTarget(target);
         currentDashDistance = dashLength;
         lockedTargetPosition = dashStart + attackDirection * currentDashDistance;
         dashTravelled = 0f;
@@ -185,14 +187,36 @@ public sealed class Moster22BossController : MonoBehaviour
         offset.y = 0f;
         float reach = playerAttackRange + playerAttackHitRadius;
         if (offset.sqrMagnitude > reach * reach) return false;
+        int actualDamage = Mathf.Min(currentHealth, damage);
         currentHealth = Mathf.Max(0, currentHealth - damage);
+        AttackFeedbackController.NotifyBossHit(gameObject, actualDamage);
         if (currentHealth == 0)
         {
             state = BossState.Dead;
             ShowGuide(false);
-            gameObject.SetActive(false);
+            StartCoroutine(DeactivateAfterHit());
         }
         return true;
+    }
+
+    private IEnumerator DeactivateAfterHit()
+    {
+        // 保留最後一擊的閃白時間。
+        yield return new WaitForSecondsRealtime(0.1f);
+        gameObject.SetActive(false);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Vector3 previous = transform.position + Vector3.right * playerAttackHitRadius;
+        for (int i = 1; i <= 48; i++)
+        {
+            float angle = i * Mathf.PI * 2f / 48f;
+            Vector3 next = transform.position + new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * playerAttackHitRadius;
+            Gizmos.DrawLine(previous, next);
+            previous = next;
+        }
     }
 
     private Transform CurrentTargetTransform => shadowTarget != null && shadowTarget.IsAlive
@@ -207,7 +231,7 @@ public sealed class Moster22BossController : MonoBehaviour
     {
         PlayerShadowCompanion nearest = null;
         float distance = float.PositiveInfinity;
-        foreach (PlayerShadowCompanion candidate in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+        foreach (PlayerShadowCompanion candidate in EnemyProximityActivation.GetShadows())
         {
             if (candidate == null || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene) continue;
             Vector3 offset = candidate.transform.position - transform.position;

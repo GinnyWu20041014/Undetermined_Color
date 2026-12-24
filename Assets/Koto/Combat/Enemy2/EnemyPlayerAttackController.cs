@@ -72,6 +72,7 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
     private Coroutine entityAttackRoutine;
 
     private Coroutine bodyAttackRoutine;
+    private bool proximityActive;
     private EnemyStateHealth state;
     private EnemyAnimationController animations;
     private EnemyAreaMovement movement;
@@ -127,6 +128,13 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
         ChaseTarget = null;
         ChasePosition = null;
         WantsToWander = false;
+        if (!EnemyProximityActivation.IsNear(this))
+        {
+            if (proximityActive) CancelAllAttacks();
+            proximityActive = false;
+            return;
+        }
+        proximityActive = true;
         if (movement != null && movement.IsKnockedBack)
         {
             CancelAllAttacks();
@@ -280,7 +288,7 @@ public sealed class EnemyPlayerAttackController : MonoBehaviour
     {
         PlayerShadowCompanion nearest = null;
         float nearestDistance = playerDetectionRange * playerDetectionRange;
-        foreach (PlayerShadowCompanion candidate in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+        foreach (PlayerShadowCompanion candidate in EnemyProximityActivation.GetShadows())
         {
             if (candidate == null || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene) continue;
             Vector3 offset = candidate.transform.position - transform.position;

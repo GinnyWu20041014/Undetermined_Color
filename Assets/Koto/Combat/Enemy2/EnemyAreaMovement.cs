@@ -46,10 +46,9 @@ public sealed class EnemyAreaMovement : MonoBehaviour
     [InspectorName("遊蕩選點距離")]
     [SerializeField, Min(0.1f)] private float wanderDistance = 4f;
 
-    private readonly List<Collider> floorColliders = new List<Collider>();
     private readonly RaycastHit[] obstacleHits = new RaycastHit[32];
     private readonly Collider[] obstacleOverlaps = new Collider[32];
-    private float nextFloorRefresh;
+    private bool proximityActive;
     private float avoidanceSide = 1f;
 
     [Header("遊蕩待機")]
@@ -106,8 +105,15 @@ public sealed class EnemyAreaMovement : MonoBehaviour
 
     private void Update()
     {
-        RefreshFloors();
         FrameDisplacement = Vector3.zero;
+        if (!EnemyProximityActivation.IsNear(this))
+        {
+            isKnockedBack = false;
+            if (proximityActive) Moved?.Invoke(FrameDisplacement);
+            proximityActive = false;
+            return;
+        }
+        proximityActive = true;
         if (smallMonster != null && !smallMonster.CanMove)
         {
             isKnockedBack = false;
@@ -159,16 +165,6 @@ public sealed class EnemyAreaMovement : MonoBehaviour
             }
         }
         Moved?.Invoke(FrameDisplacement);
-    }
-
-    private void RefreshFloors()
-    {
-        if (Time.time < nextFloorRefresh) return;
-        nextFloorRefresh = Time.time + 1f;
-        floorColliders.Clear();
-        foreach (GameObject floor in GameObject.FindGameObjectsWithTag("floor"))
-            foreach (Collider collider in floor.GetComponents<Collider>())
-                if (IsValidFloor(collider)) floorColliders.Add(collider);
     }
 
     private void MoveOnXZ(Vector3 targetPosition)
@@ -270,15 +266,7 @@ public sealed class EnemyAreaMovement : MonoBehaviour
         return true;
     }
 
-    private bool HasFloor(Vector3 position)
-    {
-        float probe = Mathf.Max(0.1f, floorProbeDistance);
-        Ray ray = new Ray(position + Vector3.up * probe, Vector3.down);
-        foreach (Collider floor in floorColliders)
-            if (IsValidFloor(floor) && floor.Raycast(ray, out RaycastHit hit, probe * 2f) && hit.normal.y > 0.3f)
-                return true;
-        return false;
-    }
+    private bool HasFloor(Vector3 position) => EnemyFloorQuery.HasFloor(position, floorProbeDistance);
 
     private bool IsObstacle(Collider collider)
     {

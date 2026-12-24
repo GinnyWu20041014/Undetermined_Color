@@ -50,6 +50,8 @@ public class ScanningSystem : MonoBehaviour
     private readonly Dictionary<Renderer, Material> interactionRenderers = new Dictionary<Renderer, Material>();
     private readonly HashSet<Renderer> outlinedRenderers = new HashSet<Renderer>();
     private readonly List<Renderer> scanOccluders = new List<Renderer>();
+    private readonly HashSet<Renderer> currentRenderers = new HashSet<Renderer>();
+    private readonly List<Renderer> removedRenderers = new List<Renderer>();
     private float nextInteractionRefresh;
 
     private void OnEnable()
@@ -145,31 +147,42 @@ public class ScanningSystem : MonoBehaviour
 
     private void RefreshInteractionRenderers()
     {
-        foreach (Material material in interactionRenderers.Values) Destroy(material);
-        interactionRenderers.Clear();
+        currentRenderers.Clear();
         outlinedRenderers.Clear();
         scanOccluders.Clear();
-        foreach (Renderer renderer in Resources.FindObjectsOfTypeAll<Renderer>())
+        var dormitory = UnityEngine.SceneManagement.SceneManager.GetSceneByName("dormitory");
+        if (dormitory.IsValid() && dormitory.isLoaded)
         {
-            if (renderer == null || !renderer.gameObject.scene.IsValid() ||
-                renderer.gameObject.scene.name != "dormitory") continue;
-            bool blocksScan = false;
-            for (Transform current = renderer.transform; current != null; current = current.parent)
+            foreach (Renderer renderer in Resources.FindObjectsOfTypeAll<Renderer>())
             {
-                if (current.name == "B_8_3" || current.CompareTag("Player"))
+                if (renderer == null || !renderer.gameObject.scene.IsValid() ||
+                    renderer.gameObject.scene.name != "dormitory") continue;
+                bool blocksScan = false;
+                for (Transform current = renderer.transform; current != null; current = current.parent)
                 {
-                    blocksScan = true;
-                    break;
+                    if (current.name == "B_8_3" || current.CompareTag("Player"))
+                    {
+                        blocksScan = true;
+                        break;
+                    }
                 }
+                if (blocksScan) scanOccluders.Add(renderer);
             }
-            if (blocksScan) scanOccluders.Add(renderer);
         }
-        if (silhouetteShader == null) return;
-        if (!string.IsNullOrWhiteSpace(interactionTag) && IsTagDefined(interactionTag))
+        if (silhouetteShader != null && !string.IsNullOrWhiteSpace(interactionTag) && IsTagDefined(interactionTag))
             foreach (GameObject target in GameObject.FindGameObjectsWithTag(interactionTag))
                 AddInteractionRenderers(target, true);
-        foreach (GameObject target in scanRevealObjects)
-            if (target != null && target.activeInHierarchy) AddInteractionRenderers(target, false);
+        if (silhouetteShader != null)
+            foreach (GameObject target in scanRevealObjects)
+                if (target != null && target.activeInHierarchy) AddInteractionRenderers(target, false);
+        removedRenderers.Clear();
+        foreach (var entry in interactionRenderers)
+            if (!currentRenderers.Contains(entry.Key)) removedRenderers.Add(entry.Key);
+        foreach (Renderer renderer in removedRenderers)
+        {
+            Destroy(interactionRenderers[renderer]);
+            interactionRenderers.Remove(renderer);
+        }
     }
 
     private void AddInteractionRenderers(GameObject target, bool outlined)
@@ -177,6 +190,7 @@ public class ScanningSystem : MonoBehaviour
         foreach (Renderer renderer in target.GetComponentsInChildren<Renderer>())
         {
             if (!(renderer is SpriteRenderer) && !(renderer is MeshRenderer) && !(renderer is SkinnedMeshRenderer)) continue;
+            currentRenderers.Add(renderer);
             if (!interactionRenderers.ContainsKey(renderer)) interactionRenderers.Add(renderer, new Material(silhouetteShader));
             if (outlined) outlinedRenderers.Add(renderer);
         }

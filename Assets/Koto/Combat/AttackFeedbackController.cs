@@ -69,6 +69,14 @@ public sealed class AttackFeedbackController : MonoBehaviour
             instance.PlayFeedback(hitObject, owner, damage);
     }
 
+    /// <summary>已確認命中的 Boss 可直接使用共用受擊回饋。</summary>
+    public static void NotifyBossHit(GameObject boss, int damage)
+    {
+        if (instance == null || !instance.isActiveAndEnabled || boss == null) return;
+        instance.SpawnNumber(boss.transform.position, damage, instance.enemyDamageColor);
+        instance.ApplyHitVisual(boss);
+    }
+
     /// <summary>玩家實際扣血後呼叫；提供與敵人受擊相同的閃白與相機震動。</summary>
     public static void NotifyPlayerDamaged(GameObject player, int damage)
     {

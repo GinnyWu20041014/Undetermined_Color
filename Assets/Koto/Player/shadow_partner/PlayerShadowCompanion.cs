@@ -112,7 +112,11 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
             int stateHash = Animator.StringToHash(attackStates[i]);
             float stateDeadline = Time.time + 2f;
             while (animator != null && animator.GetCurrentAnimatorStateInfo(0).fullPathHash != stateHash && Time.time < stateDeadline)
+            {
+                if (!IsValidTarget(comboTarget)) { EndAttack(); yield break; }
                 yield return null;
+            }
+            if (!IsValidTarget(comboTarget)) { EndAttack(); yield break; }
 
             Transform target = comboTarget;
             float duration = 0.6f;
@@ -127,11 +131,15 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
             {
                 while (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == stateHash &&
                        animator.GetCurrentAnimatorStateInfo(0).normalizedTime < hitProgress)
+                {
+                    if (!IsValidTarget(comboTarget)) { EndAttack(); yield break; }
                     yield return null;
+                }
             }
             else if (hitProgress > 0f) yield return new WaitForSeconds(duration * hitProgress);
 
-            if (IsAlive && target != null && FlatDistanceFromAttackPoint(target.position) <=
+            if (!IsValidTarget(target)) { EndAttack(); yield break; }
+            if (IsAlive && FlatDistanceFromAttackPoint(target.position) <=
                 Mathf.Pow(attackRange + GetTargetRadius(target), 2f))
                 ApplyDamage(target, i == 3 ? heavyAttackDamage : attackDamage);
 
@@ -142,7 +150,10 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
                 {
                     while (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == stateHash &&
                            animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+                    {
+                        if (!IsValidTarget(comboTarget)) { EndAttack(); yield break; }
                         yield return null;
+                    }
                 }
                 else
                 {
@@ -153,6 +164,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
                 // routes to attack1. Triggering it here replays the first strike
                 // before the requested next combo state, so select that state
                 // directly for each follow-up strike.
+                if (!IsValidTarget(comboTarget)) { EndAttack(); yield break; }
                 Play(attackStates[i + 1]);
             }
             else if (IsAlive && animator != null && hasAttackingParameter)
@@ -186,30 +198,62 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         nextAttack = Time.time + Mathf.Max(0f, attackInterval);
     }
 
+    private void EndAttack()
+    {
+        attackRoutine = null;
+        CurrentTarget = null;
+        SetAttacking(false);
+        SetMoving(false);
+        Play(idleState);
+        nextAttack = Time.time + Mathf.Max(0f, attackInterval);
+    }
+
+    private static bool IsValidTarget(Transform target)
+    {
+        if (target == null || !target.gameObject.activeInHierarchy) return false;
+        var enemy = target.GetComponentInParent<EnemyStateHealth>();
+        if (enemy != null)
+        {
+            if (!enemy.isActiveAndEnabled || enemy.IsFriendly || enemy.IsEntityDefeated) return false;
+            return (enemy.BodyCanBeHit && enemy.Body != null && target == enemy.Body.transform) ||
+                   (enemy.Entity != null && enemy.Entity.activeInHierarchy && target == enemy.Entity.transform);
+        }
+        var monster = target.GetComponentInParent<Monster32StateHealth>();
+        if (monster != null)
+        {
+            if (!monster.isActiveAndEnabled || monster.IsFriendly || monster.IsEntityDefeated) return false;
+            return (monster.BodyCanBeHit && monster.Body != null && target == monster.Body.transform) ||
+                   (monster.Entity != null && monster.Entity.activeInHierarchy && target == monster.Entity.transform);
+        }
+        var small = target.GetComponentInParent<SmallMonsterCombat>();
+        if (small != null) return small.isActiveAndEnabled && !small.IsDead;
+        var boss = target.GetComponentInParent<Moster22BossController>();
+        return boss != null && boss.isActiveAndEnabled && boss.CurrentHealth > 0;
+    }
+
     private Transform FindTarget()
     {
         // Visible enemy bodies take priority, each companion chooses a different one.
         Monster32StateHealth[] advanced = FindObjectsByType<Monster32StateHealth>(FindObjectsSortMode.None);
         Transform bestBody = null; float bodyDistance = float.PositiveInfinity;
-        foreach (var e in advanced) if (e != null && e.BodyCanBeHit && NotClaimed(e.Body.transform))
+        foreach (var e in advanced) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.BodyCanBeHit && e.Body != null && IsValidTarget(e.Body.transform) && NotClaimed(e.Body.transform))
         { float d = FlatDistance(e.Body.transform.position); if (d < bodyDistance) { bodyDistance = d; bestBody = e.Body.transform; } }
         if (bestBody != null) return CurrentTarget = bestBody;
         EnemyStateHealth[] enemies = FindObjectsByType<EnemyStateHealth>(FindObjectsSortMode.None);
         Transform best = null; float distance = float.PositiveInfinity;
-        foreach (var e in enemies) if (e != null && !e.IsFriendly && e.BodyCanBeHit && e.Body != null && NotClaimed(e.Body.transform))
+        foreach (var e in enemies) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.BodyCanBeHit && e.Body != null && IsValidTarget(e.Body.transform) && NotClaimed(e.Body.transform))
         { float d = FlatDistance(e.Body.transform.position); if (d < distance) { distance = d; best = e.Body.transform; } }
         if (best != null) return CurrentTarget = best;
-        foreach (var e in enemies) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.Entity != null && e.Entity.activeInHierarchy && NotClaimed(e.transform))
-        { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
-        foreach (var e in advanced) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && NotClaimed(e.transform))
-        { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
-        foreach (GameObject enemyObject in GameObject.FindGameObjectsWithTag("Enemy"))
-        {
-            if (enemyObject == null || enemyObject.transform.root == transform.root ||
-                enemyObject.GetComponentInParent<PlayerShadowCompanion>() != null || !NotClaimed(enemyObject.transform)) continue;
-            float d = FlatDistance(enemyObject.transform.position);
-            if (d < distance) { distance = d; best = enemyObject.transform; }
-        }
+        foreach (var e in enemies) if (e != null && e.Entity != null && IsValidTarget(e.Entity.transform) && NotClaimed(e.Entity.transform))
+        { float d = FlatDistance(e.Entity.transform.position); if (d < distance) { distance = d; best = e.Entity.transform; } }
+        foreach (var e in advanced) if (e != null && e.Entity != null && IsValidTarget(e.Entity.transform) && NotClaimed(e.Entity.transform))
+        { float d = FlatDistance(e.Entity.transform.position); if (d < distance) { distance = d; best = e.Entity.transform; } }
+        foreach (var e in FindObjectsByType<SmallMonsterCombat>(FindObjectsSortMode.None))
+            if (e != null && IsValidTarget(e.transform) && NotClaimed(e.transform))
+            { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
+        foreach (var e in FindObjectsByType<Moster22BossController>(FindObjectsSortMode.None))
+            if (e != null && IsValidTarget(e.transform) && NotClaimed(e.transform))
+            { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
         return CurrentTarget = best;
     }
 
@@ -238,6 +282,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
     }
     private void ApplyDamage(Transform target, int damage)
     {
+        if (!IsValidTarget(target)) return;
         CurrentTarget = target;
         var h = target.GetComponentInParent<EnemyStateHealth>(); if (h != null) { h.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position, false); return; }
         var m = target.GetComponentInParent<Monster32StateHealth>(); if (m != null) { m.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position, false); return; }

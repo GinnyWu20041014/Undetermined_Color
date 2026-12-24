@@ -54,6 +54,7 @@ public sealed class SmallMonsterCombat : MonoBehaviour
     private void Update()
     {
         ChasePosition = null;
+        if (!EnemyProximityActivation.IsNear(this)) return;
         if (!CanMove || movement.IsKnockedBack) return;
         Transform targetTransform = detection.TargetTransform;
         if (targetTransform == null) return;
@@ -78,7 +79,7 @@ public sealed class SmallMonsterCombat : MonoBehaviour
         animations.PlayAttack();
         float duration = animations.AttackDuration;
         yield return new WaitForSeconds(duration * hitProgress);
-        if (!dead && !movement.IsKnockedBack)
+        if (!dead && !movement.IsKnockedBack && EnemyProximityActivation.IsNear(this))
         {
             if (shadowTarget != null && shadowTarget.IsAlive)
                 shadowTarget.TryReceiveEnemyAttack(attackDamage, AttackPosition, attackRadius * Size, transform.position);

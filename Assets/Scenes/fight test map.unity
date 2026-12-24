@@ -2542,6 +2542,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 538289966141547592, guid: c5e6a4adb9dbe3e4f88b8d3245446336, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 538289966141547592, guid: c5e6a4adb9dbe3e4f88b8d3245446336, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2368365389038169704, guid: c5e6a4adb9dbe3e4f88b8d3245446336, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -3734,18 +3742,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5655821311919867714, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5655821311919867714, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5655821311919867714, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5655821311919867714, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.36
       objectReference: {fileID: 0}
@@ -3785,65 +3781,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5655821311919867714, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000001, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: visualFacesRightWhenScaleXPositive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: dashSpeed
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: arrowCount
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: arrowSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: dashLength
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: attackWidth
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: attackDamage
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: guideColor.a
-      value: 0.12941177
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: guideFadeFraction
-      value: 0.208
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: guideTransparency
-      value: 0.225
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: guideParticleCount
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6712000000000000002, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: guideParticleOpacity
-      value: 0.297
-      objectReference: {fileID: 0}
     - target: {fileID: 6824530481533034273, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
       propertyPath: m_Name
       value: Moster2-2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6824530481533034273, guid: 207670af05dfa48409469dc6e9614a31, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4423,7 +4363,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6197354999828990288, guid: 96fead3931faff141a88d169353730b0, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4667,7 +4607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9173910847523022410, guid: 2a44ee0a7d17a1344927d202ff3b59bc, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

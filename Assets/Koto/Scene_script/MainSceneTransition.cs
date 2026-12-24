@@ -135,6 +135,7 @@ public sealed class MainSceneTransition : MonoBehaviour
         progressText.gameObject.SetActive(true);
         progressFill.gameObject.SetActive(true);
         yield return null;
+        EnemyProximityEncounter.ResetForNewGame();
         SceneEntryProtection.Begin(scenes[0]);
         for (int i = 0; i < scenes.Count; i++)
         {
