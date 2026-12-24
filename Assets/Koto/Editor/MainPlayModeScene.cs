@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-/// <summary>在編輯器按 Play 時由 Main 開始。</summary>
+/// <summary>清除舊版強制 Main 的設定，讓 Play 使用目前開啟的場景。</summary>
 [InitializeOnLoad]
 public static class MainPlayModeScene
 {
@@ -14,7 +14,8 @@ public static class MainPlayModeScene
     private static void Configure()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-        var main = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/Main.unity");
-        if (main != null) EditorSceneManager.playModeStartScene = main;
+        var startScene = EditorSceneManager.playModeStartScene;
+        if (startScene != null && AssetDatabase.GetAssetPath(startScene) == "Assets/Scenes/Main.unity")
+            EditorSceneManager.playModeStartScene = null;
     }
 }
