@@ -23,6 +23,11 @@ public sealed class MainSceneTransition : MonoBehaviour
     private bool busy;
     private bool coverOnly;
 
+    private void Awake()
+    {
+        MainStartupFade.Play();
+    }
+
     private void Start()
     {
         var canvas = FindFirstObjectByType<Canvas>();
@@ -94,6 +99,7 @@ public sealed class MainSceneTransition : MonoBehaviour
 
     private void Update()
     {
+        if (MainStartupFade.IsPlaying) return;
 #if ENABLE_INPUT_SYSTEM
         var keyboard = Keyboard.current;
         bool click = (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) ||

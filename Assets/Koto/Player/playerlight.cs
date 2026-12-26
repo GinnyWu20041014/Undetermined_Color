@@ -49,12 +49,30 @@ public class playerlight : MonoBehaviour
 
         if (energySlider != null)
         {
+            energySlider.transition = UnityEngine.UI.Selectable.Transition.None;
             energySlider.interactable = false;
+            InitializeEnergyOpacity();
             energySlider.minValue = 0f;
             energySlider.maxValue = currentEnergy;
             energySlider.wholeNumbers = false;
             energySlider.SetValueWithoutNotify(currentEnergy);
         }
+    }
+
+    private void InitializeEnergyOpacity()
+    {
+        if (energySlider == null) return;
+        foreach (var graphic in energySlider.GetComponentsInChildren<Graphic>(true))
+        {
+            var color = graphic.color;
+            color.a = 1f;
+            graphic.color = color;
+            graphic.CrossFadeColor(Color.white, 0f, true, true);
+        }
+        foreach (var group in energySlider.GetComponentsInParent<CanvasGroup>(true))
+            group.alpha = 1f;
+        foreach (var group in energySlider.GetComponentsInChildren<CanvasGroup>(true))
+            group.alpha = 1f;
     }
 
     private void Update()
