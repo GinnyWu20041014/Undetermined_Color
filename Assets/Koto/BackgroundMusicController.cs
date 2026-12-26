@@ -1,78 +1,147 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-/// <summary>依場景設定背景音樂；相鄰場景使用同一曲目時沿用目前播放進度。</summary>
+/// <summary>由目前使用中的場景決定背景音樂。</summary>
 [DisallowMultipleComponent]
 [AddComponentMenu("Koto/背景音樂控制器")]
 public sealed class BackgroundMusicController : MonoBehaviour
 {
     [SerializeField, InspectorName("背景音樂")]
-    [Tooltip("此場景的背景音樂。留空時停止目前背景音樂。")]
+    [Tooltip("此場景的背景音樂。留空時淡出目前音樂。")]
     private AudioClip backgroundMusic;
 
     [SerializeField, Range(0f, 1f), InspectorName("音量")]
-    [Tooltip("背景音樂音量；0 為靜音，1 為原始音量。")]
     private float volume = 1f;
 
-    private const string PlayerObjectName = "Koto Background Music";
-    private static AudioSource musicSource;
+    [SerializeField, Min(0.01f), InspectorName("音樂淡入淡出秒數")]
+    private float fadeDuration = 1.5f;
 
-    private void Awake()
-    {
-        ApplyMusic();
-    }
+    private float lastVolume;
+    private AudioClip lastClip;
 
     private void OnEnable()
     {
-        // 支援播放模式中啟用元件，以及場景載入後才啟用的物件。
-        if (Application.isPlaying) ApplyMusic();
+        if (Application.isPlaying && gameObject.scene == SceneManager.GetActiveScene()) Apply();
     }
 
     private void Update()
     {
-        // 即時套用 Inspector 調整，也讓同一曲目跨場景時使用新場景的音量。
-        if (Application.isPlaying && musicSource != null)
-            musicSource.volume = Mathf.Clamp01(volume);
+        if (gameObject.scene != SceneManager.GetActiveScene()) return;
+        if (lastVolume != volume || lastClip != backgroundMusic) Apply();
     }
 
-    private void ApplyMusic()
+    private void Apply()
     {
-        EnsureMusicSource();
-        musicSource.volume = Mathf.Clamp01(volume);
-
-        if (backgroundMusic == null)
-        {
-            if (musicSource.isPlaying) musicSource.Stop();
-            musicSource.clip = null;
-            return;
-        }
-
-        // 以 AudioClip 物件比較，場景交界即使短暫重複呼叫也不會重播。
-        if (musicSource.clip == backgroundMusic)
-        {
-            if (!musicSource.isPlaying) musicSource.Play();
-            return;
-        }
-
-        musicSource.Stop();
-        musicSource.clip = backgroundMusic;
-        musicSource.Play();
+        lastVolume = volume;
+        lastClip = backgroundMusic;
+        MusicCrossfader.Play(backgroundMusic, volume, fadeDuration);
     }
 
-    private static void EnsureMusicSource()
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetEvents()
     {
-        if (musicSource != null) return;
+        SceneManager.sceneLoaded -= SceneLoaded;
+        SceneManager.activeSceneChanged -= ActiveSceneChanged;
+        SceneManager.sceneLoaded += SceneLoaded;
+        SceneManager.activeSceneChanged += ActiveSceneChanged;
+    }
 
-        GameObject player = GameObject.Find(PlayerObjectName);
-        if (player == null)
+    private static void SceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene == SceneManager.GetActiveScene()) SelectMusic(scene);
+    }
+
+    private static void ActiveSceneChanged(Scene previous, Scene next) => SelectMusic(next);
+
+    private static void SelectMusic(Scene scene)
+    {
+        if (!scene.IsValid() || !scene.isLoaded) return;
+        foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (BackgroundMusicController controller in root.GetComponentsInChildren<BackgroundMusicController>())
+                if (controller.isActiveAndEnabled)
+                {
+                    controller.Apply();
+                    return;
+                }
+        MusicCrossfader.Play(null, 0, 1.5f);
+    }
+}
+
+/// <summary>兩個常駐音源交替播放，保留同一曲目的播放位置。</summary>
+internal sealed class MusicCrossfader : MonoBehaviour
+{
+    private static MusicCrossfader instance;
+    private AudioSource[] sources;
+    private AudioSource target;
+    private Coroutine fade;
+    private float targetVolume;
+
+    public static void Play(AudioClip clip, float volume, float duration)
+    {
+        if (instance == null)
         {
-            player = new GameObject(PlayerObjectName);
-            DontDestroyOnLoad(player);
+            if (clip == null) return;
+            var go = new GameObject("Koto Background Music");
+            DontDestroyOnLoad(go);
+            instance = go.AddComponent<MusicCrossfader>();
+            instance.sources = new AudioSource[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var source = go.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.loop = true;
+                source.spatialBlend = 0;
+                source.volume = 0;
+                instance.sources[i] = source;
+            }
         }
+        instance.SetTrack(clip, Mathf.Clamp01(volume), Mathf.Max(0.01f, duration));
+    }
 
-        musicSource = player.GetComponent<AudioSource>();
-        if (musicSource == null) musicSource = player.AddComponent<AudioSource>();
-        musicSource.playOnAwake = false;
-        musicSource.loop = true;
-        musicSource.spatialBlend = 0f;
+    private void SetTrack(AudioClip clip, float volume, float duration)
+    {
+        if ((target != null ? target.clip : null) == clip && Mathf.Approximately(targetVolume, volume)) return;
+        if (fade != null) StopCoroutine(fade);
+        target = null;
+        if (clip != null)
+        {
+            foreach (AudioSource source in sources)
+                if (source.clip == clip && source.isPlaying) { target = source; break; }
+            if (target == null)
+            {
+                target = sources[0].volume <= sources[1].volume ? sources[0] : sources[1];
+                target.Stop();
+                target.clip = clip;
+                target.volume = 0;
+                target.Play();
+            }
+        }
+        targetVolume = volume;
+        fade = StartCoroutine(Fade(duration));
+    }
+
+    private IEnumerator Fade(float duration)
+    {
+        float first = sources[0].volume;
+        float second = sources[1].volume;
+        for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        {
+            float t = Mathf.SmoothStep(0, 1, elapsed / duration);
+            sources[0].volume = Mathf.Lerp(first, sources[0] == target ? targetVolume : 0, t);
+            sources[1].volume = Mathf.Lerp(second, sources[1] == target ? targetVolume : 0, t);
+            yield return null;
+        }
+        foreach (AudioSource source in sources)
+        {
+            source.volume = source == target ? targetVolume : 0;
+            if (source != target) { source.Stop(); source.clip = null; }
+        }
+        fade = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this) instance = null;
     }
 }

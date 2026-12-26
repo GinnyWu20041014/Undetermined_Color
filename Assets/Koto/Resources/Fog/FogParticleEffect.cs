@@ -53,6 +53,7 @@ public sealed class FogParticleEffect : MonoBehaviour
     [SerializeField] private Vector2 particleSizeRange = new Vector2(2.2f, 5f);
 
     private ParticleSystem fog;
+    private ParticleProximityActivation proximity;
     private ParticleSystem.Particle[] particles;
     private Color appliedColor;
     private float appliedOpacity = -1f;
@@ -69,6 +70,9 @@ public sealed class FogParticleEffect : MonoBehaviour
     private void Awake()
     {
         fog = GetComponent<ParticleSystem>();
+        proximity = GetComponent<ParticleProximityActivation>();
+        if (proximity == null) proximity = gameObject.AddComponent<ParticleProximityActivation>();
+        UpdateProximityRadius();
         fogRenderer = GetComponent<ParticleSystemRenderer>();
         fogProperties = new MaterialPropertyBlock();
         ConfigureParticleSystem();
@@ -87,7 +91,14 @@ public sealed class FogParticleEffect : MonoBehaviour
             driftSpeed != appliedSpeed || particleDensity != appliedDensity ||
             particleSizeRange != appliedParticleSizeRange)
             ApplySettings();
+        if (proximity != null && !proximity.InRange) return;
         UpdatePlayerClearArea();
+    }
+
+    private void UpdateProximityRadius()
+    {
+        if (proximity != null)
+            proximity.SetEffectRadius(new Vector2(fogRange.x, fogRange.z).magnitude * 0.5f);
     }
 
     private void ConfigureParticleSystem()
@@ -185,6 +196,7 @@ public sealed class FogParticleEffect : MonoBehaviour
         fogRange.x = Mathf.Max(0.1f, fogRange.x);
         fogRange.y = Mathf.Max(0.1f, fogRange.y);
         fogRange.z = Mathf.Max(0.1f, fogRange.z);
+        UpdateProximityRadius();
         particleSizeRange.x = Mathf.Max(0.05f, particleSizeRange.x);
         particleSizeRange.y = Mathf.Max(particleSizeRange.x, particleSizeRange.y);
         var main = fog.main;
@@ -237,7 +249,7 @@ public sealed class FogParticleEffect : MonoBehaviour
         if (autoFindPlayers && Time.time >= nextPlayerSearch)
         {
             nextPlayerSearch = Time.time + 0.5f;
-            discoveredPlayers = FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None);
+            discoveredPlayers = EnemyProximityActivation.GetPlayers();
         }
 
         int count = 0;

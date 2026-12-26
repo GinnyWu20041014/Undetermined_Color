@@ -64,10 +64,8 @@ public sealed class Monster32StateHealth : MonoBehaviour
     [InspectorName("遊蕩選點距離")]
     [SerializeField, Min(0.1f)] private float wanderDistance = 4f;
 
-    private readonly List<Collider> floorColliders = new List<Collider>();
     private readonly RaycastHit[] obstacleHits = new RaycastHit[32];
     private readonly Collider[] obstacleOverlaps = new Collider[32];
-    private float nextFloorRefresh;
     private float avoidanceSide = 1f;
 
     [Header("遊蕩待機")]
@@ -89,6 +87,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
     private Monster3ThornAttack thornAttack;
     private Coroutine entityAttackRoutine;
     private bool isEntityAttacking;
+    private bool proximityActive;
     private float nextEntityAttackAt;
     public Transform FacingTarget { get; private set; }
     public Vector3? ChasePosition { get; private set; }
@@ -201,6 +200,22 @@ public sealed class Monster32StateHealth : MonoBehaviour
             entityDefeated = false;
             Revived?.Invoke();
         }
+        if (!EnemyProximityActivation.IsNear(this))
+        {
+            if (proximityActive)
+            {
+                CancelEntityAttack();
+                FacingTarget = null;
+                ChasePosition = null;
+                ResetBodyIllumination();
+                SetActive(body, false);
+                FrameDisplacement = Vector3.zero;
+                Moved?.Invoke(FrameDisplacement);
+            }
+            proximityActive = false;
+            return;
+        }
+        proximityActive = true;
         UpdateBodyIllumination();
         // 血量元件本身即可控制顯隱，不必另外掛動畫元件。
         SetActive(body, BodyCanAppear);
@@ -210,6 +225,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (!EnemyProximityActivation.IsNear(this)) return;
         // 等動畫元件完成本幀的召喚狀態更新，再判斷是否可以施放。
         if (!BodyCanBeHit || FacingTarget == null || IsKnockedBack || isEntityAttacking ||
             (animations != null && animations.IsSummoning)) return;
@@ -503,7 +519,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
     {
         PlayerShadowCompanion nearest = null;
         float nearestDistance = playerDetectionRange * playerDetectionRange;
-        foreach (PlayerShadowCompanion candidate in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+        foreach (PlayerShadowCompanion candidate in EnemyProximityActivation.GetShadows())
         {
             if (candidate == null || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene) continue;
             Vector3 offset = Vector3.ProjectOnPlane(candidate.transform.position - transform.position, Vector3.up);
@@ -558,7 +574,6 @@ public sealed class Monster32StateHealth : MonoBehaviour
 
     private void UpdateMovement()
     {
-        RefreshFloors();
         FrameDisplacement = Vector3.zero;
         if (IsEntityDefeated) isKnockedBack = false;
         if (isKnockedBack)
@@ -594,16 +609,6 @@ public sealed class Monster32StateHealth : MonoBehaviour
             }
         }
         Moved?.Invoke(FrameDisplacement);
-    }
-
-    private void RefreshFloors()
-    {
-        if (Time.time < nextFloorRefresh) return;
-        nextFloorRefresh = Time.time + 1f;
-        floorColliders.Clear();
-        foreach (GameObject floor in GameObject.FindGameObjectsWithTag("floor"))
-            foreach (Collider collider in floor.GetComponents<Collider>())
-                if (IsValidFloor(collider)) floorColliders.Add(collider);
     }
 
     private void MoveOnXZ(Vector3 targetPosition)
@@ -705,15 +710,7 @@ public sealed class Monster32StateHealth : MonoBehaviour
         return true;
     }
 
-    private bool HasFloor(Vector3 position)
-    {
-        float probe = Mathf.Max(0.1f, floorProbeDistance);
-        Ray ray = new Ray(position + Vector3.up * probe, Vector3.down);
-        foreach (Collider floor in floorColliders)
-            if (IsValidFloor(floor) && floor.Raycast(ray, out RaycastHit hit, probe * 2f) && hit.normal.y > 0.3f)
-                return true;
-        return false;
-    }
+    private bool HasFloor(Vector3 position) => EnemyFloorQuery.HasFloor(position, floorProbeDistance);
 
     private bool IsObstacle(Collider collider)
     {

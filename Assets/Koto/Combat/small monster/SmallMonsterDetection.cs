@@ -12,6 +12,12 @@ public sealed class SmallMonsterDetection : MonoBehaviour
 
     private void Update()
     {
+        if (!EnemyProximityActivation.IsNear(this))
+        {
+            Target = null;
+            ShadowTarget = null;
+            return;
+        }
         if (player == null && Time.time >= nextSearch)
         {
             nextSearch = Time.time + 0.5f;
@@ -21,7 +27,7 @@ public sealed class SmallMonsterDetection : MonoBehaviour
         Target = null;
         ShadowTarget = null;
         float closestShadowDistance = detectionRadius * detectionRadius;
-        foreach (PlayerShadowCompanion shadow in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
+        foreach (PlayerShadowCompanion shadow in EnemyProximityActivation.GetShadows())
         {
             if (shadow == null || !shadow.IsAlive || shadow.gameObject.scene != gameObject.scene) continue;
             Vector3 shadowOffset = shadow.transform.position - transform.position;
@@ -40,7 +46,7 @@ public sealed class SmallMonsterDetection : MonoBehaviour
         if (health != null && health.isActiveAndEnabled && !health.IsDead && offset.sqrMagnitude <= detectionRadius * detectionRadius)
             Target = health;
     }
-    private void OnDisable() => Target = null;
+    private void OnDisable() { Target = null; ShadowTarget = null; }
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

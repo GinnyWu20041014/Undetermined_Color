@@ -60,7 +60,7 @@ public sealed class SceneExitTrigger : MonoBehaviour
         pendingScenePath = nextScenePath;
         try
         {
-            SceneManager.LoadScene(nextScenePath, LoadSceneMode.Single);
+            SceneFadeTransition.Load(nextScenePath);
         }
         catch
         {
@@ -81,22 +81,5 @@ public sealed class SceneExitTrigger : MonoBehaviour
     {
         if (string.IsNullOrEmpty(pendingScenePath) || scene.path != pendingScenePath) return;
         pendingScenePath = null;
-
-        Transform spawnPoint = null;
-        foreach (GameObject root in scene.GetRootGameObjects())
-        {
-            foreach (SceneSpawnPoint point in root.GetComponentsInChildren<SceneSpawnPoint>())
-            {
-                if (!point.isActiveAndEnabled) continue;
-                spawnPoint = point.transform;
-                break;
-            }
-            if (spawnPoint != null) break;
-        }
-
-        // sceneLoaded 發生在 Awake 之後、Start 之前，先定位再開始玩家操作。
-        foreach (GameObject root in scene.GetRootGameObjects())
-            foreach (PlayerHealth player in root.GetComponentsInChildren<PlayerHealth>())
-                player.ApplySceneEntrySpawn(spawnPoint);
     }
 }

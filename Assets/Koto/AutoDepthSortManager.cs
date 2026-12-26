@@ -101,6 +101,18 @@ public class AutoDepthSortManager : MonoBehaviour
                 sortingGroups.Add(sortingGroup);
             }
         }
+
+        // Boss prefabs may use an unlisted tag. Sort their complete hierarchy
+        // as one group using the same camera depth as other characters.
+        foreach (Moster22BossController boss in FindObjectsByType<Moster22BossController>(FindObjectsSortMode.None))
+        {
+            if (boss == null || !foundObjects.Add(boss.gameObject) ||
+                boss.GetComponentInChildren<Renderer>(true) == null) continue;
+
+            SortingGroup group = boss.GetComponent<SortingGroup>();
+            if (group == null) group = boss.gameObject.AddComponent<SortingGroup>();
+            sortingGroups.Add(group);
+        }
     }
 
     private void UpdateSortingOrders()

@@ -7,6 +7,12 @@ public class CameraFollow : MonoBehaviour
     private Vector3 initialCameraPosition;
     private Vector3 initialPlayerPosition;
 
+    private void Awake()
+    {
+        if (GetComponent<CameraOcclusionFade>() == null)
+            gameObject.AddComponent<CameraOcclusionFade>();
+    }
+
     void Start()
     {
         // 記錄遊戲開始時的位置

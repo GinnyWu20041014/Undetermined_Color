@@ -95,6 +95,21 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
     }
 
+    private void OnCollisionStay(Collision collision)
+    {
+        if (rb == null || rb.isKinematic || rb.linearVelocity.y <= 0f) return;
+        // 側牆碰撞可能將水平速度轉成向上速度，避免角色沿建築爬升。
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            Vector3 normal = collision.GetContact(i).normal;
+            if (Mathf.Abs(normal.y) >= 0.65f) continue;
+            Vector3 velocity = rb.linearVelocity;
+            velocity.y = 0f;
+            rb.linearVelocity = velocity;
+            return;
+        }
+    }
+
     public void ApplyKnockback(Vector3 attackerPosition)
     {
         knockbackDirection = Vector3.ProjectOnPlane(transform.position - attackerPosition, Vector3.up).normalized;
