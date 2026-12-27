@@ -166,9 +166,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     [Tooltip("移動參數不存在或玩家復活時使用的完整 Animator 狀態名稱。")]
     [SerializeField] private string idleStateName = "Base Layer.stand";
 
-    [InspectorName("移動動畫狀態名稱")]
-    [Tooltip("移動參數不存在時使用的完整 Animator 狀態名稱。")]
-    [SerializeField] private string walkStateName = "Base Layer.walk";
+    private const string RunStateName = "Base Layer.run";
 
     [InspectorName("死亡動畫狀態名稱")]
     [Tooltip("死亡 Trigger 不存在時使用的完整 Animator 狀態名稱。")]
@@ -256,7 +254,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
                     return;
                 }
                 bool moving = playerMovement != null && playerMovement.IsMoving;
-                PlayState(moving ? walkStateName : idleStateName, moving ? "移動" : "待機");
+                PlayState(moving ? RunStateName : idleStateName, moving ? "跑步" : "待機");
                 hasMovementState = false;
             }
             UpdateMovementAnimation(false);
@@ -273,7 +271,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
         comboInputDeadline = 0f;
 
         TrySetBool(movingParameterName, true);
-        PlayState(walkStateName, "移動");
+        PlayState(RunStateName, "跑步");
         hasMovementState = true;
         lastMoving = true;
     }
@@ -329,7 +327,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
             return;
         }
 
-        PlayState(isMoving ? walkStateName : idleStateName, isMoving ? "移動" : "待機");
+        PlayState(isMoving ? RunStateName : idleStateName, isMoving ? "跑步" : "待機");
     }
 
     private void PlayDeathAnimation()
