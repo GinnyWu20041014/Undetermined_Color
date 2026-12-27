@@ -1,0 +1,14 @@
+{
+  "lines": [
+    {
+      "speaker": "Yuan",
+      "portrait": "yuan",
+      "text": "這是第一句對話。"
+    },
+    {
+      "speaker": "Lian",
+      "portrait": "lian",
+      "text": "這是第二句對話。"
+    }
+  ]
+}
