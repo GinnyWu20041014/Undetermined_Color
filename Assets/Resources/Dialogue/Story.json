@@ -1,14 +1,14 @@
 {
   "lines": [
     {
-      "speaker": "Yuan",
-      "portrait": "yuan",
-      "text": "這是第一句對話。"
+      "Name": "Clock Tower",
+      "image id": "CT",
+      "text": "HI"
     },
     {
-      "speaker": "Lian",
-      "portrait": "lian",
-      "text": "這是第二句對話。"
+      "Name": "Residents-woman",
+      "image id": "RW",
+      "text": "Hellow"
     }
   ]
 }

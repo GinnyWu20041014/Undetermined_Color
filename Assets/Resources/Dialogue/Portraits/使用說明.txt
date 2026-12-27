@@ -1,0 +1,6 @@
+將自己的角色圖片放在此資料夾。
+在 Unity Inspector 將 Texture Type 設為 Sprite (2D and UI)，Sprite Mode 設為 Single。
+圖片檔名對應 Story.json 中的 portrait，例如 hero.png 對應 "portrait": "hero"。
+JSON 的 portrait 不要包含副檔名，大小寫請與檔名一致。
+若 Conversation Canvas 的角色圖片對照已有相同 ID，會優先使用對照中的圖片。
+也可以直接在角色圖片對照新增 ID 並拖入任意 Sprite。

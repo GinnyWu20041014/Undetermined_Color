@@ -10,8 +10,8 @@ public sealed class ConversationController : MonoBehaviour
     [Serializable]
     private sealed class DialogueLine
     {
-        public string speaker;
-        public string portrait;
+        public string Name;
+        public string imageId;
         [TextArea] public string text;
     }
 
@@ -53,7 +53,10 @@ public sealed class ConversationController : MonoBehaviour
 
         try
         {
-            DialogueFile data = JsonUtility.FromJson<DialogueFile>(source.text);
+            // JsonUtility 欄位名稱不能包含空格。
+            string quote = ((char)34).ToString();
+            string json = source.text.Replace(quote + "image id" + quote, quote + "imageId" + quote);
+            DialogueFile data = JsonUtility.FromJson<DialogueFile>(json);
             lines = data != null ? data.lines : null;
         }
         catch (ArgumentException exception)
@@ -83,19 +86,28 @@ public sealed class ConversationController : MonoBehaviour
     {
         DialogueLine line = lines[index];
         if (line == null) return;
-        SetText(speakerText, line.speaker);
+        SetText(speakerText, line.Name);
         SetText(dialogueText, line.text);
         if (portraitImage == null) return;
-        Sprite sprite = null;
-        if (portraits != null)
-            foreach (Portrait portrait in portraits)
-                if (portrait != null && portrait.id == line.portrait)
-                {
-                    sprite = portrait.sprite;
-                    break;
-                }
+        Sprite sprite = FindPortrait(line.imageId);
         portraitImage.sprite = sprite;
         portraitImage.enabled = sprite != null;
+        portraitImage.preserveAspect = true;
+        portraitImage.color = Color.white;
+        if (sprite == null)
+            Debug.LogWarning($"找不到圖片 ID「{line.imageId}」。請檢查角色圖片對照或 Resources/Dialogue/Portraits。", this);
+    }
+
+    private Sprite FindPortrait(string characterName)
+    {
+        if (string.IsNullOrWhiteSpace(characterName)) return null;
+        string key = characterName.Trim();
+        if (portraits != null)
+            foreach (Portrait portrait in portraits)
+                if (portrait != null && string.Equals(portrait.id?.Trim(), key, StringComparison.OrdinalIgnoreCase)
+                    && portrait.sprite != null)
+                    return portrait.sprite;
+        return Resources.Load<Sprite>("Dialogue/Portraits/" + key);
     }
 
     private static void SetText(Graphic target, string value)
