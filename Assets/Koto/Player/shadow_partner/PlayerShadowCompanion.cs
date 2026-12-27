@@ -23,11 +23,11 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
 
     private Transform owner;
     private Animator animator;
-    private SpriteRenderer[] sprites;
+    [SerializeField, InspectorName("正 X 縮放時面向右方")]
+    private bool positiveScaleFacesRight = true;
     private bool hasMovingParameter;
     private bool hasAttackingParameter;
     private int health;
-    private int slot;
     private float nextAttack;
     private float awakeUntil;
     private bool recalled;
@@ -49,9 +49,8 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
 
     public void Initialize(Transform player, int formationSlot)
     {
-        owner = player; slot = formationSlot; health = maxHealth;
+        owner = player; health = maxHealth;
         animator = GetComponentInChildren<Animator>();
-        sprites = GetComponentsInChildren<SpriteRenderer>(true);
         hasMovingParameter = false;
         hasAttackingParameter = false;
         if (animator != null)
@@ -66,18 +65,17 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         SetMoving(false);
         Play(awakeState);
         awakeUntil = Time.time + 0.7f;
-        SyncFacing();
     }
 
     private void Update()
     {
         if (!IsAlive || owner == null) return;
-        SyncFacing();
         if (Time.time < awakeUntil) return;
         if (attackRoutine != null) return;
         Transform target = FindTarget();
         if (target == null) { SetMoving(false); return; }
         Vector3 delta = target.position - AttackPoint.position; delta.y = 0f;
+        FaceDirection(delta);
         float targetReach = attackRange + GetTargetRadius(target);
         if (delta.sqrMagnitude > targetReach * targetReach)
         {
@@ -106,6 +104,7 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         SetAttacking(true);
         Play(attackStates[0]);
         Transform comboTarget = FindTarget();
+        if (comboTarget != null) FaceDirection(comboTarget.position - AttackPoint.position);
         for (int i = 0; i < 4; i++)
         {
             if (string.IsNullOrEmpty(attackStates[i])) break;
@@ -231,36 +230,38 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         return boss != null && boss.isActiveAndEnabled && boss.CurrentHealth > 0;
     }
 
-    private Transform FindTarget()
+    private Transform FindTarget(bool allowShared = false)
     {
+        bool Available(Transform candidate) => allowShared || NotClaimed(candidate);
         // Visible enemy bodies take priority, each companion chooses a different one.
         Monster32StateHealth[] advanced = FindObjectsByType<Monster32StateHealth>(FindObjectsSortMode.None);
         Transform bestBody = null; float bodyDistance = float.PositiveInfinity;
-        foreach (var e in advanced) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.BodyCanBeHit && e.Body != null && IsValidTarget(e.Body.transform) && NotClaimed(e.Body.transform))
+        foreach (var e in advanced) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.BodyCanBeHit && e.Body != null && IsValidTarget(e.Body.transform) && Available(e.Body.transform))
         { float d = FlatDistance(e.Body.transform.position); if (d < bodyDistance) { bodyDistance = d; bestBody = e.Body.transform; } }
         if (bestBody != null) return CurrentTarget = bestBody;
         EnemyStateHealth[] enemies = FindObjectsByType<EnemyStateHealth>(FindObjectsSortMode.None);
         Transform best = null; float distance = float.PositiveInfinity;
-        foreach (var e in enemies) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.BodyCanBeHit && e.Body != null && IsValidTarget(e.Body.transform) && NotClaimed(e.Body.transform))
+        foreach (var e in enemies) if (e != null && !e.IsFriendly && !e.IsEntityDefeated && e.BodyCanBeHit && e.Body != null && IsValidTarget(e.Body.transform) && Available(e.Body.transform))
         { float d = FlatDistance(e.Body.transform.position); if (d < distance) { distance = d; best = e.Body.transform; } }
         if (best != null) return CurrentTarget = best;
-        foreach (var e in enemies) if (e != null && e.Entity != null && IsValidTarget(e.Entity.transform) && NotClaimed(e.Entity.transform))
+        foreach (var e in enemies) if (e != null && e.Entity != null && IsValidTarget(e.Entity.transform) && Available(e.Entity.transform))
         { float d = FlatDistance(e.Entity.transform.position); if (d < distance) { distance = d; best = e.Entity.transform; } }
-        foreach (var e in advanced) if (e != null && e.Entity != null && IsValidTarget(e.Entity.transform) && NotClaimed(e.Entity.transform))
+        foreach (var e in advanced) if (e != null && e.Entity != null && IsValidTarget(e.Entity.transform) && Available(e.Entity.transform))
         { float d = FlatDistance(e.Entity.transform.position); if (d < distance) { distance = d; best = e.Entity.transform; } }
         foreach (var e in FindObjectsByType<SmallMonsterCombat>(FindObjectsSortMode.None))
-            if (e != null && IsValidTarget(e.transform) && NotClaimed(e.transform))
+            if (e != null && IsValidTarget(e.transform) && Available(e.transform))
             { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
         foreach (var e in FindObjectsByType<Moster22BossController>(FindObjectsSortMode.None))
-            if (e != null && IsValidTarget(e.transform) && NotClaimed(e.transform))
+            if (e != null && IsValidTarget(e.transform) && Available(e.transform))
             { float d = FlatDistance(e.transform.position); if (d < distance) { distance = d; best = e.transform; } }
+        if (best == null && !allowShared) return FindTarget(true);
         return CurrentTarget = best;
     }
 
     private bool NotClaimed(Transform candidate)
     {
         foreach (var c in FindObjectsByType<PlayerShadowCompanion>(FindObjectsSortMode.None))
-            if (c != this && c.IsAlive && c.slot != slot && c.CurrentTarget == candidate) return false;
+            if (c != this && c.IsAlive && c.CurrentTarget == candidate) return false;
         return true;
     }
     private Transform CurrentTarget { get; set; }
@@ -289,12 +290,13 @@ public sealed class PlayerShadowCompanion : MonoBehaviour
         var small = target.GetComponentInParent<SmallMonsterCombat>(); if (small != null) { small.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position, false); return; }
         var boss = target.GetComponentInParent<Moster22BossController>(); if (boss != null) boss.TryReceivePlayerAttack(damage, AttackPoint.position, attackRange, transform.position);
     }
-    private void SyncFacing()
+    private void FaceDirection(Vector3 direction)
     {
-        if (owner == null) return;
-        Vector3 scale = transform.localScale; scale.x = Mathf.Abs(scale.x) * Mathf.Sign(owner.lossyScale.x); transform.localScale = scale;
-        bool flip = false; var ownerRenderer = owner.GetComponentInChildren<SpriteRenderer>(); if (ownerRenderer != null) flip = ownerRenderer.flipX;
-        foreach (var sr in sprites) if (sr != null) sr.flipX = flip;
+        if (Mathf.Abs(direction.x) < 0.001f) return;
+        Vector3 scale = transform.localScale;
+        float sign = (direction.x > 0f) == positiveScaleFacesRight ? 1f : -1f;
+        scale.x = Mathf.Abs(scale.x) * sign;
+        transform.localScale = scale;
     }
     private void Play(string state)
     {

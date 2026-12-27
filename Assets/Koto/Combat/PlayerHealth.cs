@@ -123,6 +123,8 @@ public class PlayerHealth : MonoBehaviour
 
     /// <summary>供敵人判斷是否應停止追擊玩家。</summary>
     public bool IsDead => isDead;
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
     public float HitRadius => hitRadius;
 
     private void Awake()

@@ -1437,12 +1437,6 @@ PrefabInstance:
       addedObject: {fileID: 1991713445189629530}
     - targetCorrespondingSourceObject: {fileID: 3262242003946971532, guid: 1ec3135e16473b1419053db0e73ae5b4, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6198581650122665723}
-    - targetCorrespondingSourceObject: {fileID: 3262242003946971532, guid: 1ec3135e16473b1419053db0e73ae5b4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5949753831129743096}
-    - targetCorrespondingSourceObject: {fileID: 3262242003946971532, guid: 1ec3135e16473b1419053db0e73ae5b4, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 6001521075157704442}
     - targetCorrespondingSourceObject: {fileID: 3262242003946971532, guid: 1ec3135e16473b1419053db0e73ae5b4, type: 3}
       insertIndex: -1
@@ -1472,7 +1466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackKey: 102
-  scanningSystem: {fileID: 6198581650122665723}
+  scanningSystem: {fileID: 0}
   shadowSummon: {fileID: 0}
   attackDirection: {fileID: 7734373511981393417}
   attackDamage1: 20
@@ -1530,63 +1524,6 @@ MonoBehaviour:
   animator: {fileID: 5255400161195454439}
   movementCamera: {fileID: 0}
   movingAnimationParameter: is walking
---- !u!114 &6198581650122665723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1028216717011249323}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 779f244d09914e739b2a265df003eb4c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scanKey: 9
-  scanRadius: 50
-  expansionDuration: 0.5
-  ringWidth: 0.5
-  ringColor: {r: 0, g: 0.9, b: 1, a: 0.9}
-  ringSegments: 50
-  ringHeight: 0.05
-  surfaceLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  surfaceRayStartHeight: 10
-  surfaceRayDistance: 30
-  triggerInteraction: 1
-  scanMaskColor: {r: 0.4100462, g: 0.5652684, b: 0.89433956, a: 0.06666667}
-  maskSortingOrder: 100
-  interactionTag: placementTarget
-  interactionOutlineColor: {r: 1, g: 1, b: 1, a: 0.35}
-  interactionOutlineWidth: 2
-  scanRevealTags:
-  - Screen Vocal
---- !u!114 &5949753831129743096
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1028216717011249323}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61d474a65c8449b79b1b2989668d98aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scanningSystem: {fileID: 6198581650122665723}
-  pickupKey: 101
-  playerAttack: {fileID: 680300762512975491}
-  itemTag: Screen Vocal
-  placementKey: 113
-  placementTargetTag: placementTarget
-  firstSlotImage: {fileID: 0}
-  secondSlotImage: {fileID: 0}
-  thirdSlotImage: {fileID: 0}
-  pickedItems:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!114 &6001521075157704442
 MonoBehaviour:
   m_ObjectHideFlags: 0
