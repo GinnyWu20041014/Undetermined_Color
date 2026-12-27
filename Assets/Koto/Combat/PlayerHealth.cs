@@ -19,6 +19,10 @@ public class PlayerHealth : MonoBehaviour
     [Tooltip("玩家復活時會回復至此血量。")]
     [SerializeField, Min(1)] private int maxHealth = 100;
 
+    [InspectorName("玩家血條")]
+    [Tooltip("拖入顯示玩家生命值的 UI Slider。")]
+    [SerializeField] private Slider healthSlider;
+
     [Header("自動回復生命")]
     [InspectorName("受傷後回血等待秒數")]
     [SerializeField, Min(0f)] private float healthRegenerationDelay = 5f;
@@ -130,6 +134,7 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         currentHealth = maxHealth;
+        UpdateHealthSlider();
         ResetHealthRegeneration();
         SetupDeathVignette();
 
@@ -175,7 +180,16 @@ public class PlayerHealth : MonoBehaviour
     private void Update()
     {
         UpdateHealthRegeneration();
+        UpdateHealthSlider();
         UpdateLowHealthScreen();
+    }
+
+    private void UpdateHealthSlider()
+    {
+        if (healthSlider == null) return;
+        healthSlider.minValue = 0f;
+        healthSlider.maxValue = Mathf.Max(1, maxHealth);
+        healthSlider.SetValueWithoutNotify(currentHealth);
     }
 
     private void ResetHealthRegeneration()

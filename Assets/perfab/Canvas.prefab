@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &156960815734774539
 RectTransform:
   m_ObjectHideFlags: 0
@@ -416,7 +416,7 @@ GameObject:
   - component: {fileID: 4159362582119059836}
   - component: {fileID: 2635616488021708216}
   m_Layer: 5
-  m_Name: Slider (1)
+  m_Name: enegy Slider (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -766,7 +766,7 @@ GameObject:
   - component: {fileID: 8159587531170425178}
   - component: {fileID: 6259644365160503385}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: HP Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -877,8 +877,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 22.539894, y: 1.2000008}
-  m_SizeDelta: {x: -87.5881, y: 0.4}
+  m_AnchoredPosition: {x: 20.4949, y: 1.2000008}
+  m_SizeDelta: {x: -91.678, y: 0.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7252484245377128469
 GameObject:

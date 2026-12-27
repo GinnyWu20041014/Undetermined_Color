@@ -1609,17 +1609,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 680300762512975491, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
-      propertyPath: scanningSystem
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 1028216717011249323, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
       propertyPath: m_Name
       value: player Variant
-      objectReference: {fileID: 0}
-    - target: {fileID: 1028216717011249323, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1991713445189629530, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
       propertyPath: movementCamera
@@ -1665,22 +1657,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5949753831129743096, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
-      propertyPath: firstSlotImage
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5949753831129743096, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
-      propertyPath: scanningSystem
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5949753831129743096, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
-      propertyPath: thirdSlotImage
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5949753831129743096, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
-      propertyPath: secondSlotImage
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 6001521075157704442, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
       propertyPath: energySlider
       value: 
@@ -1690,9 +1666,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1168376139}
     - target: {fileID: 8748442952425191656, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
-      propertyPath: healthBarSlider
+      propertyPath: healthSlider
       value: 
-      objectReference: {fileID: 733338219}
+      objectReference: {fileID: 1030268599}
     - target: {fileID: 8748442952425191656, guid: 284a48fae22b52a46bcb13cefa10e70c, type: 3}
       propertyPath: postProcessVolume
       value: 
@@ -2414,17 +2390,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2972741273404822620, guid: bb9d4e0ee924a2b48990f5a94940afe8, type: 3}
   m_PrefabInstance: {fileID: 684769843}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &733338219 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6259644365160503385, guid: c5e6a4adb9dbe3e4f88b8d3245446336, type: 3}
-  m_PrefabInstance: {fileID: 1030268598}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &738164098
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3106,6 +3071,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c5e6a4adb9dbe3e4f88b8d3245446336, type: 3}
+--- !u!114 &1030268599 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6259644365160503385, guid: c5e6a4adb9dbe3e4f88b8d3245446336, type: 3}
+  m_PrefabInstance: {fileID: 1030268598}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1061820253 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b3bbe6f486428ee4193fa401906e2cd1, type: 3}
@@ -5969,6 +5945,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BackgroundMusicController
       objectReference: {fileID: 0}
+    - target: {fileID: 7063549782884152752, guid: f76fcef9bd0dbb14e9a9f49ed71967cd, type: 3}
+      propertyPath: backgroundMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 1a7cf7bce67b1fe48935ae90250e41f4, type: 3}
     - target: {fileID: 8508864286370231478, guid: f76fcef9bd0dbb14e9a9f49ed71967cd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.24038
