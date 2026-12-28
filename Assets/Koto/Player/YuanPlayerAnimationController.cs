@@ -90,6 +90,10 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
 
     private void OnDisable()
     {
+        if (dodgeRotationApplied && dodgeSprite != null)
+            dodgeSprite.transform.localRotation = dodgeBaseRotation;
+        dodgeRotationApplied = false;
+        wasDodging = false;
         if (subscribedAttack != null) subscribedAttack.AttackAnimationRequested -= PlayAttackAnimation;
         subscribedAttack = null;
         if (subscribedHealth != null) subscribedHealth.DamageReceived -= PlayHitAnimation;
@@ -102,7 +106,7 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
 
     public void PlayAttackAnimation()
     {
-        if (yuanAnimator == null || !yuanAnimator.isActiveAndEnabled ||
+        if ((playerMovement != null && playerMovement.IsDodging) || yuanAnimator == null || !yuanAnimator.isActiveAndEnabled ||
             (playerHealth != null && playerHealth.IsDead)) return;
 
         // A duplicated event subscription or multiple input callbacks in one frame
@@ -176,9 +180,21 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     private bool hasMovementState;
     private bool lastMoving;
 
+    [Header("閃避動畫")]
+    [SerializeField, InspectorName("前閃避狀態名稱")] private string frontDodgeState = "Base Layer.frontduck";
+    [SerializeField, InspectorName("後閃避狀態名稱")] private string backDodgeState = "Base Layer.backduck";
+    [SerializeField, Range(0f, 60f), InspectorName("無閃避動畫時的傾斜角度")] private float dodgeTilt = 25f;
+    private SpriteRenderer dodgeSprite;
+    private Quaternion dodgeBaseRotation;
+    private bool wasDodging;
+    private bool usedDodgeState;
+    private bool dodgeRotationApplied;
+
     private void Awake()
     {
         ResolveReferences();
+        dodgeSprite = yuanAnimator != null ? yuanAnimator.GetComponentInChildren<SpriteRenderer>() : null;
+        if (dodgeSprite != null) dodgeBaseRotation = dodgeSprite.transform.localRotation;
     }
 
     private void Start()
@@ -221,6 +237,33 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
             }
         }
 
+        bool dodging = !isDead && playerMovement != null && playerMovement.IsDodging;
+        if (dodging)
+        {
+            if (!wasDodging)
+            {
+                string stateName = playerMovement.IsForwardDodge ? frontDodgeState : backDodgeState;
+                int hash = Animator.StringToHash(stateName ?? string.Empty);
+                if (!yuanAnimator.HasState(0, hash))
+                {
+                    stateName = playerMovement.IsForwardDodge ? "Base Layer.frontduck yuan" : "Base Layer.backduck yuan";
+                    hash = Animator.StringToHash(stateName);
+                }
+                usedDodgeState = !string.IsNullOrWhiteSpace(stateName) && yuanAnimator.HasState(0, hash);
+                if (usedDodgeState) yuanAnimator.Play(hash, 0, 0f);
+            }
+            wasDodging = true;
+            return;
+        }
+        if (wasDodging)
+        {
+            wasDodging = false;
+            usedDodgeState = false;
+            hasMovementState = false;
+            if (!isDead && !isPlayingHit && !isPlayingAttack)
+                PlayState(playerMovement != null && playerMovement.IsMoving ? RunStateName : idleStateName, "閃避結束");
+        }
+
         if (!isDead && isPlayingHit)
         {
             AnimatorStateInfo hitState = yuanAnimator.GetCurrentAnimatorStateInfo(0);
@@ -258,6 +301,23 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
                 hasMovementState = false;
             }
             UpdateMovementAnimation(false);
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (dodgeSprite == null || dodgeSprite.transform == transform) return;
+        if (wasDodging && !usedDodgeState && playerMovement != null)
+        {
+            float progress = playerMovement.DodgeProgress;
+            dodgeSprite.transform.localRotation = dodgeBaseRotation *
+                Quaternion.Euler(0f, 0f, -dodgeTilt * Mathf.Sin(progress * Mathf.PI));
+            dodgeRotationApplied = true;
+        }
+        else if (dodgeRotationApplied)
+        {
+            dodgeSprite.transform.localRotation = dodgeBaseRotation;
+            dodgeRotationApplied = false;
         }
     }
 

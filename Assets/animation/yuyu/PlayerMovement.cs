@@ -21,6 +21,18 @@ public class PlayerMovement : MonoBehaviour
     private float knockbackElapsed;
     private bool isKnockedBack;
 
+    [Header("閃避")]
+    [SerializeField, Min(0.01f)] private float dodgeDuration = 0.3f;
+    [SerializeField, Min(0f)] private float dodgeSpeed = 12f;
+    [SerializeField, Min(0f)] private float dodgeCooldown = 0.6f;
+    private Vector3 dodgeDirection;
+    private float dodgeRemaining;
+    private float nextDodgeTime;
+    private int facingSign = -1;
+    public bool IsDodging => enabled && dodgeRemaining > 0f;
+    public bool IsForwardDodge { get; private set; }
+    public float DodgeProgress => 1f - Mathf.Clamp01(dodgeRemaining / Mathf.Max(0.01f, dodgeDuration));
+
     [Header("組件連結 (不填會自動抓)")]
     public Rigidbody rb;
     public Animator animator;
@@ -56,6 +68,9 @@ public class PlayerMovement : MonoBehaviour
         float moveZ = Input.GetAxisRaw("Vertical");
         movement = GetCameraRelativeMovement(moveX, moveZ);
 
+        if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
+            TryDodge();
+
         // 2. 保留舊角色動畫；yuan 沒有 is walking，因此會交由獨立動畫腳本控制。
         if (hasMovingAnimationParameter)
         {
@@ -76,6 +91,14 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         if (rb == null) return;
+
+        if (IsDodging && !isKnockedBack)
+        {
+            Vector3 velocity = dodgeDirection * dodgeSpeed;
+            rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
+            dodgeRemaining = Mathf.Max(0f, dodgeRemaining - Time.fixedDeltaTime);
+            return;
+        }
 
         // 進行物理平滑移動 (保留原本 Y 軸速度以維持自然重力/貼地)
         float rainMultiplier = 1f;
@@ -112,6 +135,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void ApplyKnockback(Vector3 attackerPosition)
     {
+        dodgeRemaining = 0f;
         knockbackDirection = Vector3.ProjectOnPlane(transform.position - attackerPosition, Vector3.up).normalized;
         if (knockbackDirection.sqrMagnitude < 0.0001f) knockbackDirection = Vector3.back;
         knockbackElapsed = 0f;
@@ -123,6 +147,7 @@ public class PlayerMovement : MonoBehaviour
         ThornSpeedMultiplier = 1f;
         rainSlows.Clear();
         isKnockedBack = false;
+        dodgeRemaining = 0f;
         movement = Vector3.zero;
         if (rb != null && !rb.isKinematic)
             rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
@@ -158,9 +183,22 @@ public class PlayerMovement : MonoBehaviour
     void Flip()
     {
         isFacingRight = !isFacingRight;
+        facingSign = isFacingRight ? 1 : -1;
         Vector3 currentScale = transform.localScale;
         currentScale.x *= -1f;
         transform.localScale = currentScale;
+    }
+
+    private void TryDodge()
+    {
+        if (rb == null || isKnockedBack || IsDodging || Time.time < nextDodgeTime) return;
+        IsForwardDodge = movement.sqrMagnitude > 0.0001f;
+        if (IsForwardDodge)
+            dodgeDirection = movement.normalized;
+        else
+            dodgeDirection = GetCameraRelativeMovement(-facingSign, 0f);
+        dodgeRemaining = dodgeDuration;
+        nextDodgeTime = Time.time + dodgeDuration + dodgeCooldown;
     }
 
     private static bool HasBoolParameter(Animator targetAnimator, string parameterName)
