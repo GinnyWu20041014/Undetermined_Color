@@ -809,7 +809,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4329986106725233505
 Transform:
   m_ObjectHideFlags: 0
@@ -1701,6 +1701,9 @@ MonoBehaviour:
   moveSpeed: 5
   knockbackDistance: 0.4
   knockbackDuration: 0.2
+  dodgeDuration: 0.3
+  dodgeSpeed: 12
+  dodgeCooldown: 0.6
   rb: {fileID: 7905262047351520649}
   animator: {fileID: 5255400161195454439}
   movementCamera: {fileID: 0}
