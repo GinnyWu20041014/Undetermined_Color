@@ -49,10 +49,7 @@ public sealed class MainSceneTransition : MonoBehaviour
         ConfigureScroll();
         loadGamePage.SetActive(false);
         StretchPage();
-        coverOnly = GameSaveService.Files().Length == 0;
-        newGameButton.gameObject.SetActive(!coverOnly);
-        loadButton.gameObject.SetActive(!coverOnly);
-        if (deleteLoadButton != null) deleteLoadButton.gameObject.SetActive(!coverOnly);
+        RefreshMenu();
     }
 
     private void StretchPage()

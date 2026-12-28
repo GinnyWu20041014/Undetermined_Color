@@ -1736,7 +1736,7 @@ MonoBehaviour:
   loadGamePage: {fileID: 245956554}
   newGameButton: {fileID: 2069452438}
   loadButton: {fileID: 66347168}
-  deleteLoadButton: {fileID: 0}
+  deleteLoadButton: {fileID: 553984689}
 --- !u!1 &2069452436
 GameObject:
   m_ObjectHideFlags: 0

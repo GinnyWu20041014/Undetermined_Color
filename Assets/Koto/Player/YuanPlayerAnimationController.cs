@@ -49,6 +49,19 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
     private int lastAttackPlaybackFrame = -1;
     public int LastRequestedAttackIndex { get; private set; }
 
+    public Animator BodyAnimator => yuanAnimator;
+
+    public void ShowTutorialIdle()
+    {
+        if (yuanAnimator == null) return;
+        int state = Animator.StringToHash(idleStateName);
+        if (yuanAnimator.HasState(0, state))
+        {
+            yuanAnimator.Play(state, 0, 0f);
+            yuanAnimator.Update(0f);
+        }
+    }
+
     private void OnEnable()
     {
         BindAttack();
@@ -479,3 +492,5 @@ public sealed class YuanPlayerAnimationController : MonoBehaviour
         yuanAnimator.CrossFadeInFixedTime(stateHash, 0.05f, 0, 0f);
     }
 }
+
+

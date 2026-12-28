@@ -1,0 +1,34 @@
+{
+  "lines": [
+    {
+      "Name": "鐘塔",
+      "image id": "CT",
+      "text": "S區居民生活區偵測到嚴重失衡反應。維護員C-361，請前往確認，立即前往該區中樞修復。"
+    },
+    {
+      "Name": "塔莉亞",
+      "image id": "Player",
+      "text": "位置已收到，立刻執行。"
+    },
+    {
+      "Name": "離安",
+      "image id": "lian",
+      "text": "外面的霧有些奇怪，光域器帶著，通訊也別關。"
+    },
+    {
+      "Name": "塔莉亞",
+      "image id": "Player",
+      "text": "你在診所?"
+    },
+    {
+      "Name": "離安",
+      "image id": "lian",
+      "text": "還在，有事叫我，別自己硬撐。"
+    },
+    {
+      "Name": "塔莉亞",
+      "image id": "Player",
+      "text": "我知道。"
+    }
+  ]
+}

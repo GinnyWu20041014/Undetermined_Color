@@ -53,3 +53,5 @@ public static class SceneEntryProtection
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 }
+
+

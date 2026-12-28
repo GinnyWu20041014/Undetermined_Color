@@ -5,3 +5,5 @@ using UnityEngine;
 public sealed class SceneSpawnPoint : MonoBehaviour
 {
 }
+
+

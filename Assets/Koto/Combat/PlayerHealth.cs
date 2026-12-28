@@ -159,14 +159,15 @@ public class PlayerHealth : MonoBehaviour
     /// <summary>切換進場景時使用場景重生點，未標示時沿用既有重生點或玩家預設位置。</summary>
     internal void ApplySceneEntrySpawn(Transform sceneSpawnPoint)
     {
-        Transform target = sceneSpawnPoint != null ? sceneSpawnPoint : respawnPoint;
+        Transform target = sceneSpawnPoint;
         if (target == null || target.gameObject.scene != gameObject.scene) return;
 
         Vector3 position = target.position;
-        playerBody.position = position;
+        playerBody.SetPositionAndRotation(position, target.rotation);
         if (playerRigidbody != null)
         {
             playerRigidbody.position = position;
+            playerRigidbody.rotation = target.rotation;
             if (!playerRigidbody.isKinematic)
             {
                 playerRigidbody.linearVelocity = Vector3.zero;
@@ -516,3 +517,4 @@ public class PlayerHealth : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, hitRadius);
     }
 }
+

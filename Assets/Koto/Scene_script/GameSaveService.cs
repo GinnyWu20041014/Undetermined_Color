@@ -28,6 +28,7 @@ public static class GameSaveService
     {
         events.Clear();
         pending = null;
+        TutorialTextTrigger.StartNewGame();
         EnemyProximityEncounter.ResetForNewGame();
     }
     public static string[] Files()
@@ -102,4 +103,6 @@ public static class GameSaveService
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reset() { events.Clear(); pending = null; SceneManager.sceneLoaded -= Restore; }
 }
+
+
 
