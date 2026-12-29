@@ -95,6 +95,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
     public event Action CombatInterrupted;
     public event Action Damaged;
     public event Action BodyDefeated;
+    public event Action BodyKilled;
     public event Action BecameFriendly;
     public event Action Revived;
 
@@ -216,6 +217,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
         if (bodyHealth == 0)
         {
             bodyDefeatPending = true;
+            BodyKilled?.Invoke();
             if (BodyDefeated != null)
                 BodyDefeated.Invoke();
             else
@@ -397,3 +399,4 @@ public sealed class EnemyStateHealth : MonoBehaviour
         }
     }
 }
+
