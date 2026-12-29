@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,16 +13,21 @@ public sealed class MainGameLoading : MonoBehaviour
 
     public static bool Begin(string startScene, string[] additionalScenes)
     {
-        var scenes = new List<string> { startScene };
+        var requested = new List<string> { startScene };
         if (additionalScenes != null)
             foreach (string scene in additionalScenes)
-                if (!string.IsNullOrWhiteSpace(scene) && !scenes.Contains(scene)) scenes.Add(scene);
-        foreach (string scene in scenes)
-            if (!Application.CanStreamedLevelBeLoaded(scene))
+                if (!string.IsNullOrWhiteSpace(scene)) requested.Add(scene);
+        var scenes = new List<string>();
+        foreach (string scene in requested)
+        {
+            string path = ResolveBuildScene(scene);
+            if (path == null)
             {
                 Debug.LogError("無法載入場景，請確認 Build Profiles Scene List：" + scene);
                 return false;
             }
+            if (!scenes.Contains(path)) scenes.Add(path);
+        }
 
         var root = new GameObject("Main Game Loading", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup), typeof(CanvasScaler));
         DontDestroyOnLoad(root);
@@ -34,6 +40,23 @@ public sealed class MainGameLoading : MonoBehaviour
         var loader = root.AddComponent<MainGameLoading>();
         loader.StartCoroutine(loader.Run(scenes));
         return true;
+    }
+
+    private static string ResolveBuildScene(string scene)
+    {
+        if (string.IsNullOrWhiteSpace(scene)) return null;
+        string key = scene.Trim().Replace('\\', '/');
+        string match = null;
+        for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+        {
+            string path = SceneUtility.GetScenePathByBuildIndex(i);
+            if (string.Equals(path, key, System.StringComparison.OrdinalIgnoreCase)) return path;
+            string name = Path.GetFileNameWithoutExtension(path);
+            if (!string.Equals(name, key, System.StringComparison.OrdinalIgnoreCase)) continue;
+            if (match != null) return null;
+            match = path;
+        }
+        return match;
     }
 
     private IEnumerator Run(List<string> scenes)

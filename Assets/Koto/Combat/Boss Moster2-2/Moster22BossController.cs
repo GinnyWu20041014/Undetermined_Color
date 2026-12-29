@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [DisallowMultipleComponent]
+[RequireComponent(typeof(Moster22SoundEffect))]
 [AddComponentMenu("Koto/Combat/Moster2-2 血量與攻擊控制")]
 public sealed class Moster22BossController : MonoBehaviour
 {
@@ -30,6 +31,7 @@ public sealed class Moster22BossController : MonoBehaviour
     private int currentHealth;
     private BossState state;
     private Moster22AnimationController animationController;
+    private Moster22SoundEffect soundEffect;
     private MeshRenderer guide;
     private Vector3 attackDirection;
     private Vector3 dashStart;
@@ -52,6 +54,8 @@ public sealed class Moster22BossController : MonoBehaviour
     {
         currentHealth = maxHealth;
         animationController = GetComponent<Moster22AnimationController>();
+        soundEffect = GetComponent<Moster22SoundEffect>();
+        if (soundEffect == null) soundEffect = gameObject.AddComponent<Moster22SoundEffect>();
         fixedRotation = transform.rotation;
         CreateGuide();
     }
@@ -91,6 +95,7 @@ public sealed class Moster22BossController : MonoBehaviour
         dashTravelled = 0f;
         hitPlayerThisDash = false;
         state = BossState.Charging;
+        soundEffect.PlayRoar();
         ShowGuide(false);
         if (animationController != null) animationController.PlayCharge(FinishCharge);
         else FinishCharge();
@@ -105,6 +110,7 @@ public sealed class Moster22BossController : MonoBehaviour
         if (animationController != null)
             animationController.PlayDashAttack(currentDashDistance / dashSpeed);
         state = BossState.Dashing;
+        soundEffect.PlayAttack();
     }
 
     private IEnumerator HideGuideAfterChargeFrame()
@@ -168,6 +174,7 @@ public sealed class Moster22BossController : MonoBehaviour
         while (animationController != null && !animationController.IsDashAttackComplete)
             yield return null;
         if (state != BossState.DashFinishing) yield break;
+        soundEffect.StopPhase();
         if (animationController != null) animationController.PlayBrake();
         state = BossState.Braking;
         while (animationController != null && !animationController.IsBrakeAnimationComplete)
@@ -177,6 +184,7 @@ public sealed class Moster22BossController : MonoBehaviour
             nextAttackTime = Time.time + attackCooldown;
             state = BossState.Idle;
             if (animationController != null) animationController.PlayIdle();
+            soundEffect.PlayIdle();
         }
     }
 
@@ -193,6 +201,7 @@ public sealed class Moster22BossController : MonoBehaviour
         if (currentHealth == 0)
         {
             state = BossState.Dead;
+            soundEffect.PlayDeath();
             ShowGuide(false);
             StartCoroutine(DeactivateAfterHit());
         }

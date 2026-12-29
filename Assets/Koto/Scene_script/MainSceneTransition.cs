@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -10,8 +11,50 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class MainSceneTransition : MonoBehaviour
 {
-    [SerializeField] private string startScene = "Assets/Scenes/dormitory.unity";
-    [SerializeField] private string[] additionalScenes = Array.Empty<string>();
+    [Serializable]
+    private sealed class SceneEntry
+    {
+#if UNITY_EDITOR
+        [InspectorName("場景")] public UnityEditor.SceneAsset scene;
+#endif
+        [HideInInspector] public string path;
+    }
+
+    [SerializeField, InspectorName("載入場景清單（第一項為起始場景）")]
+    private List<SceneEntry> scenes = new List<SceneEntry>();
+    [SerializeField, HideInInspector] private string startScene = "Assets/Scenes/dormitory.unity";
+    [SerializeField, HideInInspector] private string[] additionalScenes = Array.Empty<string>();
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (scenes == null) scenes = new List<SceneEntry>();
+        if (scenes.Count == 0 && !string.IsNullOrEmpty(startScene))
+        {
+            AddLegacyScene(startScene);
+            if (additionalScenes != null)
+                foreach (string path in additionalScenes) AddLegacyScene(path);
+            startScene = string.Empty;
+            additionalScenes = Array.Empty<string>();
+        }
+        foreach (SceneEntry entry in scenes)
+            if (entry != null)
+                entry.path = entry.scene != null ? UnityEditor.AssetDatabase.GetAssetPath(entry.scene) : string.Empty;
+    }
+
+    private void AddLegacyScene(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return;
+        foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:Scene"))
+        {
+            string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+            if (path != value && Path.GetFileNameWithoutExtension(path) != value) continue;
+            foreach (SceneEntry entry in scenes) if (entry.path == path) return;
+            scenes.Add(new SceneEntry { path = path, scene = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(path) });
+            return;
+        }
+    }
+#endif
     [SerializeField] private float rowSpacing = 12;
     [SerializeField] private float rowHeight = 110;
     [SerializeField] private ScrollRect scrollView;
@@ -120,8 +163,11 @@ public sealed class MainSceneTransition : MonoBehaviour
 
     private void NewGame()
     {
-        if (busy || !Application.CanStreamedLevelBeLoaded(startScene)) return;
-        busy = MainGameLoading.Begin(startScene, additionalScenes);
+        if (busy || scenes == null || scenes.Count == 0 || scenes[0] == null || string.IsNullOrEmpty(scenes[0].path)) return;
+        var additional = new List<string>();
+        for (int i = 1; i < scenes.Count; i++)
+            if (scenes[i] != null && !string.IsNullOrEmpty(scenes[i].path)) additional.Add(scenes[i].path);
+        busy = MainGameLoading.Begin(scenes[0].path, additional.ToArray());
     }
     private void RefreshMenu()
     {
