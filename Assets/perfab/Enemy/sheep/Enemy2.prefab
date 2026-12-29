@@ -447,6 +447,7 @@ MonoBehaviour:
   summonClip: {fileID: 8300000, guid: d2ecbf46a5bf0ae4c81b53787d18922d, type: 3}
   attackClip: {fileID: 8300000, guid: d2ecbf46a5bf0ae4c81b53787d18922d, type: 3}
   deathClip: {fileID: 8300000, guid: 82a2a007fdb360d4ca3a10e86f766cc8, type: 3}
+  hitClip: {fileID: 8300000, guid: d67b102b67963324ab6f4b98a0daab07, type: 3}
   volume: 0.8
 --- !u!82 &1987571411155199072
 AudioSource:
@@ -5903,3 +5904,5 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 653629144807726932, guid: d863731cf4118b640887ad3f0cf3011f, type: 3}
   m_PrefabInstance: {fileID: 6373176392656230892}
   m_PrefabAsset: {fileID: 0}
+
+

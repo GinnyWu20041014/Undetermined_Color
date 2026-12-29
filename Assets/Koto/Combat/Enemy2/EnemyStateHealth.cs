@@ -94,6 +94,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
 
     public event Action CombatInterrupted;
     public event Action Damaged;
+    public event Action HitReceived;
     public event Action BodyDefeated;
     public event Action BodyKilled;
     public event Action BecameFriendly;
@@ -172,6 +173,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
         Initialize();
         if (!isActiveAndEnabled || damage <= 0 || entityHealth <= 0 || entityDefeated) return;
         entityHealth = Mathf.Max(0, entityHealth - damage);
+        HitReceived?.Invoke();
         Debug.Log($"【敵人】實體受到 {damage} 點傷害，目前血量：{entityHealth}。", this);
         if (entityHealth != 0)
         {
@@ -213,6 +215,7 @@ public sealed class EnemyStateHealth : MonoBehaviour
     {
         if (damage <= 0 || bodyHealth <= 0 || IsFriendly) return;
         bodyHealth = Mathf.Max(0, bodyHealth - damage);
+        HitReceived?.Invoke();
         Debug.Log($"【敵人】本體受到 {damage} 點傷害，目前血量：{bodyHealth}。", this);
         if (bodyHealth == 0)
         {
@@ -399,4 +402,5 @@ public sealed class EnemyStateHealth : MonoBehaviour
         }
     }
 }
+
 

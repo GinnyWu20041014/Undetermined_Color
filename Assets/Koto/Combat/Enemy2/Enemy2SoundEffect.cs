@@ -14,8 +14,10 @@ public sealed class Enemy2SoundEffect : MonoBehaviour
     [SerializeField, InspectorName("召喚音效")] private AudioClip summonClip;
     [SerializeField, InspectorName("攻擊音效")] private AudioClip attackClip;
     [SerializeField, InspectorName("死亡音效")] private AudioClip deathClip;
+    [SerializeField, InspectorName("受擊音效")] private AudioClip hitClip;
     [SerializeField, Range(0f, 1f)] private float volume = 0.7f;
 
+    private AudioSource hitSource;
     private bool wasSummoning;
     private bool wasAttacking;
     private bool dying;
@@ -33,12 +35,16 @@ public sealed class Enemy2SoundEffect : MonoBehaviour
         source.playOnAwake = false;
         source.loop = false;
         source.spatialBlend = 1f;
+        hitSource = gameObject.AddComponent<AudioSource>();
+        hitSource.playOnAwake = false;
+        hitSource.spatialBlend = 1f;
     }
 
     private void OnEnable()
     {
         if (health != null)
         {
+            health.HitReceived += OnHitReceived;
             health.BodyKilled += OnBodyDefeated;
             health.Revived += OnRevived;
         }
@@ -66,6 +72,12 @@ public sealed class Enemy2SoundEffect : MonoBehaviour
         source.Play();
     }
 
+    private void OnHitReceived()
+    {
+        if (hitSource != null && hitClip != null)
+            hitSource.PlayOneShot(hitClip, volume);
+    }
+
     private void OnBodyDefeated()
     {
         dying = true;
@@ -83,13 +95,16 @@ public sealed class Enemy2SoundEffect : MonoBehaviour
     {
         if (health != null)
         {
+            health.HitReceived -= OnHitReceived;
             health.BodyKilled -= OnBodyDefeated;
             health.Revived -= OnRevived;
         }
         if (source != null) source.Stop();
+        if (hitSource != null) hitSource.Stop();
         wasSummoning = false;
         wasAttacking = false;
         dying = false;
     }
 }
+
 
