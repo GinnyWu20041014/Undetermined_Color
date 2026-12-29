@@ -13402,7 +13402,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1709775839}
-  - component: {fileID: 7800000000000000108}
+  - component: {fileID: 1709775840}
+  - component: {fileID: 1709775841}
   m_Layer: 0
   m_Name: Beginner's Guide point
   m_TagString: Untagged
@@ -13419,12 +13420,44 @@ Transform:
   m_GameObject: {fileID: 1709775838}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -81.09, y: 0.32, z: -45.699997}
+  m_LocalPosition: {x: -81.09, y: 0.32, z: -26.699997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1709775840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709775838}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15b42bdd648c4b86870eb913243b8fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  conversationCanvas: {fileID: 1709775838}
+  radius: 2
+  playOnce: 1
+--- !u!114 &1709775841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709775838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a70134d4ff1a40da9fa22dfb8d75afe7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  conversationCanvas: {fileID: 7800000000000000102}
+  triggerPoint: {fileID: 1709775839}
+  playerTarget: {fileID: 402957188}
+  radius: 2
+  playOnce: 1
 --- !u!1 &1733619063
 GameObject:
   m_ObjectHideFlags: 0
@@ -17514,21 +17547,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5865242682155990805, guid: c4bed32b6a3c5d1408e6e24567064c3c, type: 3}
   m_PrefabInstance: {fileID: 4470450989796065037}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7800000000000000108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709775838}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a70134d4ff1a40da9fa22dfb8d75afe7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  conversationCanvas: {fileID: 7800000000000000102}
-  radius: 2
-  playOnce: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
