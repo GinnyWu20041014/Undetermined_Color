@@ -35,7 +35,7 @@ public sealed class SceneSetupController : MonoBehaviour
     [Tooltip("基準來自 fight test map；不同敵人各自保存，使用 Enemy Tag 並依來源 Prefab 辨識。")]
     [InspectorName("玩家／敵人／鏡頭／回饋預置體設定")]
     public List<Preset> presets = new List<Preset>();
-    [HideInInspector] public Vector3 cameraOffset;
+    [HideInInspector] public Vector3 cameraOffset = new Vector3(7.15f, 8.37f, -6.32f);
 
 #if UNITY_EDITOR
     public static event Action<SceneSetupController> EditorSetupRequested;

@@ -8,13 +8,15 @@ using UnityEngine.UI;
 public sealed class TutorialTextTrigger : MonoBehaviour
 {
     [SerializeField, TextArea(2, 6)] private string[] pages;
-    [SerializeField] private Transform triggerPoint;
+    [SerializeField, InspectorName("觸發點清單")] private List<Transform> triggerPoints = new List<Transform>();
+    [SerializeField, HideInInspector] private Transform triggerPoint;
     [SerializeField, Min(0.1f)] private float triggerRadius = 2f;
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private TMP_Text tutorialText;
     [SerializeField] private TMP_FontAsset font;
 
     private static TutorialTextTrigger owner;
+    public static bool IsShowing => owner != null;
     private readonly List<Behaviour> suspended = new List<Behaviour>();
     private bool pending;
     private bool showing;
@@ -25,12 +27,45 @@ public sealed class TutorialTextTrigger : MonoBehaviour
     private CanvasGroup panelGroup;
     private PlayerMovement player;
     private readonly Dictionary<Renderer, bool> rendererStates = new Dictionary<Renderer, bool>();
-    private Vector3? fallbackPoint;
 
-    private string PageKey(int index) =>
-        "Koto.Tutorial." + PlayerPrefs.GetString("Koto.Tutorial.Run", "initial") + "." +
-        gameObject.scene.name + "." + gameObject.name + ".Page." + index;
 
+    private string PageKey(int index)
+    {
+        // 以文字內容識別頁面，跨場景共用紀錄。
+        string text = (pages[index] ?? string.Empty).Trim().Replace("\r\n", "\n");
+        using (var hash = System.Security.Cryptography.SHA256.Create())
+        {
+            string digest = System.Convert.ToBase64String(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text)));
+            return "Koto.Tutorial.Content." + PlayerPrefs.GetString("Koto.Tutorial.Run", "initial") + "." + digest;
+        }
+    }
+
+    private bool IsAtTriggerPoint()
+    {
+        if (player == null) return false;
+        float radius = Mathf.Max(0.1f, triggerRadius);
+        if (triggerPoints != null)
+        {
+            foreach (Transform point in triggerPoints)
+                if (point != null && IsNear(point.position, radius)) return true;
+        }
+        return triggerPoint != null && IsNear(triggerPoint.position, radius);
+    }
+
+    private bool IsNear(Vector3 point, float radius)
+    {
+        Vector3 offset = player.transform.position - point;
+        offset.y = 0f;
+        return offset.sqrMagnitude <= radius * radius;
+    }
+
+    private void OnValidate()
+    {
+        if (triggerPoints == null) triggerPoints = new List<Transform>();
+        if (triggerPoint != null && !triggerPoints.Contains(triggerPoint))
+            triggerPoints.Add(triggerPoint);
+        if (triggerPoint != null) triggerPoint = null;
+    }
     private int NextUnseenPage(int start)
     {
         if (pages == null) return -1;
@@ -107,18 +142,11 @@ public sealed class TutorialTextTrigger : MonoBehaviour
             if (player == null) player = FindFirstObjectByType<PlayerMovement>();
             if (player == null) return;
 
-            // 未指定點位時，以首次找到玩家的位置作為預設教學點。
-            if (triggerPoint == null && !fallbackPoint.HasValue)
-                fallbackPoint = player.transform.position;
-            Vector3 target = triggerPoint != null ? triggerPoint.position : fallbackPoint.Value;
-            Vector3 offset = player.transform.position - target;
-            offset.y = 0f;
-            if (offset.sqrMagnitude <= Mathf.Pow(Mathf.Max(0.1f, triggerRadius), 2f))
-                pending = true;
+            if (IsAtTriggerPoint()) pending = true;
         }
         if (!pending || owner != null || pages == null || pages.Length == 0) return;
 
-        if (ConversationPause.IsPaused) return;
+        if (ConversationPause.IsPaused || StoryTextTrigger.IsShowing || Time.timeScale == 0f) return;
         foreach (ConversationController conversation in FindObjectsOfType<ConversationController>())
             if (conversation.isActiveAndEnabled) return;
         Open();
@@ -224,6 +252,7 @@ public sealed class TutorialTextTrigger : MonoBehaviour
         if (generatedPanel != null) Destroy(generatedPanel);
     }
 }
+
 
 
 

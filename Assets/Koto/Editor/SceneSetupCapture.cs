@@ -43,7 +43,7 @@ public static class SceneSetupCapture
             Add(controller, sources, "camera", SceneSetupController.PresetRole.Camera, "MainCamera", camera);
             var feedback = SceneSetupController.ComponentsInScene<AttackFeedbackController>(scene).FirstOrDefault();
             if (feedback != null) Add(controller, sources, "feedback", SceneSetupController.PresetRole.Feedback, "", feedback.gameObject);
-            controller.cameraOffset = camera.transform.position - player.transform.position;
+            controller.cameraOffset = CameraFollow.DormitoryOffset;
 
             foreach (SceneSetupController.Preset preset in controller.presets)
                 preset.prefab = Capture(sources[preset.id], preset.id, Folder + "/" + preset.id + ".prefab", sources);
@@ -169,7 +169,7 @@ public static class SceneSetupCapture
             var cameraPreset = controller.presets.FirstOrDefault(p => p.role == SceneSetupController.PresetRole.Camera);
             if (playerPreset != null && cameraPreset != null && sources.TryGetValue(playerPreset.id, out GameObject player) &&
                 sources.TryGetValue(cameraPreset.id, out GameObject camera))
-                controller.cameraOffset = camera.transform.position - player.transform.position;
+                controller.cameraOffset = CameraFollow.DormitoryOffset;
 
             SaveController(controller);
             SceneSetupEditor.Record(controller);

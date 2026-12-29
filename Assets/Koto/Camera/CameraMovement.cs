@@ -16,6 +16,8 @@ public class CameraMovement : MonoBehaviour
 
     private void Update()
     {
+        CameraFollow follow = GetComponent<CameraFollow>();
+        if (follow != null && follow.enabled) return;
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 

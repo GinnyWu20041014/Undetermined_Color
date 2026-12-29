@@ -76,7 +76,7 @@ MonoBehaviour:
     sourcePrefab: {fileID: 0}
     prefab: {fileID: 8135914781967060336, guid: b767950b129554e4aaf61d177893ad27, type: 3}
     sceneObjectName: AttackFeedbackController
-  cameraOffset: {x: 4.91, y: 8.370001, z: -6.909999}
+  cameraOffset: {x: 7.15, y: 8.37, z: -6.32}
 --- !u!114 &8261937249015583001
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -75,4 +75,4 @@ MonoBehaviour:
     sourcePrefab: {fileID: 300045241003131248, guid: 3e5ec673d4be2ba42b8653f32e3aaab4, type: 3}
     prefab: {fileID: 300045241003131248, guid: 3e5ec673d4be2ba42b8653f32e3aaab4, type: 3}
     sceneObjectName: moster1 small  Variant
-  cameraOffset: {x: 4.91, y: 8.370001, z: -6.909999}
+  cameraOffset: {x: 7.15, y: 8.37, z: -6.32}

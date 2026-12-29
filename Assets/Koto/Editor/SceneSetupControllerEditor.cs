@@ -168,9 +168,8 @@ public static class SceneSetupEditor
         if (playerPreset == null) return;
         var players = SceneSetupController.FindTaggedRoots(controller.gameObject.scene, playerPreset.tag);
         if (players.Count != 1) return;
-        var preset = controller.presets.First(p => p.role == SceneSetupController.PresetRole.Camera);
         Undo.RecordObject(camera.transform, "套用鏡頭角度與相對位置");
-        camera.transform.SetPositionAndRotation(players[0].transform.position + controller.cameraOffset, preset.prefab.transform.rotation);
+        camera.transform.SetPositionAndRotation(players[0].transform.position + CameraFollow.DormitoryOffset, CameraFollow.DormitoryRotation);
         Record(camera.transform);
         var actor = camera.GetComponent<SceneSetupActor>();
         Undo.RecordObject(actor, "記錄鏡頭初始定位");

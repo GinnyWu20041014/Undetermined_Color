@@ -1,0 +1,29 @@
+{
+  "lines": [
+    {
+      "Name": "塔莉亞",
+      "image id": "Player",
+      "text": "哇阿....這是甚麼?"
+    },
+    {
+      "Name": "離安",
+      "image id": "lian",
+      "text": "怎麼了?fwo+#...你%..好*...?"
+    },
+    {
+      "Name": "塔莉亞",
+      "image id": "Player",
+      "text": "我遇到一個很特殊的失衡者!"
+    },
+    {
+      "Name": "塔莉亞",
+      "image id": "Player",
+      "text": "我聽不清你說的話了!"
+    },
+    {
+      "Name": "離安",
+      "image id": "lian",
+      "text": "通.訊..干擾..*fw#..是@它..小..心點!"
+    }
+  ]
+}
