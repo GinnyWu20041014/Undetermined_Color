@@ -39,6 +39,11 @@ public class PlayerAttack : MonoBehaviour
 
     private void Awake()
     {
+        // The spike sprites are animated frame by frame. The particle companion
+        // watches their active state so effects fire on the exact visible frame.
+        if (GetComponent<SpikeAttackParticleEffects>() == null)
+            gameObject.AddComponent<SpikeAttackParticleEffects>();
+
         if (shadowSummon == null) shadowSummon = GetComponent<PlayerShadowSummon>();
         if (shadowSummon == null) shadowSummon = gameObject.AddComponent<PlayerShadowSummon>();
         animationController = GetComponentInChildren<YuanPlayerAnimationController>(true);
